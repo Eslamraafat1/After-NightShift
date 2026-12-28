@@ -127,6 +127,12 @@ npx expo start
    بعد النشر اعمل حساب على الموقع بالإيميل وكلمة السر، وكرر نفس الأمر وزوّد في آخره ` -- --admin=you@example.com`. واقفل النافذة بعدها، عشان مفيش أمر تاني يشتغل على القاعدة الحقيقية.
 5. انشر. مع كل تحديث فيه جداول جديدة شغّل `npm run launch` الأول.
 
+### ج. نسخة عرض على Vercel (الخطة المجانية)
+
+للفرجة بس: البيانات تجريبية ومحفوظة في الذاكرة، وأي طلب أو حساب جديد بيختفي. الخطة المجانية للاستخدام غير التجاري. اعمل لها مشروع لوحدها، واختار `website` كـ Root Directory، وحط:
+
+`DEMO_MEMORY=1` و`ALLOW_DEMO_DATA=1` و`DEMO_PASSWORD` بكلمة سر من عندك و`NEXT_PUBLIC_SITE_URL` و`BETTER_AUTH_SECRET` و`JOBS_SECRET` و`STORAGE_DIR=/tmp/uploads`، وسيب `DATABASE_URL` فاضي. مع كل رفع على `main` النسخة بتتبني من جديد. متحطش `DEMO_MEMORY` أبدًا في الموقع الحقيقي.
+
 ### النسخ الاحتياطي
 
 - **Docker**، كل يوم، وانقل النسخ بره السيرفر:
@@ -358,6 +364,12 @@ All of them are explained in `website/.env.example`. Copy it to `.env.local` on 
 
    After deploying, sign up on the site with an email and password, then repeat the same command with ` -- --admin=you@example.com` at the end. Close the window afterwards, so that no other command works on the live database.
 5. Deploy. For an update with new tables, run `npm run launch` first.
+
+### C. A showroom copy on Vercel (free plan)
+
+Only for looking: the data is simulated and kept in memory, and any new order or account disappears. The free plan is for non-commercial use. Give it a project of its own with `website` as the Root Directory, and set:
+
+`DEMO_MEMORY=1`, `ALLOW_DEMO_DATA=1`, a `DEMO_PASSWORD` of your own, `NEXT_PUBLIC_SITE_URL`, `BETTER_AUTH_SECRET`, `JOBS_SECRET` and `STORAGE_DIR=/tmp/uploads`. Leave `DATABASE_URL` empty. Every push to `main` builds it again. Never set `DEMO_MEMORY` on the real site.
 
 ### Backups
 

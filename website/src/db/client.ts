@@ -1,6 +1,8 @@
 import { mkdirSync } from "node:fs";
+import { readFile } from "node:fs/promises";
 import path from "node:path";
 import type { PgDatabase, PgQueryResultHKT } from "drizzle-orm/pg-core";
+import { demoAllowed } from "@/server/env";
 import * as schema from "./schema";
 
 export type Db = PgDatabase<PgQueryResultHKT, typeof schema>;
@@ -29,11 +31,14 @@ export async function connect(url = process.env.DATABASE_URL, dataDir = process.
     return { db: db as unknown as Db, kind: "postgres", migrate: () => migrate(db, { migrationsFolder }), close: () => client.end(),
       notify: (channel, payload) => client.notify(channel, payload), listen: (channel, on) => client.listen(channel, on) };
   }
-  if (!dataDir.startsWith("memory://")) mkdirSync(dataDir, { recursive: true });
+  const packed = process.env.DEMO_MEMORY === "1";
+  if (packed && !demoAllowed()) throw new Error("DEMO_MEMORY=1 also needs ALLOW_DEMO_DATA=1. Never set either on the real site.");
+  if (!packed && !dataDir.startsWith("memory://")) mkdirSync(dataDir, { recursive: true });
   const [{ PGlite }, { drizzle }, { migrate }] = await Promise.all([
     import("@electric-sql/pglite"), import("drizzle-orm/pglite"), import("drizzle-orm/pglite/migrator"),
   ]);
-  const client = await PGlite.create(dataDir);
+  // A showroom copy: scripts/demo-pack.ts made the file during the build, and changes live in memory until this server stops.
+  const client = packed ? await PGlite.create("memory://", { loadDataDir: new Blob([await readFile(path.join(process.cwd(), "demo", "pg.tgz"))], { type: "application/x-gzip" }) }) : await PGlite.create(dataDir);
   const db = drizzle(client, { schema });
   return { db: db as unknown as Db, kind: "pglite", migrate: () => migrate(db, { migrationsFolder }), close: () => client.close() };
 }

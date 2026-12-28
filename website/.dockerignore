@@ -1,6 +1,7 @@
 node_modules
 .next
 .data
+demo
 .env*
 !.env.example
 test-results

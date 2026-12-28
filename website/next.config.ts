@@ -16,7 +16,7 @@ const config: NextConfig = {
   compiler: { runAfterProductionCompile: compileAhead },
   // Local iterations type check separately with `npm run typecheck`; CI and deploys check here.
   typescript: { ignoreBuildErrors: process.env.SKIP_TSC === "1" },
-  outputFileTracingIncludes: { "/**": ["./content/blog/**"] }, // Vercel sends a page only the files it can see being used; these are read by name
+  outputFileTracingIncludes: { "/**": ["./content/blog/**", ...(process.env.DEMO_MEMORY === "1" ? ["./demo/**", "./node_modules/@electric-sql/pglite/dist/**"] : [])] }, // Vercel sends a page only the files it can see being used; these are read by name
   serverExternalPackages: ["@electric-sql/pglite", "postgres"],
   images: { formats: ["image/avif", "image/webp"], qualities: [60, 75] },
   rewrites: async () => [{ source: "/.well-known/:file(apple-app-site-association|assetlinks.json)", destination: "/app-links/:file" }],
