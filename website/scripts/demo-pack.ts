@@ -9,7 +9,7 @@ const password = process.env.DEMO_PASSWORD ?? "";
 if (password.length < 10 || password === PUBLISHED_PASSWORD) throw new Error("Set DEMO_PASSWORD to a password of your own with 10 characters or more: the usual one is printed in the handover.");
 rmSync(dir, { recursive: true, force: true });
 // Without DATABASE_URL the seed can only reach the folder above, never a real database.
-const seeded = spawnSync("npm run setup", { shell: true, stdio: "inherit", env: { ...process.env, NODE_ENV: "development", DATABASE_URL: "", PGLITE_DIR: dir } });
+const seeded = spawnSync("npm run setup", { shell: true, stdio: "inherit", env: { ...process.env, NODE_ENV: "development", DATABASE_URL: "", DEMO_MEMORY: "", PGLITE_DIR: dir } });
 if (seeded.status !== 0) throw new Error("The demo data could not be made.");
 async function pack() {
   const db = await PGlite.create(dir);
