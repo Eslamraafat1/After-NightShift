@@ -1,3 +1,3 @@
-import { handleApi } from "@/server/api";
+import { handleAll } from "@/server/showroom";
 
-export { handleApi as GET, handleApi as POST, handleApi as PUT, handleApi as PATCH, handleApi as DELETE };
+export { handleAll as GET, handleAll as POST, handleAll as PUT, handleAll as PATCH, handleAll as DELETE };

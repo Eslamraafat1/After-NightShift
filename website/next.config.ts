@@ -20,7 +20,10 @@ const config: NextConfig = {
   serverExternalPackages: ["@electric-sql/pglite", "postgres"],
   // The free plan resizes few pictures a month and then answers 402, so a showroom copy sends the files as they are: none is over 90 KB.
   images: { unoptimized: process.env.DEMO_MEMORY === "1", formats: ["image/avif", "image/webp"], qualities: [60, 75] },
-  rewrites: async () => [{ source: "/.well-known/:file(apple-app-site-association|assetlinks.json)", destination: "/app-links/:file" }],
+  rewrites: async () => ({
+    beforeFiles: process.env.DEMO_MEMORY === "1" ? [{ source: "/api/auth/:path*", destination: "/api/v1/showroom/auth/:path*" }, { source: "/l/:code", destination: "/api/v1/showroom/l/:code" }] : [], // see src/server/showroom.ts
+    afterFiles: [{ source: "/.well-known/:file(apple-app-site-association|assetlinks.json)", destination: "/app-links/:file" }], fallback: [],
+  }),
   headers: async () => [{
     source: "/(.*)",
     headers: [
