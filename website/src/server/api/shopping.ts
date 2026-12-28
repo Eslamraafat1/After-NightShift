@@ -48,7 +48,7 @@ export const shopping = [
   }),
   endpoint({
     method: "GET", path: "/products", tag: "Catalogue", summary: "Browse and search products", access: "public",
-    query: page.extend({ q: z.string().trim().max(80).optional(), category: z.string().max(60).optional(), merchant: z.string().max(80).optional(), maxPrice: z.coerce.number().int().positive().optional(), kind: z.enum(["goods", "food", "service"]).optional(), night: z.literal("1").optional() }),
+    query: page.extend({ q: z.string().trim().max(80).optional(), category: z.string().max(60).optional(), merchant: z.string().max(80).optional(), maxPrice: z.coerce.number().int().positive().optional(), kind: z.enum(["goods", "food", "service"]).optional(), night: z.literal("1").optional(), slugs: z.string().max(900).transform((x) => x.split(",").slice(0, 12)).optional() }),
     run: async ({ db, query, user, visitor, now, app }) => {
       const active = await db.select({ offer: nightOffers, price: variants.price, productId: variants.productId }).from(nightOffers).innerJoin(variants, eq(variants.id, nightOffers.variantId)).innerJoin(inventory, eq(inventory.variantId, variants.id)).innerJoin(products, eq(products.id, variants.productId)).innerJoin(merchants, eq(merchants.id, products.merchantId))
         .where(and(eq(nightOffers.active, true), eq(merchants.nightOpen, true), or(gt(inventory.onHand, 0), eq(products.kind, "service"))));
@@ -65,6 +65,7 @@ export const shopping = [
           query.night ? inArray(products.id, live.size ? [...live.keys()] : [""]) : undefined,
           query.category ? eq(categories.slug, query.category) : undefined,
           query.merchant ? eq(merchants.slug, query.merchant) : undefined,
+          query.slugs ? inArray(products.slug, query.slugs) : undefined,
           ...(query.q ? searchWords(query.q).map((w) => sql`${searched} like ${`%${w.replace(/[\\%_]/g, "\\$&")}%`}`) : []),
           after ? or(lt(products.createdAt, after.at), and(eq(products.createdAt, after.at), lt(products.id, after.id))) : undefined,
         )).orderBy(desc(products.createdAt), desc(products.id)).limit(query.limit + 1);

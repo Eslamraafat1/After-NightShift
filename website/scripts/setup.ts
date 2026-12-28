@@ -42,7 +42,7 @@ export async function seed(db: Db): Promise<boolean> {
       await tx.insert(s.merchants).values({
         id: m.slug, slug: m.slug, name: { ar: m.ar, en: m.en }, about: { ar: m.aboutAr, en: m.aboutEn }, industry: m.industry, phone: "+201000000000", city: "Cairo",
         area: m.area, lat: m.lat, lng: m.lng, state: "approved", isDemo: true, nightOpen: true, referralFee: m.kind === "service" && m.industry !== "clinics" ? 5000 : 0,
-        returnPolicy: m.kind === "goods" ? { ar: "استرجاع خلال ١٤ يوم والمنتج بحالته.", en: "Return within 14 days in original condition." }
+        returnPolicy: m.kind === "goods" ? { ar: "المنتج يرجع بحالته وفي علبته.", en: "In its original condition and box." }
           : m.kind === "food" ? { ar: "الأكل لا يُرجّع بعد التسليم إلا لو فيه مشكلة.", en: "Food cannot be returned after delivery unless there is a problem." }
           : { ar: "إلغاء الموعد مجاني قبلها بـ٢٤ ساعة.", en: "Cancel an appointment free of charge 24 hours before." },
         returnDays: m.kind === "goods" ? 14 : 1,

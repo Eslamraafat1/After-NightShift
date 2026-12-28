@@ -24,6 +24,8 @@ export function createAuth(db: Db) {
     appName: brand.name.en,
     baseURL: siteUrl,
     basePath: "/api/auth",
+    // The showroom copy runs on several servers that share no database, so each must know the visitor from the signed cookie alone.
+    ...(process.env.DEMO_MEMORY === "1" && { session: { cookieCache: { enabled: true, maxAge: 7 * 24 * 3600 } } }),
     secret: key,
     database: drizzleAdapter(db, { provider: "pg", schema, usePlural: true, transaction: true }),
     trustedOrigins: [siteUrl, `${brand.app.scheme}://`, ...(isLive() ? [] : ["exp://", "http://localhost:3000"])],

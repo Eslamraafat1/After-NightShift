@@ -107,7 +107,7 @@
     "reportReview": "بلّغ عن التقييم",
     "onMap": "افتح المكان على الخريطة",
     "noReturn": "المنتج ده مش بيرجع.",
-    "returnDays": "ترجّعه خلال {n, plural, one {يوم} two {يومين} few {{n, number, ::numbering-system/arab} أيام} other {{n, number, ::numbering-system/arab} يوم}} من الاستلام."
+    "returnDays": "ترجّعه خلال {n, plural, one {يوم} two {يومين} few {{n, number, arab} أيام} other {{n, number, arab} يوم}} من الاستلام."
   },
   "tonight": {
     "title": "عروض الليلة",
@@ -147,7 +147,7 @@
     "more": "زوّد {name}",
     "checkout": "كمّل الطلب",
     "goods": "المنتجات",
-    "split": "الطلب ده جاي من {count, plural, two {محلين} few {{count, number, ::numbering-system/arab} محلات} other {{count, number, ::numbering-system/arab} محل}}، وهيوصلك على كذا مشوار.",
+    "split": "الطلب ده جاي من {count, plural, two {محلين} few {{count, number, arab} محلات} other {{count, number, arab} محل}}، وهيوصلك على كذا مشوار.",
     "night": "سعر الليل",
     "packOn": "باقة {name}: وفّرت {v}",
     "dropGone": "شيل اللي مش متاح وكمّل",
@@ -160,7 +160,7 @@
     "forgetMine": "امسحها من هنا",
     "closedShop": "{name} موقف الطلبات دلوقتي.",
     "dropShop": "شيل حاجات المحل ده وكمّل",
-    "left": "فاضل {n, plural, one {قطعة واحدة} two {قطعتين} few {{n, number, ::numbering-system/arab} قطع} other {{n, number, ::numbering-system/arab} قطعة}} بس.",
+    "left": "فاضل {n, plural, one {قطعة واحدة} two {قطعتين} few {{n, number, arab} قطع} other {{n, number, arab} قطعة}} بس.",
     "take": "خد {n}",
     "takeAll": "ظبط الكميات على المتاح",
     "fixFirst": "ظبط الكميات الأول"
@@ -467,7 +467,7 @@
     "answer": "إجابات قصيرة عن الطلب والبيع وتشغيل المحل والفلوس والحساب. ابحث بكلمة أو اختار موضوع. كل إجابة بتقول القاعدة وبعدها الخطوات بالترتيب.",
     "label": "بتدوّر على إيه؟",
     "placeholder": "إرجاع، عمولة، كود…",
-    "count": "{n, plural, =0 {مفيش نتايج} one {نتيجة واحدة} two {نتيجتين} few {{n, number, ::numbering-system/arab} نتايج} many {{n, number, ::numbering-system/arab} نتيجة} other {{n, number, ::numbering-system/arab} نتيجة}}",
+    "count": "{n, plural, =0 {مفيش نتايج} one {نتيجة واحدة} two {نتيجتين} few {{n, number, arab} نتايج} many {{n, number, arab} نتيجة} other {{n, number, arab} نتيجة}}",
     "none": "مفيش إجابة بالكلمة دي.",
     "ask": "اسألنا",
     "still": "لسه عندك سؤال؟",
@@ -489,7 +489,7 @@
     "skill": "المهارة",
     "hours": "الوقت في الليلة",
     "any": "الكل",
-    "count": "{n, plural, =0 {مفيش كروت} one {كارت واحد} two {كارتين} few {{n, number, ::numbering-system/arab} كروت} many {{n, number, ::numbering-system/arab} كارت} other {{n, number, ::numbering-system/arab} كارت}}",
+    "count": "{n, plural, =0 {مفيش كروت} one {كارت واحد} two {كارتين} few {{n, number, arab} كروت} many {{n, number, arab} كارت} other {{n, number, arab} كارت}}",
     "budget_zero": "من غير فلوس",
     "budget_small": "ميزانية صغيرة",
     "budget_medium": "ميزانية متوسطة",

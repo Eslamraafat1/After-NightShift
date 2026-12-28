@@ -16,6 +16,10 @@ describe("finding things", () => {
     const f = await shop(t.db); await t.db.update(s.products).set({ name: { ar: "قهوة أصلية بالهيل", en: "Coffee with Cardamom" } }).where(eq(s.products.id, f.product.id)); const found = async (q: string) => (await t.call("GET", `/products?q=${encodeURIComponent(q)}`)).data.items.some((p: { id: string }) => p.id === f.product.id);
     for (const q of ["قهوه", "اصليه", "قَهْوَة", "COFFEE", "cardamom", "هيل قهوة"]) expect(await found(q), q).toBe(true); expect(await found("شاي")).toBe(false); expect(await found("%")).toBe(false);
   });
+  it("reads again the prices of products seen before", async () => {
+    const f = await shop(t.db); const other = await shop(t.db); await t.db.insert(s.nightOffers).values({ merchantId: f.merchant.id, variantId: f.variant.id, offerPrice: f.variant.price - 100, startTime: "00:00", endTime: "23:59" });
+    const { items } = (await t.call("GET", `/products?slugs=${f.product.slug},nobody`)).data; expect(items.map((p: { slug: string }) => p.slug)).toEqual([f.product.slug]); expect(items[0].nightPrice).toBe(f.variant.price - 100); expect(items.map((p: { id: string }) => p.id)).not.toContain(other.product.id);
+  });
   it("shows a shop's own page without its phone or its door", async () => {
     const f = await shop(t.db); const page = (await t.call("GET", `/shops/${f.merchant.slug}`)).data; expect(page).toMatchObject({ slug: f.merchant.slug, name: l("Shop"), city: "Cairo", open: true, returnPolicy: l("14 days") }); expect(JSON.stringify(page)).not.toMatch(/\+20|"lat"/); expect((await t.call("GET", "/shops/nobody")).status).toBe(404);
     await t.db.update(s.merchants).set({ state: "suspended" }).where(eq(s.merchants.id, f.merchant.id)); expect((await t.call("GET", `/shops/${f.merchant.slug}`)).status).toBe(404);
