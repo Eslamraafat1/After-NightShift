@@ -1,0 +1,41 @@
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useLocalSearchParams, useRouter } from "expo-router";
+import { useState } from "react";
+import { Linking, Share, View } from "react-native";
+import { areaName, cityName } from "@/contract/areas";
+import type { ProductPage } from "@/contract/types";
+import { api, base, egyptPhone } from "@/lib/api";
+import { bag } from "@/lib/cart";
+import { nameOf, useAct, useApi, useMe } from "@/lib/data";
+import { go } from "@/lib/links";
+import { openPlace } from "@/lib/map";
+import { useT } from "@/lib/prefs";
+import { SellerCredit } from "@/ui/credit";
+import { Btn, Empty, Field, Head, IconBtn, Load, Oops, Photo, Pick, Plate, Row, Screen, Tag, Txt } from "@/ui/kit";
+import { tap } from "@/ui/shutter";
+
+interface Quote { orders: { items: { unit: number; before: number | null; nightPrice: boolean }[] }[] }
+export default function Product() {
+  const { slug, via } = useLocalSearchParams<{ slug: string; via?: string }>(); const router = useRouter(); const { t, l, pick, money, when } = useT(); const q = useApi<ProductPage>(`/products/${slug}`); const me = useMe().data; const wishes = useApi<{ id: string }[]>(me ? "/me/wishlist" : null); const reviews = useApi<{ id: string; rating: number; body: string; name: string; isDemo: boolean; createdAt: string }[]>(`/products/${slug}/reviews`);
+  const { act, busy, error } = useAct(); const cache = useQueryClient(); const [chosen, setChosen] = useState<string | null>(null); const [done, setDone] = useState(false); const p = q.data; const v = p?.variants.find((x) => x.id === chosen) ?? p?.variants.find((x) => x.inStock) ?? p?.variants[0]; const wished = Boolean(p && wishes.data?.some((w) => w.id === p.id));
+  // The quote knows tonight's offer and the seller's price, so the button never shows an old number.
+  const live = useLive(p?.kind === "service" ? undefined : v?.id); const unit = live?.unit ?? v?.nightPrice ?? v?.price ?? 0; const shut = p?.merchant.nightOpen === false;
+  const wish = () => { if (!p) return; if (!me) { router.push("/sign-in"); return; } void act(() => api(`/me/wishlist/${p?.id}`, { method: wished ? "DELETE" : "PUT" })); };
+  const add = () => { if (!v) return; bag.add(v.id); tap("win"); setDone(true); void cache.invalidateQueries({ queryKey: ["quote"] }); };
+  return <Screen edges={["top", "bottom"]} head={<Head right={p && <><IconBtn icon="heart" on={wished} label={t(wished ? "unwish" : "wish")} onPress={wish} /><IconBtn icon="share" label={t("shareIt")} onPress={() => void Share.share({ message: `${pick(p.name)}\n${via ? `${base}/l/${via}` : `${base}/${l}/p/${p.slug}`}` })} /><IconBtn icon="flag" label={t("report")} onPress={() => router.push(go(`/report?target=product:${p.id}&shop=merchant:${p.merchant.id}`))} /></>} />}
+    foot={p && p.kind !== "service" && v ? done ? <Row><Txt look="bold" style={{ flex: 1 }}>{t("added")}</Txt><Btn label={t("openBag")} icon="bag" onPress={() => { router.dismissAll(); router.replace("/buyer/bag"); }} /></Row> : <Btn icon="bag" label={shut ? t("shopShut") : v.inStock ? `${t("addBag")} · ${money(unit)}` : t("soldOut")} disabled={shut || !v.inStock} onPress={add} /> : undefined}>
+    <SellerCredit via={via} /><Oops text={error} />
+    <Load q={q}>{(p) => <><Photo path={p.image} label={pick(p.name)} style={{ aspectRatio: 1, marginHorizontal: -20 }} /><View style={{ gap: 6 }}>{p.isDemo && <Tag label={t("simulation")} tone="shutter" />}<Txt look="display">{pick(p.name)}</Txt><Row style={{ flexWrap: "wrap" }}><Txt look="num" style={{ fontSize: 30, lineHeight: 44 }}>{money(unit)}</Txt>{live?.before ? <Txt tone="muted" style={{ textDecorationLine: "line-through" }}>{money(live.before)}</Txt> : null}{live?.nightPrice && <Tag label={t("nightPrice")} />}</Row><Txt tone="muted">{t("suppliedBy", { n: pick(p.merchant.name) })}</Txt></View><Txt>{pick(p.description)}</Txt>
+      {p.variants.length > 1 && <View style={{ gap: 8 }}><Txt look="bold">{t("choose")}</Txt><Pick wrap label={t("choose")} options={p.variants.map((x) => ({ id: x.id, label: `${pick(x.name)}${x.inStock ? "" : ` · ${t("soldOut")}`}` }))} value={v?.id ?? null} onChange={(x) => { setChosen(x); setDone(false); }} /></View>}
+      {p.kind === "service" && <Slots slug={p.slug} act={act} busy={busy} />}
+      {p.kind !== "service" && <Plate edge="shutter"><Txt look="bold">{t("returns")}</Txt><Txt>{p.returnable ? t("returnDays", { n: p.merchant.returnDays }) : t("noReturn")}</Txt>{p.returnable && <Txt look="small" tone="muted">{pick(p.merchant.returnPolicy)}</Txt>}</Plate>}
+      <View style={{ gap: 10 }}><Txt look="title">{t("reviews")}</Txt>{reviews.data?.length ? reviews.data.slice(0, 8).map((r) => <Plate key={r.id}><Row style={{ justifyContent: "space-between" }}><Txt look="bold">{r.name}</Txt><Row gap={4}><Txt look="small" accessibilityLabel={t("stars", { n: r.rating })}>{"★".repeat(r.rating)}{"☆".repeat(5 - r.rating)}</Txt><IconBtn icon="flag" label={`${t("report")}: ${r.name}`} onPress={() => router.push(go(`/report?target=review:${r.id}`))} /></Row></Row>{r.body ? <Txt>{r.body}</Txt> : null}<Txt look="small" tone="muted">{when(r.createdAt, { day: "numeric", month: "long" })}{r.isDemo ? ` · ${t("simulation")}` : ""}</Txt></Plate>) : <Empty text={t("noReviews")} />}</View><Txt look="small" tone="muted">{`${pick(p.merchant.name)} · ${areaName(p.merchant.area, l)}`}</Txt></>}</Load></Screen>;
+}
+interface Booked { id: string; price: number; startsAt: string; shop: { name: { ar: string; en: string }; phone: string | null; city: string; area: string; addressLine: string } }
+function useLive(variantId: string | undefined) { const { data } = useQuery({ queryKey: ["quote", "one", variantId], enabled: variantId !== undefined, staleTime: 60_000, retry: false, queryFn: () => api<Quote>("/quote", { body: { items: [{ variantId, qty: 1 }] } }).then((r) => r.orders[0]?.items[0] ?? null) }); return data ?? null; }
+function Slots({ slug, act, busy }: { slug: string; act: (f: () => Promise<unknown>) => Promise<boolean>; busy: boolean }) {
+  const { t, l, pick, money, when } = useT(); const q = useApi<{ id: string; startsAt: string; left: number }[]>(`/products/${slug}/slots`); const me = useMe().data; const [slot, setSlot] = useState<string | null>(null); const [typed, setTyped] = useState<string | null>(null); const name = typed ?? nameOf(me); const [phone, setPhone] = useState(""); const [done, setDone] = useState<Booked | null>(null); const [bad, setBad] = useState(false);
+  if (done) return <Plate edge="window"><Txt look="bold" accessibilityLiveRegion="polite">{t("booked")}</Txt><Txt>{when(done.startsAt, { weekday: "long", day: "numeric", month: "long", hour: "numeric", minute: "2-digit" })}</Txt><Txt>{t("priceThere", { p: money(done.price) })}</Txt><Txt>{`${pick(done.shop.name)}\n${[done.shop.addressLine, areaName(done.shop.area, l), cityName(done.shop.city, l)].filter(Boolean).join(t("comma"))}`}</Txt><Row><Btn style={{ flex: 1 }} kind="line" icon="map" label={t("navigate")} onPress={() => openPlace({ line: done.shop.addressLine, area: done.shop.area, city: done.shop.city })} />{done.shop.phone ? <Btn style={{ flex: 1 }} kind="line" icon="phone" label={t("call")} onPress={() => void Linking.openURL(`tel:${done.shop.phone}`)} /> : null}</Row></Plate>;
+  return <View style={{ gap: 12 }}><Txt look="title">{t("slots")}</Txt><Txt look="small" tone="muted">{t("payThere")}</Txt><Load q={q}>{(list) => list.length ? <Pick wrap label={t("slots")} options={list.slice(0, 18).map((s) => ({ id: s.id, label: when(s.startsAt, { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) }))} value={slot} onChange={setSlot} /> : <Empty text={t("noSlots")} />}</Load>
+    {slot && <><Field label={t("name")} value={name} onChangeText={setTyped} autoComplete="name" /><Field label={t("phone")} value={phone} onChangeText={(x) => { setPhone(x); setBad(false); }} keyboardType="phone-pad" autoComplete="tel" error={bad ? t("badPhone") : null} /><Btn label={t("book")} busy={busy} disabled={name.trim().length < 2} onPress={() => { const to = egyptPhone(phone); if (!to) { setBad(true); return; } void act(async () => { setDone(await api<Booked>(`/slots/${slot}/book`, { body: { name: name.trim(), phone: to, locale: l } })); }).then((ok) => { if (ok) tap("win"); }); }} /></>}</View>;
+}

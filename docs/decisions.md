@@ -1,0 +1,112 @@
+# Decisions behind After9
+
+Why things are the way they are, for whoever works on the code next.
+
+## 2026-12-24: Name check (first check, not legal clearance)
+- Web searches for "After9", "After Nine" and "بعد ٩" with Egypt, marketplace and delivery terms found no company or app using the name in this market. Night-delivery services with other names exist abroad (NightDelivery, After Hours Harrogate, Midnight City). Search results are not exhaustive.
+- RDAP through rdap.org: registered: after9.com, .app, .shop, .store, .net. No record returned (404): after9eg.com, after9.co, baad9.com, baad9.app. A 404 is not proof of availability; confirm with a registrar.
+- Decision: keep "After9 / بعد ٩". Nothing was purchased.
+
+## 2026-12-24: Versions
+- TypeScript 6.0 instead of 7.1: typescript-eslint 8.77 and eslint-config-next 16.5 require `<6.1.0`.
+- ESLint 9 instead of 10, for the plugins bundled by eslint-config-next.
+
+## 2026-12-24: Backend
+- Phone OTP: Better Auth's phone plugin stores its generated code in clear text, so After9 ignores that code, generates its own and stores only an HMAC with expiry and an attempt counter.
+- One merchant order credits at most one seller: the newest valid click among its items. Only items that click covers carry that seller's terms.
+- COD orders take stock immediately and return it on cancellation. Online orders hold stock for 15 minutes until payment is confirmed.
+- Coupons are funded by the merchant, so seller and platform shares do not shrink. Delivery fees are not refunded on a return.
+- After a partial return, the remaining commission is released when the return window closes.
+- Checkout sends the total the buyer saw; a different server total is refused instead of silently charged.
+- Integration tests copy one migrated database template, cached by migration hash, to stay fast without sharing state.
+
+## 2026-12-24: Providers (checked against official docs today)
+- Paymob: Intention API at accept.paymob.com, Unified Checkout at eg.checkout.paymob.com, HMAC-SHA512 over 20 documented fields. `merchant_order_id` is outside the signature, so payments are matched by the signed `order.id`. The docs put `hmac` in the query string; confirm with a sandbox callback.
+- A refund with an unknown outcome is locked for a person to check, never repeated automatically. Paymob documents no idempotency key for refunds.
+- WhatsApp Cloud API v27.0 is the version in Meta's examples; confirm it is current at launch. Resend, Expo push and Twilio follow their documented contracts.
+- Bosta needs a `districtId` from its own list and authenticates webhooks only by a secret header. No sandbox address is documented.
+- All of these were tested only against a local mock server, never a live or sandbox account.
+
+## 2026-12-24: Design and front end
+- Images are rendered from our own Three.js sets (`npm run images`), because no image key exists. A paid provider can be switched on with `IMAGE_DRIVER`; it needs an explicit driver and model and makes 5 pictures at a time, so a key in the environment never spends money by itself.
+- Long scenes use CSS sticky stages, with GSAP only moving things. Live 3D loads only on capable devices, after the page is usable; everyone else sees the rendered picture.
+- Smooth scrolling starts on the first wheel event, so it costs nothing on touch devices.
+- Consent is asked only when a visitor arrives through a seller's link, since that is the only optional storage.
+- Tables and forms are our own small components. `@tanstack/react-table`, `react-hook-form`, `@hookform/resolvers`, `@gsap/react` and `maplibre-gl` were removed as unused.
+- No map library: tracking is a drawn street, and riders are handed to the phone's own map app. This avoids a tile provider, its key and its cost.
+- Open Graph pictures are made at build time with fontkit, because common tools break Arabic shaping.
+- The content security policy allows inline scripts: Next writes page data that way and the marketing pages are static, so a per-request nonce is not possible there. Every other source is closed.
+
+## 2026-12-24: Marketplace rules
+- A home package has no stock of its own; it uses the stock of its parts. Its discount applies by itself when every part is in the bag, and never stacks with a coupon.
+- `nightOpen` closes the whole shop for buyers; it is separate from pausing one offer.
+- Confirmed referral fees join the seller's next payout.
+- Riders employed by a shop hold its cash. The shop's payout balance is reduced by that cash until the rider hands it over, so it is never paid twice.
+- Buyers see only the ways to pay that the server can really take. With no provider connected, that is cash.
+- Orders are marked as a simulation when the shop is a demo shop.
+
+## 2026-12-24: Mobile app
+- Online classes are sold on the website only. They may need in-app purchase, so the server leaves them out of the app.
+- Location is read in the foreground only, during a delivery the rider started. Background location is blocked in the manifest.
+- React Compiler is on. Shared state hooks are named `useValue`, because the compiler does not treat `x.use()` as a hook.
+- Tomato in the app's day theme is `#c22c13`, darker than on the website, for contrast on small text.
+- Contract files (prices, order states, types) are copied from the website with `npm run sync:app`; `--check` fails if they differ.
+
+## 2026-12-24: Accounts and operations
+- Password reset links last 30 minutes, work once and sign out every device. The token travels after `#`, so it reaches no server log, and is stored hashed.
+- `npm run launch` prepares a real database (tables, categories, closing hour) and makes the first admin. `npm run setup` is demo only and refuses production.
+- Scheduled jobs run through one address, `/api/v1/jobs/all`; one failing job does not stop the others.
+- Tests also run on real PostgreSQL: set `TEST_POSTGRES_URL` to a server where databases may be created.
+
+## 2026-12-25: Home page speed
+- Sections below the first screen arrive complete from the server and then sleep: React leaves their HTML alone until the visitor's first scroll, touch, key or pointer move, and takes them over in place afterwards, nearest first (`src/components/later.tsx`). They stay readable, clickable and visible to search engines while they sleep. What a visitor taps, types or slides before that is kept and passed on. If a section's script is lost, that section stays plain HTML and the others still wake.
+- Two marks on `<html>` drive this: `data-still` (no move yet) and `data-fresh` (opened afresh, so far sections need not be laid out). The inline script in `src/lib/motion-boot.ts` sets them.
+- The live 3D scenes, the scroll effects and fetching pages ahead for the header and the first two buttons also wait for that first move.
+- `next-themes` was replaced by a few lines in the same inline script and in `src/lib/motion.ts`.
+- Prices, whole numbers and the Cairo clock are worked out by hand (`src/lib/format.ts`, `src/lib/cairo.ts`), because opening the browser's own number and time zone tables stops a slow phone for up to a fifth of a second. Unit tests compare both with `Intl`.
+- The dark veil over the first picture is a 186 byte picture instead of a CSS gradient (`scripts/veil.ts`), and the sky behind it and the shutter between pages are not drawn until they are needed. A browser that has just started must first build a drawing program for each kind of gradient, which held the first screen back by up to a second on the test computer.
+- `next.config.ts` adds a compile hint, `//# allFunctionsCalledOnLoad`, to the two big framework files, so the browser compiles them off the main thread while they arrive.
+
+## 2026-12-28: Last round
+### Orders and delivery
+- An online order is announced to the shop only once it is paid, and the online buyer's bag is emptied only then. Repeated payment attempts and duplicates are recorded, and money that matches no order is recorded instead of dropped.
+- A shop that does not answer is reminded, then the order is cancelled after a day (`brand.ts`).
+- The rider or shop closes a delivery with the buyer's code, or the shop writes a reason. Wrong codes are counted.
+- Everybody but the buyer sees only the short order code.
+- Only approved shops can use riders. A rider can leave only with no open run and no cash in hand. Rider steps carry a key, so a step sent twice counts once.
+- Stops are numbered when the list is read, not stored. The nearest free rider is suggested; the shop decides.
+- Delivery covers Greater Cairo districts only, measured from the middle of each district.
+
+### Money
+- Cards and wallets are refunded by a job after a return; the shop records cash refunds itself. A refund that gets stuck goes to a person in finance.
+- What a shop owes includes the cash its riders carry. Settlements are recorded by hand.
+- A payout recorded by mistake is undone with a mirror entry, never deleted. Changes to payout accounts are recorded.
+- If the shop has not yet paid the platform its part, the payout screen says so (`uncovered`) but does not block the payout.
+- Appointments pay no share. A booking's price never includes a seller margin.
+- One commission level. A connector cannot work at the shop they brought, only shop owners confirm the link, and the fee is capped at EGP 5,000.
+
+### People and rights
+- Known customers of a shop are shown to the shop, never to the connector.
+- A suspended person browses as a guest. Support staff may approve shops.
+- Joining a shop team, riders or staff needs a confirmed email or phone.
+- Before deleting an account, the person is told about money that is still theirs.
+- In a dispute the buyer's words are kept beside the shop's.
+- New photos wait for review while the old one stays up. Staff read packages before they go live.
+
+### Links and counting
+- A clean link is made with each listing. A click counts once a day per visitor who agreed to it, and a whole-store link counts only for what is in that store.
+- When two devices change one bag, the last change wins.
+
+### Site and app
+- Marketing pages are built ahead; shop, order and desk pages are made on request.
+- Testimonials are drawn only when real ones exist, so the site has none now.
+- Share pictures have JPEG copies because some chat apps do not read newer formats.
+- The article text holds marks for the name and the highest margin, filled from `brand.ts`.
+- Search uses a ready JSON index. Arabic letter forms are folded for searching.
+- The app says who it is with `x-client: app`, and online classes are hidden there because the stores have their own rule for digital goods.
+- The app keeps the profile, the rider's runs and proof photos while offline and sends them later. The last five orders stay on the device.
+- People without the app are reached by email or WhatsApp.
+- Text messages have daily ceilings, so nobody can drain the balance.
+- Newsletter addresses are kept apart from contact requests.
+- Incoming payment notices are claimed before they are handled, so the same notice is never handled twice.
+- CSV import updates products with a known code instead of repeating them.

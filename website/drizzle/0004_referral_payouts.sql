@@ -1,0 +1,2 @@
+ALTER TABLE "referrals" ADD COLUMN "payout_id" text;--> statement-breakpoint
+ALTER TABLE "referrals" ADD CONSTRAINT "referrals_payout_id_payouts_id_fk" FOREIGN KEY ("payout_id") REFERENCES "public"."payouts"("id") ON DELETE no action ON UPDATE no action;

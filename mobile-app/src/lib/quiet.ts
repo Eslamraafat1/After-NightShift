@@ -1,0 +1,2 @@
+/** Cairo wall time; the range may cross midnight. The start is quiet, the end is not. */
+export function quietNow(q: { from: string; until: string } | null, now = new Date()): boolean { if (!q || q.from === q.until) return false; const at = new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Cairo", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(now); return q.from < q.until ? at >= q.from && at < q.until : at >= q.from || at < q.until; }

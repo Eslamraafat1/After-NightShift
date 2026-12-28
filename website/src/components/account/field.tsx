@@ -1,0 +1,4 @@
+import type { InputHTMLAttributes, TextareaHTMLAttributes } from "react";
+export const Field = ({ label, hint, ...p }: InputHTMLAttributes<HTMLInputElement> & { label: string; hint?: string }) => <label className="block"><span className="mb-1 block font-semibold">{label}</span><input {...p} className="field" />{hint && <span className="mt-1 block text-sm text-muted">{hint}</span>}</label>;
+export const Area = ({ label, hint, ...p }: TextareaHTMLAttributes<HTMLTextAreaElement> & { label: string; hint?: string }) => <label className="block"><span className="mb-1 block font-semibold">{label}</span><textarea rows={4} {...p} className="field" />{hint && <span className="mt-1 block text-sm text-muted">{hint}</span>}</label>;
+export const Problem = ({ text }: { text: string | null }) => text ? <p role="alert" className="border-s-4 border-tomato ps-3">{text}</p> : null;

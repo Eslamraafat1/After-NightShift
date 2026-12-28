@@ -1,0 +1,3 @@
+import { effect, gsap } from "./gsap";
+/** The thread travels from one balcony to the other and pulls tight at the end. */
+export default effect((el) => { const p = el.querySelector<SVGPathElement>("[data-thread]")!; const n = p.getTotalLength(); gsap.set(p, { strokeDasharray: n, strokeDashoffset: n }); gsap.timeline({ scrollTrigger: { trigger: el, start: "top 70%", end: "bottom 60%", scrub: 0.5 }, defaults: { ease: "none" } }).to(p, { strokeDashoffset: 0, duration: 3 }).to(p, { attr: { d: p.dataset.tight! }, duration: 0.6, ease: "back.out(3)" }).from("[data-knot]", { scale: 0, transformOrigin: "center", duration: 0.4 }, "<.2"); });

@@ -1,0 +1,21 @@
+"use client";
+import { useQuery } from "@tanstack/react-query";
+import { useLocale, useTranslations } from "next-intl";
+import { useEffect, useRef, useState } from "react";
+import type { Locale } from "@/i18n/routing";
+import { api } from "@/lib/client-api";
+import { fold } from "@/lib/fold";
+import { dateTime } from "@/lib/format";
+import { Empty, Load, Reason, strong, useAct } from "./ui";
+
+export interface Talk { id: string; kind: string; orderCode?: string | null; updatedAt: string; name?: string | null; shop?: { ar: string; en: string } | null; waiting?: boolean }
+export function Thread({ id, report }: { id: string; report?: boolean }) {
+  const t = useTranslations("desk.chat"); const locale = useLocale() as Locale; const { act, busy } = useAct(); const [v, setV] = useState(""); const end = useRef<HTMLLIElement>(null); const q = useQuery({ queryKey: ["desk", "thread", id], queryFn: () => api<{ id: string; body: string; at: string; mine: boolean }[]>(`/conversations/${id}/messages`), refetchInterval: 5000 }); const n = q.data?.length;
+  useEffect(() => { end.current?.scrollIntoView({ block: "nearest" }); }, [n]);
+  return <div className="flex h-[min(34rem,70dvh)] flex-col border-2 border-line bg-surface">{report && <div className="border-b-2 border-line p-2"><Reason busy={busy} label={t("report")} prompt={t("reportWhy")} send={t("report")} onSend={(details) => act("/reports", { body: { target: `conversation:${id}`, reason: "abuse", details }, ok: t("reported") })} /></div>}<Load q={q}>{(m) => <ol className="grow overflow-y-auto p-4" aria-live="polite" tabIndex={0} aria-label={t("messages")}>{m.map((x) => <li key={x.id} className={`mb-3 max-w-[85%] ${x.mine ? "ms-auto bg-[#0c6f64] text-white" : "bg-[#fbf5e2] text-[#071d1e]"} w-fit p-3`}><p className="whitespace-pre-line [overflow-wrap:anywhere]">{x.body}</p><time className="num text-xs opacity-75" dateTime={x.at}>{dateTime(x.at, locale, { timeStyle: "short", dateStyle: "short" })}</time></li>)}<li ref={end} aria-hidden="true" /></ol>}</Load>
+    <form className="flex gap-2 border-t-2 border-line p-3" onSubmit={(e) => { e.preventDefault(); const message = v.trim(); if (message) void act(`/conversations/${id}/messages`, { body: { message }, ok: t("sent") }).then((r) => r && setV("")); }}><label className="grow"><span className="sr-only">{t("write")}</span><input className="field" value={v} maxLength={2000} placeholder={t("write")} onChange={(e) => setV(e.target.value)} /></label><button disabled={busy || !v.trim()} className={strong}>{t("send")}</button></form></div>;
+}
+export function Inbox({ path, report }: { path: string; report?: boolean }) {
+  const t = useTranslations("desk.chat"); const locale = useLocale() as Locale; const q = useQuery({ queryKey: ["desk", path], queryFn: () => api<Talk[]>(path), refetchInterval: 15_000 }); const [id, setId] = useState<string | null>(null); const [find, setFind] = useState("");
+  return <Load q={q}>{(all) => { const f = fold(find); const list = f ? all.filter((c) => fold(`${c.name ?? ""} ${c.orderCode?.slice(0, 8) ?? ""} ${c.shop ? `${c.shop.ar} ${c.shop.en}` : ""}`).includes(f)) : all; if (!all.length) return <Empty>{t("empty")}</Empty>; const open = id ?? all[0]!.id; return <div className="grid items-start gap-4 md:grid-cols-[16rem_1fr]"><div>{all.length > 6 && <label className="mb-2 block"><span className="sr-only">{t("find")}</span><input type="search" className="field" placeholder={t("find")} value={find} onChange={(e) => setFind(e.target.value)} /></label>}<ul className="max-h-[34rem] overflow-y-auto border-2 border-line">{list.map((c) => <li key={c.id}><button type="button" aria-pressed={open === c.id} onClick={() => setId(c.id)} className="w-full border-b border-line p-3 text-start aria-pressed:bg-surface aria-pressed:shadow-[inset_6px_0_0_#ffdf8e]"><b className="block">{c.waiting && <span className="me-2 inline-block size-2.5 rounded-full bg-tomato"><span className="sr-only">{t("waiting")}</span></span>}{c.name ?? c.shop?.[locale] ?? t(c.kind === "order" ? "aboutOrder" : "support")}</b><span className="num text-sm text-muted">{c.orderCode ? <bdi dir="ltr">{c.orderCode.slice(0, 8)} · </bdi> : ""}{dateTime(c.updatedAt, locale, { dateStyle: "short", timeStyle: "short" })}</span></button></li>)}</ul></div><Thread key={open} id={open} report={report} /></div>; }}</Load>;
+}

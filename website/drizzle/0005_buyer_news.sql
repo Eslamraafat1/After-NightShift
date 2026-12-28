@@ -1,0 +1,1 @@
+ALTER TABLE "order_events" ADD COLUMN "told_at" timestamp with time zone;

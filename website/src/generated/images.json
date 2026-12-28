@@ -1,0 +1,1182 @@
+{
+ "hero/wide-night": {
+  "width": 1920,
+  "height": 1080,
+  "blur": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAAAQBACdASocABAAPt1cp0yopSOiMAgBEBuJaACdABQVF8IJjvvQm1tbgAD+7EHFmxRVhb/4vqe/JLGTlzVF1kw6vk/8/skCwjrZgayibv/bU4/XHvt/ydMc3ePg0BOQtfKrQYk3SEl+/SYqZxDx22us/qZCV7+I9NS9BgtngAA=",
+  "alt": {
+   "ar": "شارع مصري بالليل، وباب محل مرفوع نصه والنور طالع منه",
+   "en": "An Egyptian street at night with one shutter half raised and light spilling out"
+  },
+  "recipe": "a27481293f092079"
+ },
+ "hero/tall-night": {
+  "width": 900,
+  "height": 1600,
+  "blur": "data:image/webp;base64,UklGRjABAABXRUJQVlA4ICQBAADQBwCdASocADIAPt1eqUyopSQiLAsxEBuJYgCxH8rulJjRsyQvSG+VBwfK4rCXmGySdLIzQjMxIPwkrUHDXrx9lQwv7cmrQAD+9op1Tqp3gMga4Ot95xCOmGGMqQPxRxOsFACksxS5LZ7SSuhMBQaKjPfxr2OSarGhvWpGlp1W5pUa65Jxe5Yzsd7Wy1yuuY8cpBJ2ovU1NquRor84CsoqwxffA8lwikbEbMvmpjZ+4YQvunuEcs9iXzvlcKqmjM9su+XUhz+PqwGwXINA1aPK55o6h8vT7Bhhm/hbfkYU9lcOjn8fNbbJFMsbo4np1Dt3d17mtfL7JbCT1mEQylVnT47dGQTNaeZ2WrXyYEB7dZVU7EjrXamXsNDzJ5T4CgCYYAAA",
+  "alt": {
+   "ar": "شارع مصري بالليل، وباب محل مرفوع نصه والنور طالع منه",
+   "en": "An Egyptian street at night with one shutter half raised and light spilling out"
+  },
+  "recipe": "0e432311e694babe"
+ },
+ "hero/wide-day": {
+  "width": 1920,
+  "height": 1080,
+  "blur": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAADwAwCdASocABAAPt1cp00opSOiMAgBEBuJaAC1CCXA2DhCzjL6+7EAAPlrbhQPFsL6TRyiFCw35kCbmkj11U0s2nIRuFsE2Pn5x3sF50A7AN+Xtyse4ihXPTddnUW2UZtgoVt/ziGSdJ5t2SvVepXIbnAltBFDRes5FQGN8NkjLYDHy7NAAAAA",
+  "alt": {
+   "ar": "نفس الشارع الصبح",
+   "en": "The same street in the morning"
+  },
+  "recipe": "7885a119e896b7db"
+ },
+ "hero/tall-day": {
+  "width": 900,
+  "height": 1600,
+  "blur": "data:image/webp;base64,UklGRjYBAABXRUJQVlA4ICoBAACwBwCdASocADIAPt1eoU2opSKiMBgMARAbiWIAv+wv3pcH91Cwbeu8P4UlEH9J6beE6/uxxu5rW/dGxc7i5mwjMJtFXDMQAP7ELlpkyYwjzoubyB0AmmUzB63ohgMUFdsgL9Tb+Z+LO0Qf0E6Zvm8gEf2uJK2B1LIrA/pM6wf5D8sphxHbzv6kYjTWw95E+/U6+aTiiW5/xZBKL6I2EaTxT2AaD0wrXtUDTxOWZmZqDZBxhnsfmwD86F/3HWMj/YBj6cq3EQtBW/ZYQ8RL+7lB9zmYLWulpj2DznZl7O8EEYao8gd7XM2O0zn1+d2ItUWLYPccSmcioHSePOcUez/mngKnDzH9cs05PyH64FAe4/lA53RlDYUKsuExv/qBor5PZSZnpO8IpfQA",
+  "alt": {
+   "ar": "نفس الشارع الصبح",
+   "en": "The same street in the morning"
+  },
+  "recipe": "b0fe715beb2521c9"
+ },
+ "industries/retail": {
+  "width": 1600,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAAAwBQCdASocABEAPt1gp0yopaOiMAgBEBuJagCdMoR/BtsDDpVdJ0hAFdM1ZV2vs3wwvAD+0T8vt4qowgcAvMKvguyyFuIQuw6ZPQHKDYnPEPo1zitSHZwMxQFpUXRoTDM+rCNE1kLlzNG9ZM+2EtFZ7Hm592cOAu2W/ZxYngK3D0qwLUV3pgAA",
+  "alt": {
+   "ar": "محل أدوات منزلية فاتح بعد ٩ بالليل",
+   "en": "A homeware shop still trading after nine"
+  },
+  "recipe": "58cd197cbf88472f"
+ },
+ "industries/restaurants": {
+  "width": 1600,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAAAQBQCdASocABEAPt1cpkyopSOiMAgBEBuJagCdMtU4wCXBMt8B/Cl0EoBZd+cvWM4AAP7RP08ZnOIm9HlxHTq2b0LPoCx4aOWjp9K2/BCPlP85jB8bEzj2S0FnJb9KXWdqiBCgMmV4Mu0NHGrqlWj0Fo17jLqRQGeWwOEOCnJ4sG71uuMsdro0AAA=",
+  "alt": {
+   "ar": "مطعم فاتح بعد ٩ بالليل",
+   "en": "A restaurant still trading after nine"
+  },
+  "recipe": "a6e9e90b753e21e6"
+ },
+ "industries/cafes": {
+  "width": 1600,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAACwBQCdASocABEAPt1ip04opaOpMBgIASAbiWQAnTKEgpgRkLyuE3zMPa5qRdN7JxeZlW4IbAAA/qqr1225DXDKMH45ani1mPzE+timZQByD4FEwNg/WBOWH7y4ZaP9iYlu7INOaEttF5iCIUsLFLKorSUIc3n9Z2sueRwKtlGgnLwAAAA=",
+  "alt": {
+   "ar": "قهوة فاتح بعد ٩ بالليل",
+   "en": "A café still trading after nine"
+  },
+  "recipe": "63d87c705e797e54"
+ },
+ "industries/fashion": {
+  "width": 1600,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAAAwBQCdASocABEAPt1eqU6opKOiMBgIARAbiWYAnTLSFoACI2dZSbrYowljqNGgng7rwAD+0T9PG9WrN1wDF5ARLeumXcCDdEUUTY3Nvzp/OddAZvpmv8uNU+gvhSAulLY4LWzGEbstqtUso/LsjFFY+tNglEyQ0nPYnQqGGy51k0SCk7rDjfYNgXtq40jWmL6FZrRRqAA=",
+  "alt": {
+   "ar": "محل لبس فاتح بعد ٩ بالليل",
+   "en": "A clothing shop still trading after nine"
+  },
+  "recipe": "6311dbec0c76fdcf"
+ },
+ "industries/gyms": {
+  "width": 1600,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAABwBQCdASocABEAPtlcoUyoJSMiMAwBABsJagCdMxyBeIAB9wYMxPiT9l2PADcSSjkwKksAAP6sqFr9yF52kp3rH8hWN5/wAK11O2xjOo4qmr9kffOoYWBlwNSILcw/DRxcAZlLbps0gXoHD1Hrh1sfMLPCD98/kmRi/vwsXwo+QTKK6rthSUAA",
+  "alt": {
+   "ar": "جيم فاتح بعد ٩ بالليل",
+   "en": "A gym still trading after nine"
+  },
+  "recipe": "b68a9e5b681a6253"
+ },
+ "industries/clinics": {
+  "width": 1600,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAABQBQCdASocABEAPt1iqE4opaOjMBgIARAbiWoAnTKDPCAhKhIxg7xcQZjK4CvXMPAlgAAA/tE/Ww5YiDwd5Jc0xyV+UpDU86nqDNOvMaq0gG4nrAvPHH70qK5wU5WyZQqlamVgJ3BbUrt6gujmNIBFfKu7Jo0+8aHLK4Y0Vxvv4AAA",
+  "alt": {
+   "ar": "عيادة فاتح بعد ٩ بالليل",
+   "en": "A clinic still trading after nine"
+  },
+  "recipe": "173bbb035fbb6465"
+ },
+ "industries/training": {
+  "width": 1600,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAACwBACdASocABEAPt1ep0yopSOiMAgBEBuJaACdMoSBSCWc5x/ZF6vdNuLT++ZgAP7RP1sOWIg8HZ6w87neU96s2nlKxd3VntxRP4PMF4DNclQF3qP+UVq/Yv2uWy85tcaJiw3rmy9tmaZ0F5/vYz5c0h1tlDSvsXPVAzoozPag5RFtQ0MuEg78AAA=",
+  "alt": {
+   "ar": "مركز تدريب فاتح بعد ٩ بالليل",
+   "en": "A training centre still trading after nine"
+  },
+  "recipe": "d8835c0e0796109c"
+ },
+ "industries/gaming": {
+  "width": 1600,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAABQBQCdASocABEAPt1gqU4opaOiMBgIARAbiWYAnTLjgNgTIIrvBchEetgSmSV+ArlRqAAA/qqrn9pXOj42PVfWGavmGANIgLsfOoxeKTxnUFbQj12oYmeJLBBSk1ZM2JfHKQfLiNMND0jhp17KtgmNip0FJ6kRJLZTHKwa/Wr3Tlj7Yqhf7mnu6UAqzAAA",
+  "alt": {
+   "ar": "محل ألعاب فاتح بعد ٩ بالليل",
+   "en": "A games shop still trading after nine"
+  },
+  "recipe": "63cdb24afa39bbbd"
+ },
+ "categories/home": {
+  "width": 1200,
+  "height": 900,
+  "blur": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAABwBACdASocABUAPt1apUyopSOiMAgBEBuJQBadBDd0NfYvoY+ftdcqVldCAAD+4vOqJjrpTmEx87CUOna+wWCCd9abOV5QxXpNb7SMyTmXU9tcdcOrDDTtT3JqGNvaZhw+mZERrnAqyiuPmHhZMYHdKwJJXwVd9JsSYToAAAA=",
+  "alt": {
+   "ar": "رف من قسم البيت",
+   "en": "A shelf from Home"
+  },
+  "recipe": "bddaa87078f84b97"
+ },
+ "categories/meals": {
+  "width": 1200,
+  "height": 900,
+  "blur": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAABwBACdASocABUAPt1cqU0opSQiKA1REBuJbACxHuN+KAEBVHbCHmOvQYfEAAD+wnId5sHJMyxccS6Sfr9Nqh2CyUPr1EMHAwE57JJ0uXIIc/RyxpSgMfrLNfHWJJ4Xe+AR5nRMRBj7W2xg49v90WderJRmiD0dkFEqjEsfQz8J+EBHsqP9oicgrUSIbqgSoUAAAA==",
+  "alt": {
+   "ar": "رف من قسم أكل",
+   "en": "A shelf from Meals"
+  },
+  "recipe": "c9d688b7bd633c51"
+ },
+ "categories/coffee": {
+  "width": 1200,
+  "height": 900,
+  "blur": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAABwBQCdASocABUAPtlep0yoJaOiMBgMAQAbCWwAsR80NeeqgJZbJ23ZwtdY17ab1PnZhGEAAP7r4dHQu23taOoVw0PJBzDqQIvRl50O5MdzEKyalx+iGJ4VpRu72iv0wtCgXW8N/XcdwyKgIZZca3WJyA4vHPh/sV49Il1aD5DZ5I2aJY14vU1Poq/vu9N0CZHzkFvdQLYmgAAA",
+  "alt": {
+   "ar": "رف من قسم قهوة",
+   "en": "A shelf from Coffee"
+  },
+  "recipe": "fd8dda41ddf9ef1f"
+ },
+ "categories/fashion": {
+  "width": 1200,
+  "height": 900,
+  "blur": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAABQBQCdASocABUAPt1gqU4opaOiMBgIARAbiWoAsR8l+Y8WgVd4FR0HtANETLv0wpMBR4AA/uZgNAh7I8Z5sGmgDfk5WUz4DEfYdOSltqXWWezL8mBUYq0OYO1Z11ua7AlFCs3lpDs4j1ld3cItFWxTmIB09ZaTA7NcdwxgqY9DOIVIe9Z+AJlS0OiJBD0FAAA=",
+  "alt": {
+   "ar": "رف من قسم لبس",
+   "en": "A shelf from Fashion"
+  },
+  "recipe": "00e6ceb7a5407551"
+ },
+ "categories/fitness": {
+  "width": 1200,
+  "height": 900,
+  "blur": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAABwBQCdASocABUAPt1epEyopSOiMBgMARAbiWwArDL2gNhBJ7Wf20qNgI/PQtVveWDeMT2AAP7r4nNCSFa7TPsPoCVhOY1izkaD0YEcRcc7jY96I7W+k8y1StR3sOh1MNhFvWu4AbPPdYfVaBi2NQi6rBBoBZHblr3u7O2eTtoYJ27EWBUAAA==",
+  "alt": {
+   "ar": "رف من قسم رياضة",
+   "en": "A shelf from Fitness"
+  },
+  "recipe": "6d0fdcd0c569b432"
+ },
+ "categories/clinics": {
+  "width": 1200,
+  "height": 900,
+  "blur": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAABwBACdASocABUAPt1gqE4opaOiMBgIARAbiWgAsR7fATN94KEK83tJUHhwAAD+wnD8EOdTtEJzxduiwOailhaFk50dFO8AQt34GgVpzpyDhtcUZS8c8gSB5MyZVqQ9OWtfNNgZiL24e2TOWPv6deE6FpuDmBXAzePbAAAA",
+  "alt": {
+   "ar": "رف من قسم عيادات",
+   "en": "A shelf from Clinics"
+  },
+  "recipe": "2ef0ba8bb568608c"
+ },
+ "categories/courses": {
+  "width": 1200,
+  "height": 900,
+  "blur": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAADwBACdASocABUAPt1kqE4opaOiMBgIARAbiWQAqSb2cCdgBaumoYx6fPy5wPgZzsAA/ujP9wq/blE6DZk2jdEu59evsNAeeuhx11iJ43V6I3PfmT7haIdSeioAVT+FK+Cjisty6/jfpc56DN+vvMx79ru7fRyVmD+dcZTCBtLR4LmSbHHPqAAA",
+  "alt": {
+   "ar": "رف من قسم كورسات",
+   "en": "A shelf from Courses"
+  },
+  "recipe": "ea5a78347db33cfb"
+ },
+ "categories/games": {
+  "width": 1200,
+  "height": 900,
+  "blur": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAAAwBQCdASocABUAPt1cpE0opSMiMBgMARAbiWgAtReww24PHo8MJIrB7Poebj28cga0AAD+5aZlu41PZy2LVPZ4RHhBOpwzTtR1MWs762tjdfmNn1cgNg+sRwSS/voCcUIbdHu+YXRkxSQfS9c0pElByfAAFnix9lS7mrz1fxMlg+CgAAA=",
+  "alt": {
+   "ar": "رف من قسم ألعاب",
+   "en": "A shelf from Games"
+  },
+  "recipe": "c1043f5018a0aa2b"
+ },
+ "products/brass-reading-lamp": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAADQBQCdASocABwAPtlWpEyoJKOiN/VYAQAbCWgAnTKEdV7xgCyp/j+R5BBK//fF6+sBtxVxqVoAAP7i9ldvfb/ncQRNMUlcpkXVN+XXSYO4ss1DMbE8uoML6JauGQrdRxuWFjA/zQTOCihz/tJstywN+FHfo7b0GdOaj7lc76zriP2FQ/xZ4WCnrnGtwpHuB2HIKUNRN5fwbmJqruA6E+Z1pp/PCyD2SYWCBCn37X551HBAAAA=",
+  "alt": {
+   "ar": "أباجورة نحاس للقراية، مجسم مصغّر",
+   "en": "Brass reading lamp, miniature model"
+  },
+  "recipe": "4647c287eaf5fac3"
+ },
+ "products/cotton-throw-blanket": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAACwBQCdASocABwAPt1Wp00opCOiMBgMARAbiWwAnTMcgWEAADquWXyjpvFc07nrLXKim6x3UkwA/M9oaHlAxjLmGBygApPa6+paUAxuB44oi9SCH3Ca7PMgXt6JNj9SOgKnh/j7YuH5CJKotS53YtPxTAutMycarW2czt64AAMbImHET8xAJDEIuU0zpxAMZTnbvwtQzLGzKzQWp12oOC0mVO+tJbAA",
+  "alt": {
+   "ar": "بطانية قطن خفيفة، مجسم مصغّر",
+   "en": "Cotton throw blanket, miniature model"
+  },
+  "recipe": "abc8e3a4dab17f56"
+ },
+ "products/six-tea-glasses": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAACwBQCdASocABwAPs1YoUynpaMiN/qoAPAZiWoAnTKEhEfFiWHLAgcDbe34f5dEQzbQeoZi0+AA/uv3nrYz+hf+OIEW6eR7TdfTtFD5G7nFjmgxCEEDIyMn/I5FvOoWn5eC5rgPhOe7Eep7FMKPX9rQaXTccGi48M7Cwl+FX5sfTpWUahB/BgroDnumzsW/+8YlEzAV1O00P7iFWTMfgl7sVKqB9F5AAAA=",
+  "alt": {
+   "ar": "طقم ٦ كوبايات شاي، مجسم مصغّر",
+   "en": "Six tea glasses, miniature model"
+  },
+  "recipe": "173dca3e39b0f0cf"
+ },
+ "products/linen-cushion-cover": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAADwBACdASocABwAPt1kqE+opSOiKAqpEBuJbACdMoR0hxaBqc1I8ovKPa481TlOWQAA+MDDVC0Kvrj8iE9mETFh1DZt16XnY4pI9qTflPQj5ujklFrW3fbpZ/ZKC/taBFFeRm7l5Ze7fAs77s2h2RGJgieeSg4tnWIIp5pGdGwVkG8yeEpT46j7duxTtXYzqJPXjd4KbgSxGyusrOyFRsQqUQAAAA==",
+  "alt": {
+   "ar": "كيس مخدة كتان، مجسم مصغّر",
+   "en": "Linen cushion cover, miniature model"
+  },
+  "recipe": "51f79f0fd7764c28"
+ },
+ "products/stackable-spice-jars": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAAAwBQCdASocABwAPtFYpkyoJSOiMAwBABoJZAC1F0o4ACkYtfUrQ+a5lROYZfCAeWYHgAD+6OgZmQv4SVqtdZMhLj6hEWyHIUE9ZudMy3c0Ti/4tJHrCKO3vfe6FEcbYF7TA0ZLVPCqbaanT2rsNkTG+69IBftOsq6lhXrZIlO6ni+LThy74QoaRp0wFYHTA0fjypMdNcIFs9KKh83Yl12Rsy1srvHkQzAAAA==",
+  "alt": {
+   "ar": "برطمانات بهارات فوق بعض، مجسم مصغّر",
+   "en": "Stackable spice jars, miniature model"
+  },
+  "recipe": "ae9e80f93e91131a"
+ },
+ "products/rechargeable-night-light": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAACQBQCdASocABwAPt1eqE4opSOiMBgIARAbiWYAnTLT8YAYJXuqXYC5AKAWd1ZIcjpxL4pwgAD9RncHVRgP0PQxSfq4tvTpzxPQwqpzL/c4Mfl+ubNfoa6glVev5abNNlI0HZOZHlDmA9a3H/PFXaLivEkmN0+RXeOuCpl+EFIwtiXTioj2DG94JvV2E0fym7Q5YZ24Nxuj7IONs330dbWd6qLOVTk0DFvFNee3hVImKmqJZIQ6AAAA",
+  "alt": {
+   "ar": "لمبة سهّاري بالشحن، مجسم مصغّر",
+   "en": "Rechargeable night light, miniature model"
+  },
+  "recipe": "b0751090b27dd419"
+ },
+ "products/wooden-serving-tray": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAABwBQCdASocABwAPt1ep02opSOiKA1REBuJbACdMuNwGQgAMnC6f8lewpmDSs88S+gwAMdAAP28LuctlFafitGJOdsCN/hshMd4NnDEDA6EPtVKHd9DhHurnfz9sh2rkIoHH5sZIkm3QpaHOjP0998knipTsiJlfDjLR5Z6H/y4M9gE3negbOba4DwITtXA/puSgG/WkwlvN/Xlt7ihsAkeiZ1jQhnWtTQzL/irvv/glkAA",
+  "alt": {
+   "ar": "صينية تقديم خشب، مجسم مصغّر",
+   "en": "Wooden serving tray, miniature model"
+  },
+  "recipe": "d35890364a9287b4"
+ },
+ "products/four-socket-extension": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAACQBQCdASocABwAPt1eo00opSMiMBgMARAbiWoAnTMziBAQ7d9pkOpiZ9CeL2q+08z1ns2AAAD+2V8oIetfKvKR2mIH3qhDLNz/GEyef/Ldj0+hI+EH5HPnf1IpSl4GXwgnfquoxyvxuOGLD8a+76TkSfl+q1X16YfRZQmuxtUHPNiOVAfd1SUKhNMVvLTWsKNblrGl60pgU/OAHBAQQmpzGAA/aCiAgAA=",
+  "alt": {
+   "ar": "مشترك ٤ مخارج، مجسم مصغّر",
+   "en": "Four-socket extension, miniature model"
+  },
+  "recipe": "00db15519fd7a76d"
+ },
+ "products/folding-laundry-basket": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAABwBQCdASocABwAPt1mq1EopSOiqAgBEBuJbACdMoR+ABKm8vBpQ5dYqEky9FTu8RzkBVgAAPjAxOb7QPzim5i/H5LK/HSnZa1B9T6SbE7im+mmOnLUledPXrdzfcvv0W2unmq/0AObZarOOcmAPgrlDb6/+WCcPCbY7QkhowIvbG2QT3K/nRDFvVbm19dJLXA0RoXOOfIAAA==",
+  "alt": {
+   "ar": "سبت غسيل بيتطبق، مجسم مصغّر",
+   "en": "Folding laundry basket, miniature model"
+  },
+  "recipe": "5c55a9c0b99de66f"
+ },
+ "products/enamel-cooking-pot": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAADQBQCdASocABwAPt1eqU4opSOiMBgIARAbiWwAnTMyGVgGAEHTTIPJlL0Ak5++FeK+GjvvylsAAP7L0A1Y4GmLDJ9ae5O9f8oaZw+49K8F3jyaaoZb6Fhl44TyyXVmIxvGyEZHse7JNHgYLTjUSmDuRODxFe5j5XViSERFoXi2Mk6m8aEjYCDPYp11H/GMMdk52zHD6ZT0YzYzm5XgAAAA",
+  "alt": {
+   "ar": "حلة صاج مينا، مجسم مصغّر",
+   "en": "Enamel cooking pot, miniature model"
+  },
+  "recipe": "083b97b7681daca1"
+ },
+ "products/family-koshary-tray": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAAAwBQCdASocABwAPt1ep02opSOiKA1REBuJbACdMoR5n0AAGVy9dQECXESaMWfK9eHSQAD4wKp/JHUybVN1YxFeg16T4jsMWtN+E2rj1sAw7cwe4MSI1GFwjFEKGog7tfpP9Hzq491KaYwEuBwSmgp0uvff4v2mSw/x7K2u2LWI6vVAOovL0/5r2qsMpa/prLw5/cH5qFFXvdv+ibU8Uhkj6y5ZAssnlkYUrnXqq9WbAAAA",
+  "alt": {
+   "ar": "صينية كشري عائلي، مجسم مصغّر",
+   "en": "Family koshary tray, miniature model"
+  },
+  "recipe": "8778fb966d3b41eb"
+ },
+ "products/chicken-and-rice-tray": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAADwBACdASocABwAPsVQn0ynpKMiN+gA8BiJbACdMt8E4AL5JDl+IPJlwzFmf1I0LMAA/uL1OVAyKGORBBJJasi+kW3jUGst9zBLizKqWNPCzpew1ppH/d7PDgD5SPQbcStr69X4y8HDXEn1JwqyZ5XTDGZbq9n8eXNrdN7qSbzfw/sKInAuXxLVCQDkB4ly7nuqWt56WX7Q6NeZhoEjgKiGmtd+5BSt4qKe+7NwxkI/WIAA",
+  "alt": {
+   "ar": "صينية فراخ ورز، مجسم مصغّر",
+   "en": "Chicken and rice tray, miniature model"
+  },
+  "recipe": "1efbe0b17ff0437a"
+ },
+ "products/macarona-bechamel": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAAAQBQCdASocABwAPt1mrFEopSQiqAgBEBuJbACdMzQ1QAxO9hhecxHT6JDSPAbQSiMAAPzPF3xCIoJuU0nUZR2JndwSR6vz0lRgF/+V5nfynyetA/yfVfipkuXZe1vfV1cHiUwhYGMWv8EHRRJSzN9dMb6kJWKq+RtzZeyamNOOrSFJuI8TrWEDylm5QjGxgf0rJ++h1PRydSDUIzAx+zl90gAAAA==",
+  "alt": {
+   "ar": "مكرونة بشاميل، مجسم مصغّر",
+   "en": "Macarona bechamel, miniature model"
+  },
+  "recipe": "7a458d5a8ec0f35b"
+ },
+ "products/hawawshi-four-pieces": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAABwBQCdASocABwAPtlWpEyoJKOiN/VYAQAbCWoAnTKDNWSOgGXdvCM5D32AjDkV/XL1vTxAAP7ZXhnaiVceEduL6GPOcXReaOO/18MymqUgOcaKJOVIF1cM2DaEenX81/pwngeaGQquWu0vqNRmEK7tggSDtkW7Bw5M9fj08bwct8t3dMKOHu93J/4pILiM5Pr7PCP153Heet20pkh6fJ/8dND6k7u4BJksp7wAAAA=",
+  "alt": {
+   "ar": "حواوشي ٤ قطع، مجسم مصغّر",
+   "en": "Hawawshi, four pieces, miniature model"
+  },
+  "recipe": "41b8f34d2613a0e1"
+ },
+ "products/mixed-mahshi-box": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAABwBQCdASocABwAPt1kqlCopSOiqAgBEBuJbACdM2h86BT49FuMip82xwgOOcxlmKWhMn9wAPwanBbgKa4T5kNRBGkGC1MVlw1BcZLaqSZltr5uVDVfzwV4WV8j1isygHg8axVPg4kWsC3PTterReeu1rSVP9ElSKxr1EA8xYL3z2+Wfrbv5cYRTpHqVGsV4v+IIQA0ZZOSNze5iqnYyhN3hvjWX+OwxJM1dHCqPNsO5JwAAAA=",
+  "alt": {
+   "ar": "علبة محشي مشكل، مجسم مصغّر",
+   "en": "Mixed mahshi box, miniature model"
+  },
+  "recipe": "09ae16cff363579b"
+ },
+ "products/lentil-soup-for-four": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAACwBQCdASocABwAPs1QokynpKMiN/qoAPAZiWoAnTMj2AbckBvJoOF/G924z4E6btXRYoOrDCgA/Uz182EHUaQJdQSzu/lzgQ8437rQzpDlhWn4Zs6GigY8yF6MCj0QSWjfcHV4Gkz+SKXpS3YxI0Rtjg1k0agS4ykC8JIHtX0H5s+jCI+v6G29zr2CmAGlpp//GhmFhX3hwenZ0tWgOSncMCQGDd1OFX46eNkCu/2+IG7o4+KcvSAA",
+  "alt": {
+   "ar": "شوربة عدس لأربعة، مجسم مصغّر",
+   "en": "Lentil soup for four, miniature model"
+  },
+  "recipe": "ad4dcc8c96d7a7e2"
+ },
+ "products/grilled-kofta-kilo": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAACwBQCdASocABwAPslYoUynpaMiN/qoAPAZCWoAnTM0OY6CvAALqqrN8DxYovArXnxOB9tcBgAA/ujtbSCYlX+Qi8BARoOiTXxr2LWKHADbsjuWE0tF1IcGeD+JRGKhudf7hlJVQOUPR3fN+nQH0EAidYSf+EpneSBv3KxDyVq9qW1J6m3lUMbc3/Muei9cuazbE4V7zNaNoB+nxmYAAA==",
+  "alt": {
+   "ar": "كيلو كفتة مشوية، مجسم مصغّر",
+   "en": "Grilled kofta kilo, miniature model"
+  },
+  "recipe": "c34b4a2a00ae20f4"
+ },
+ "products/late-breakfast-box": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAACQBQCdASocABwAPt1ep02opSOiKA1REBuJbACdMoSBSA9A1lJ8qrXbMYBcffIiaNj39Du6gAD+A8bH30L+8qYhGCJpv8AI/lgVQmiumPTQdXkte79jqoRZ7KM+G3a+BsU13Nw0QXOuguGjyNEhOW4Mz/e4WXLO5ziPrp1YKXZ+6BodpPQk3lCmrRXKVn1yvWFyXFK7SbgDfqg+25q3yPUcC/nFLcX70AA=",
+  "alt": {
+   "ar": "بوكس فطار متأخر، مجسم مصغّر",
+   "en": "Late breakfast box, miniature model"
+  },
+  "recipe": "20ba0179db6c5b73"
+ },
+ "products/rice-pudding-six-cups": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRsIAAABXRUJQVlA4ILYAAADwBQCdASocABwAPt1eqE0opSQiKA1REBuJaACdMyX5joIqMB07mb/duSWaxHw1WMdyBwxl5zdlwAD+7op38qopEYwHFrObSAsoqnx8LbmrjrxO4dEWxCnXsxw1J9S+8l8C+a/bCRbRVDSuiHmww9IsA68dbPkkecJZrBfiRBbISGmxUbXYO1M7V6BYyXgjnHWYSiBKNQuhGQV4kFfIBcLyTUEAmKoKKDf9tpaQOTpza4jVqNgAAA==",
+  "alt": {
+   "ar": "رز بلبن ٦ أكواب، مجسم مصغّر",
+   "en": "Rice pudding, six cups, miniature model"
+  },
+  "recipe": "4fad64be9739face"
+ },
+ "products/oriental-salad-set": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAABQBQCdASocABwAPt1kqk+opaOiKAqpEBuJbACdMxx4LfjgGwmBWwGTCzWJM0Wemimvk1QA4YKWFsTgqcZVf0ej1GTlWxyER+5Xvg7Q25B+A/rvnaMmwM4nJPrUScYmn0DvPZaDdeGAfsrygh7ctDPyjLRF7ebO2TPPCIaf60Chem/Lk2CJVVMwlnG40nZlAp1ZciVQYFgPTG46/4rGFNpneeX9VRgiJTA6fc9aUAAAAA==",
+  "alt": {
+   "ar": "تشكيلة سلطات، مجسم مصغّر",
+   "en": "Oriental salad set, miniature model"
+  },
+  "recipe": "b12a1fce439bd8dd"
+ },
+ "products/turkish-blend-250-g": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAAAQBgCdASocABwAPtVYo0yoJSMiN/VYAQAaiWwAnS/COB1mtuMBz4MM9H8ggtNn4vKA9G+2WPdrZcAA/u6agYg3pmCN/fue0dRwPwPq6LZhlyNR/O+DN203F28i+y7ChK3ki+LfH6WiB7S/Hr0BHsGltEG3E3txvK6PThTwh9y7Z9KHUaiuJoc3Ql19FfQW0/S0f2lD9At/NyaNc7ubyRBTLons3WBHQc3sAAAA",
+  "alt": {
+   "ar": "بن تركي محوّج ٢٥٠ جم، مجسم مصغّر",
+   "en": "Turkish blend, 250 g, miniature model"
+  },
+  "recipe": "d5bbf00d4819f0db"
+ },
+ "products/light-roast-250-g": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAAAQBQCdASocABwAPt1iqk+opSOiKAqpEBuJbACdMuN6SBD7A1p/8e7lneHr+6ssI94AAPxyDj9viiEkgaEIQ0XWfr8fY+k3ailqOAL6aqV/PxvVNLFTQxXThj6I4Goc/bO6ftyeUhA/zQxae9kg5z6grb8+qOPH6yLaGejmTKsxVJg3ZoXtXeKor9bZXsXAw9YRbgOZAp0qvG3LFzxZAAAA",
+  "alt": {
+   "ar": "بن فاتح ٢٥٠ جم، مجسم مصغّر",
+   "en": "Light roast, 250 g, miniature model"
+  },
+  "recipe": "4f741cec3047c647"
+ },
+ "products/copper-kanaka": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAAAQBQCdASocABwAPsVOn0ynpCKiN+gA8BiJaACdMt6/UD5L/Ey3Dfc1zOBLP/xmcCtgAP7o0wbUQ2niznaSnYCZtpB2dbMQs9kCwjOlhkvc5+1FmGvmpZldnLbY08Lb6hofgfQ2qN523Fya7vxeqVf8c+Bec04eVKmNxhFpjq4K8ZYXkOvzdCCA2pjLoZonaeB1c9oFZEl86LAA",
+  "alt": {
+   "ar": "كنكة نحاس، مجسم مصغّر",
+   "en": "Copper kanaka, miniature model"
+  },
+  "recipe": "1a8e945780666a7d"
+ },
+ "products/home-caf-kit": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAADwBQCdASocABwAPt1iq08opaQiKAqpEBuJagCdMzQ1cLYzPjKbaAApQoRk1bzpwwn9Jv9u4w4z4AD+2V7NRgQoP4S+47l/p9xBe5u/1zFV9mxEhrZvFUHlVJO6f1g3v8a7Nx47Lx7uWAio8nnWAIGo2Ol/5anZ6y7fmZ3OTLXKEeb63McZyt4XRRzhBJsKdPmzsDzywK0TbHNFfAh2FfXKx289/zWtDdgwhz37Tct9QWAu2BDJfYTAL0HAAAAA",
+  "alt": {
+   "ar": "عدة قهوة البيت، مجسم مصغّر",
+   "en": "Home café kit, miniature model"
+  },
+  "recipe": "a46632a59c7a4476"
+ },
+ "products/cold-brew-bottle": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAAAwBQCdASocABwAPt1ipk8opaMiKA1REBuJbACdMt686BKFT39DDUXXoa+CepaLfO1GgAD+TffX7rU3mTi9g2Ip8OykZgl0rRAi2bH3LdtH29MFvF27DLYWVW3KsTQYia9721nHMZxDgUXcICbckbO0+Xzx5yDuiKzZJyD4fCGovDwUsLrMY6gjlsQ8koyv4unOGsLviDVohpsevfsCAAAA",
+  "alt": {
+   "ar": "إزازة كولد برو، مجسم مصغّر",
+   "en": "Cold brew bottle, miniature model"
+  },
+  "recipe": "4b6b81050b58ac52"
+ },
+ "products/hand-grinder": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAACwBQCdASocABwAPtlWpEyoJKOiN/VYAQAbCWwAnTMy2DXAbaAAliov9G/AOaowMU4fLkl/sgAA/UcT1saue1GXEbj4wcwh453c+zUDz8qHr9Bide+uNQV7x36EC3jK57fJ8CtFFPiLz83IT/e3lDoC+eDFVtXyYX7xpqGQpU48nhxK8Cc1lWTLQNWrbcpSezmPYLzZjqerhhbv7p300um8M/IW9DB2AAA=",
+  "alt": {
+   "ar": "مطحنة يدوي، مجسم مصغّر",
+   "en": "Hand grinder, miniature model"
+  },
+  "recipe": "1eb7f9028ce35411"
+ },
+ "products/espresso-cups-pair": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAAAQBQCdASocABwAPt1eqE2opSQiKA1REBuJbACdMuN5aBLf09/uoyRLtN0RNzZ1FzggAPzPGGBnCf3wN04/r80U6a6/hM4AflPGxPamTVOD3CpnD2wMn1X0YoeNhtKsOSstbE3hHHMLRul19qNsOkudkfVzjJqm+NEX4XCrLzYk5bDd8Z94a57H2cQWZjHXkSxqF8QmzC2N0AAA",
+  "alt": {
+   "ar": "فنجانين إسبريسو، مجسم مصغّر",
+   "en": "Espresso cups, pair, miniature model"
+  },
+  "recipe": "b497ed4112786f9b"
+ },
+ "products/hibiscus-blend": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAABwBQCdASocABwAPt1cpUyopSOiMBgMARAbiWYAsR7T7HQkqD0WqamcFMvW4CXrXQCtDAYAAP7Y7V6pVRwKsk701hpkCDMELWwYR296ye3RdLVYaSMawK39KMmtK+96832KU6LqtwNSQ/NJ/4V+aeMu7xfxnW02bktrC81aO9slSxtOF4BMUjwjhiFUeqDKtCNlLMERsYL3gbuqxGzqYwmosgAAAA==",
+  "alt": {
+   "ar": "كركديه أسواني، مجسم مصغّر",
+   "en": "Hibiscus blend, miniature model"
+  },
+  "recipe": "a1456b7eb282b754"
+ },
+ "products/date-biscuits-box": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAAAQBQCdASocABwAPt1kp0+opaMiKAqpEBuJbBeAAbyLDCtOAAShS1tbJuPysIKdADAAAM4d9NBnCE5dpfiv8KCz/Q/yPyuztgbzJ1Det14eX44lh2IHNWwdTBUDcsUZHmYDJ85eWl/atUjcbKILYVRHSxTtQ0bDhQ9+VBSqXdk9Que+dOawNEr8liepCRKJIK3ZudbopHoBAH7AUyf+ZzGHtVtczTJsmKBVJu44OLFpwAAA",
+  "alt": {
+   "ar": "علبة بسكوت تمر، مجسم مصغّر",
+   "en": "Date biscuits box, miniature model"
+  },
+  "recipe": "3fab9b5c9450d6be"
+ },
+ "products/french-press": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAADQBQCdASocABwAPt1ep02opSOiKA1REBuJbACdMoR0kN2BHY1YecGqypW+K3mvTsnzIR7977wAAPwanDfvEgqJJg5Bq5vJ9F+QJfuctQXGS2gELbX9e33ZRgh5A7kq1zADn1G6E/wYmQ1E+VfLZo3owHCAFb47Y/EHeKej9kjdKj3WZc7VVGSP5XzMM0lkL6bvz8T8LT6u2khpWDlABtRNjcZ4oAAA",
+  "alt": {
+   "ar": "فرنش برس، مجسم مصغّر",
+   "en": "French press, miniature model"
+  },
+  "recipe": "af0df4cb6562db8c"
+ },
+ "products/heavy-cotton-t-shirt": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAABwBQCdASocABwAPt1YpkyopKOiMBgMARAbiWwAnTNofR9AOMEBTh64f4ZSzf82LAt7KrvAAPzPF+3e/AGnO8BKff+r3piE7p2FNIXNN40n/KfyVSnoefkQfu47atzxC1esE2SX7/zyxohX5XMYIkjEULa6zHRcQlZxIEmja2JlA5dW+gutZw4o1TFHK5QI6IQ4t0Bp2v8AAA==",
+  "alt": {
+   "ar": "تيشيرت قطن تقيل، مجسم مصغّر",
+   "en": "Heavy cotton T-shirt, miniature model"
+  },
+  "recipe": "36ed5be13f622b49"
+ },
+ "products/relaxed-linen-shirt": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAABwBQCdASocABwAPt1irE8opSQiKAqpEBuJagCdMoR5aA/vzT96O7VwjMv4I54w/Tos1VwAAOGCw2kqkmxwAlGLIoyMpRcsS8kpvjG6Ur1mbIj6antLn0096cQu0u7+nhP8Lkgr4Dr3hDgz91aT5K5R9/BFtsJqAwYE+q5Md0Di7wgwHwzVUuDkFM6FVPN7Zs7dlVCZ1AITu9bw8Lh16dbRVbV22QAA",
+  "alt": {
+   "ar": "قميص كتان واسع، مجسم مصغّر",
+   "en": "Relaxed linen shirt, miniature model"
+  },
+  "recipe": "fd6caf651bfa3e87"
+ },
+ "products/home-pyjama-set": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAACQBQCdASocABwAPt1eqU4opSQiMBgMARAbiWgAnTLjcABtDNXvIwgRIHjW5blvktiy12FcAAD+7ohbzAGauU3wKCvGxl2yo5tOHvJ67usU43p1UEAUPIog2naO1V8BwVQEt0ET92HE+ckgAKdK2OLYLOpm4Q25JPi/gVpUUpr6Pf61zKWPYaRnG45H7xJq8I8C9wWnxRT5lN+L65gt9XHabs7JtgAA",
+  "alt": {
+   "ar": "بيجامة بيت، مجسم مصغّر",
+   "en": "Home pyjama set, miniature model"
+  },
+  "recipe": "fb92adec34094d16"
+ },
+ "products/knitted-scarf": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRsIAAABXRUJQVlA4ILYAAADwBQCdASocABwAPt1ipk8opaMiKA1REBuJbACdMuNwMLYz5vKGIAAie8GOD+XiM18qLEVQkNzKUAD+TfZX0APvdaMQ07G24UCH0Z8JP8+wSKJQb1VvPZNmt2NA+TqZkkf2WSuMTpfO4TjwTcdoJpzTLWycUZ/8d+Gh3CL/Hrd7VaMhs3fJFL19Z7rWYy6s3mZuein3wbZw+fLPv0qg3HDgWRmPDV3XMlpC3ZOvh2LT2uVyHQAAAA==",
+  "alt": {
+   "ar": "كوفية تريكو، مجسم مصغّر",
+   "en": "Knitted scarf, miniature model"
+  },
+  "recipe": "af1bbc9d051969b2"
+ },
+ "products/canvas-tote-bag": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAADwBQCdASocABwAPt1kp06opaMiKA1REBuJbAC1IUE52JNArt3/B+632n2tUd6KvnhuPbBQckI3QAD++FQtYa0ybFtWU6WW7xY69UXlfJ26LzaGN/qTtrV7Lz9UMW2Lp6Lz/UQcIXjXZ18g1KRbYfqrhRhHl1VTdz4/QK9nhnkhYOAt22xn/C8BIG7Ok+ZEFOWOZO5ojwNBdrt152xjsJz3Szc3J7asjZi8xHfeP9ekiaAAAAA=",
+  "alt": {
+   "ar": "شنطة قماش، مجسم مصغّر",
+   "en": "Canvas tote bag, miniature model"
+  },
+  "recipe": "804e8e416ac41151"
+ },
+ "products/everyday-hoodie": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAACwBQCdASocABwAPt1gp04opaOiMBgIARAbiWwAnTKEdFi3ARe6Mc0f8nMOgOGGNdPlTfIXfgAA/M8YYGcKNLCLP48AW1AXi8WxDDE5FHWuDo/VD7mJLK8sIDu7OP9okQqnPqQ43jD479eSlUuRSbH5oEJT6AwYKtbO5+UY/WcoaU7Oy40DH8qqh288NERD8w4c9xlPwA+IftGlpFkwAA==",
+  "alt": {
+   "ar": "هودي يومي، مجسم مصغّر",
+   "en": "Everyday hoodie, miniature model"
+  },
+  "recipe": "0659135aaf4d4f7b"
+ },
+ "products/wide-trousers": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAABQBQCdASocABwAPs1YoUynpaMiN/qoAPAZiWoAnTLjeY6AA46KB+f7SvkLn6fSv73wLAAA/ujoIyQ04ahT9p8Np6Ls9fcdkEH5d/ckk93LyGCd5d3dAfbI5BxoVyox1A/+2dd987bHQt7obuh9Xqj5Xi272QWs5T/XZarS4PIMNP2c/4Yvs4xdAGU8NRFtPQDJU48XUcdATq05h/sdVA5htyV7u/eLzAAAAA==",
+  "alt": {
+   "ar": "بنطلون واسع، مجسم مصغّر",
+   "en": "Wide trousers, miniature model"
+  },
+  "recipe": "4a54caa25ac3b03e"
+ },
+ "products/socks-five-pairs": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAAAwBQCdASocABwAPt1UqEyopCQiMBgMARAbiWwAnTKAAagf8UzelqCzR8WGfBfLWzjU/AD+2Pakc3lGHyMzECP7AWFCPi6LzWePap2LP4FpXzfYcJn7orNUkoTdpXmUm/M6nL5QskWKgk6PyJy6ioOajh2+1xywrNq3gGEmf7Z+8oadtEQkB3yC1niL8xYstMos6NJL/UHyPaPJwdtUN/x42kXWt5LpAzGrAVx4WAA=",
+  "alt": {
+   "ar": "٥ أجواز شرابات، مجسم مصغّر",
+   "en": "Socks, five pairs, miniature model"
+  },
+  "recipe": "4bb35938d48c0ad3"
+ },
+ "products/printed-headscarf": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAACwBQCdASocABwAPt1gp04opaMiKA1REBuJbACdMoR5mPZA5CJMlVHXM39sIIR6H+tsnmgIkAgA/BqcRtPmUMN8PoRmS3Y1/eDGiTsqzC1K7swsoBPNymtoJ0yXV0xIRyi7LK3zCSWznYTNVW04jSGA9pQwl2PmNbx2at5Mrun2jPFjSAaYn5cBf8NrvCDxWymVWkxnGG3N1pPbnbHyoHSTOb8o11kzgMAdgLI8AAA=",
+  "alt": {
+   "ar": "طرحة مطبوعة، مجسم مصغّر",
+   "en": "Printed headscarf, miniature model"
+  },
+  "recipe": "7d37776f530c4870"
+ },
+ "products/denim-overshirt": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAABQBQCdASocABwAPtVWpUyoJKOiMAwBABqJbACdL6IkGmACY/4A25SFL3pI+ZtMSSoXD4AA/tpSeEEuWOKQC1Y1aku7LrXMTfzmcYlWULuWZvaR/3Kw5+PhNNeXY0hJw/O9IEe5c7xi0bemOiWAQPNGSyJdzmAvrUCRVhNnZ4WEKn6bxlEv2XV3LrIfz9hM7b8qiq9+bl8lf+oAAAA=",
+  "alt": {
+   "ar": "قميص جينز تقيل، مجسم مصغّر",
+   "en": "Denim overshirt, miniature model"
+  },
+  "recipe": "6a0f30c5731782d4"
+ },
+ "products/non-slip-exercise-mat": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAAAQBQCdASocABwAPt1iqE+opSOiKAqpEBuJbACdMxL+4BLG1f1LRVbuemBHUX+C8tUAAPzPF+3e/AGnO5uumfkhv/R6qKM3VF+Qe0LMrRk/cK7Nj3jU+xun7px95zPlV2o3uphQ39rGWEs1bMBdkAonMuSLfXIqjluracGAhYSAY7OY9+IgQw868Ujob2y++nppjMXRmB87Aktbg2d0WAAA",
+  "alt": {
+   "ar": "مات تمرين ثابتة، مجسم مصغّر",
+   "en": "Non-slip exercise mat, miniature model"
+  },
+  "recipe": "13e9de0d891ced5b"
+ },
+ "products/resistance-bands": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAADwBACdASocABwAPt1mq1CopSOiqAgBEBuJbACdMuN00A/uUF/Togl28T6jdxE8iqAA4YLDaSqSbHACcMFHzIwG0Yai7ACEpbRK/q/1Zvq+u8DYOoo59W9+lKGclfEmf87pwIiVkpNU0ayC5ZF3dxu56uByuAvzezNbcccAg+yP265tVLUv2gNPiczfDNfYg7s0Tb/TdhiXMsODlVupm0jUZiOVB6KZACy8SDLlT7UAAAAA",
+  "alt": {
+   "ar": "أساتك مقاومة، مجسم مصغّر",
+   "en": "Resistance bands, miniature model"
+  },
+  "recipe": "504edeb2bba0722a"
+ },
+ "products/skipping-rope": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAADwBACdASocABwAPs1YoEynpaMiN/qoAPAZiWQAnTLiLHRJUHou2zQo+PZ/Ix0xeiAA/uL2V299wF1rPyz5efh/kR6cIICCTZacTYNpMDTyqYAc82RLpkXH2voOgOnXQ7EeSPB2TailaMVAvMaxBr6ORoOywzdAUTksxkgWs/VnZGy7iq7jE6miRaaBMBAAAAA=",
+  "alt": {
+   "ar": "حبل نط، مجسم مصغّر",
+   "en": "Skipping rope, miniature model"
+  },
+  "recipe": "e3352704ffe2f5eb"
+ },
+ "products/pair-of-5-kg-dumbbells": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAADQBQCdASocABwAPt1eqE2opSOiKA1REBuJbACdMuN06RPAMm7vjGwkGz2LCc4Nb7FnyDiNlaHgAP5N99futTeYzIhhmMVx+TZmhYdpLktDNyfDz2tHY7WWrKayrOdK/Xwmv3HZLjKw7e85mB0txHhYtWvZegffiD+O/FxPwjT8d7jhUS7lK97WVlAmuF6Lbk2w9VoHI/nqcPDav6glpw54HrrNzmkj/ug4AAAA",
+  "alt": {
+   "ar": "دمبلز ٥ كيلو جوز، مجسم مصغّر",
+   "en": "Pair of 5 kg dumbbells, miniature model"
+  },
+  "recipe": "49c911835c88b58d"
+ },
+ "products/massage-ball": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAABwBQCdASocABwAPt1mq1EopSOiqAgBEBuJbAC1IUFTHg2IyEFuJHM/CbHWZDt4EA7a1oIAAP71eGp57S200EJ+k8jEDR/6suv1N6kft9+6LKkYb8zBY2Y83r69r7mleflKBHe39pysItJW3E2UnFt9E3QHhwozwbpqIEiC/2DR62vm0AHlm0sNLXt+rrzR7yceuk0qGJbKrrdNjiDv7Ji1cZAAAA==",
+  "alt": {
+   "ar": "كورة مساج، مجسم مصغّر",
+   "en": "Massage ball, miniature model"
+  },
+  "recipe": "c31d4322642aef64"
+ },
+ "products/steel-water-bottle": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAACQBQCdASocABwAPt1YpU0opKMiMBgMARAbiWwAnTKEcCaAAac87SEuT3rt6Xgy/qooPXBpAAD8zxhgZwo0sIs/kUrBMTBYbbqXB59hC6itgO532/be4T7RAoo4xxmEINa9upGLTq2WS9u1Fn8GpBnz/bVphBwhTBwAdwc+GFfFj+XNR/oxPkSPNmXAfAHxZQeBJdQtF55TLqrf99kdIuwAAAA=",
+  "alt": {
+   "ar": "إزازة مية ستانلس، مجسم مصغّر",
+   "en": "Steel water bottle, miniature model"
+  },
+  "recipe": "6ce5e438fcf9212f"
+ },
+ "products/balance-disc": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAAAQBQCdASocABwAPt1eqE0opSQiKA1REBuJbACdLzcA59Xa8L51sJJ/8IyB9iAbtIAAAP7jNXhsSOBjYJGN/sP+udBErR7aR1vT2FTk5hguiOK50omT+fYJ5ADDlGmC/doBe+Tsy0bWcXep/3/xu8EbzmopTSg1qjipL/ziDucgSudq+rYf+8ZjuxDvPZG6/pOcDF8wB9HrPIu5kRIzJQqMWMQdMYTnYAA=",
+  "alt": {
+   "ar": "قرص توازن، مجسم مصغّر",
+   "en": "Balance disc, miniature model"
+  },
+  "recipe": "53074278c6d1f0dd"
+ },
+ "products/cotton-gym-towel": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAACwBQCdASocABwAPt1kqU+opaOiKAqpEBuJbACdMoSA2BTMYF2ybu4Iar9Ls+reGvtT/3zwVIAA/tj2pHN5Rh8aWWVzx4xLro/x2w+bbvO4OvUtaB/sXhfmDiDrCELRlJFD3JR/uDQD/7pglnfMYUfLa7ZG5x3cP9QMtcOx1er+BSa9xfyjB4GPwEEwrH7jSPNk/fQ8OzBaZGiUCWymJN++pK1PoE6Z7ZbHlYLFSXsicQhIy3MkbAAA",
+  "alt": {
+   "ar": "فوطة جيم قطن، مجسم مصغّر",
+   "en": "Cotton gym towel, miniature model"
+  },
+  "recipe": "0dc9d4905f8ba58c"
+ },
+ "products/ankle-weights": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAACQBQCdASocABwAPt1orVCopaQiqAgBEBuJbACdMuOCmBMrEMSDMox6vC9oduX3ynxOnXcgAAD8GpxG07+QutGsYZWWwIse6ppJORxGoFEwA+vb/JBD1j8Svkivoj9eOtXUvPNuEd0fBsB7twuweMydGPJw685RmPShJs4E8pb0M3uLeGiwqxICK4BFvN8vz7RO3ZQnrSnw7uEPpYKMdn29X5X09UXJUkAmxcmAAAA=",
+  "alt": {
+   "ar": "أوزان رجل، مجسم مصغّر",
+   "en": "Ankle weights, miniature model"
+  },
+  "recipe": "18b0053e8dbe1fd6"
+ },
+ "products/foam-roller": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAACQBQCdASocABwAPt1gqU4opaQiMBgIARAbiWwAnTMcgr+pgdOulXf90h7vA0NQUrt5xMl7gAD+2O0wAEDlOAnkmAXAWc3ubHR/JfbSuIPUVWozy9DEUxw+2DiKwYfjB6bYHsZflB9HwWURZawtnxVFZ4xA9aYymptGr+9ynuelWgLYzOqOvhWKy561WepkPJvfVF6HNRiATeaURZ5uSI1jwGk52U/XS5XaAAAA",
+  "alt": {
+   "ar": "فوم رولر، مجسم مصغّر",
+   "en": "Foam roller, miniature model"
+  },
+  "recipe": "e100bb1a3dd0d3d2"
+ },
+ "products/general-check-up-appointment": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAACwBQCdASocABwAPt1YqUyopSQiMBgMARAbiWwAnTKEfOhAyB9vohXU6zoiWXAW4LowxF4tbIAA/u6ag+3ykGSf8aOMt6WG3sLhxS8+X2L3WJdJL+3kEAPdMvU60ZrNlX2LLw2QET5aNDBeOSOebUk8lyN+xujF/M8mMb+sdTqheh4CqFX2UruV1guIntJYO9FYHcpomYaAAA==",
+  "alt": {
+   "ar": "موعد كشف باطنة، مجسم مصغّر",
+   "en": "General check-up appointment, miniature model"
+  },
+  "recipe": "41c89d630e9a8a46"
+ },
+ "products/dental-check-appointment": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAADwBACdASocABwAPt1aqE6opKOiMBgIARAbiWgAnTLewpgTB6NIahBkvgQGEB0kWBAA/M8X7d79oYkC0urQL/Wyy1XuxFa1z2ctAbUbIB3Cu0hRMn2Tv1G+mLa5rOgiibiKWliQlNVqZfLzQJMlk1YZ9mz1I8ZB3a/JGWCgOQR2Wp8ipQORYok7wR/0bGet+UiDkO23FA9ZRBI3wmpsOv/AAAA=",
+  "alt": {
+   "ar": "موعد كشف أسنان، مجسم مصغّر",
+   "en": "Dental check appointment, miniature model"
+  },
+  "recipe": "01c4f7629868530a"
+ },
+ "products/eye-test-appointment": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAACwBQCdASocABwAPtFSpkyoJKOiN/qoAQAaCWgAnTKDJ6y91/H0yyMRdpp2UFhDsoVSdLiqmgAA/u6Km8xv+i8I/b9cOGAXOtqS1MFhaU4SWmki1Cc6+UJ97WUEGukaJVtfWNNlfdmbuI8R/38rh0wbBfVm0bedgGolO2v3Un5WY6DgBxr80F/shb8XZm3gKyfIA8+atYW1dCDp8mphooxbPQAAAA==",
+  "alt": {
+   "ar": "موعد قياس نظر، مجسم مصغّر",
+   "en": "Eye test appointment, miniature model"
+  },
+  "recipe": "b745659b8c849153"
+ },
+ "products/skin-clinic-appointment": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAACwBQCdASocABwAPt1eo0yopSMiMBgMARAbiWoAnS93PNjLwDkaUlqBQRi7SzzgX8ibUTiOkXAA/tjtMF1nhmVzcXKbqDQ19krgXm8/r08V+UPWJPZeCagkBc7Z7XQi9An2nuim2WJlyvOanlbXBkUj10LZzXOpPDLCKwBE1y36AchVHiC+lPk6wYfoigewjM0alMBqQsq6txKCdI2vHGjz8AAAAA==",
+  "alt": {
+   "ar": "موعد جلدية، مجسم مصغّر",
+   "en": "Skin clinic appointment, miniature model"
+  },
+  "recipe": "d373e4c59023b674"
+ },
+ "products/children-s-clinic-appointment": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAAAQBQCdASocABwAPt1aqU6opKOiMBgIARAbiWwAnS93QtYSRM2RoPJIRQub08bsr8JgAP5N99futTeZOLeJiOQ6gAxcwP3VQ2RcFvi78qmLRpuPa0eub8yXbyWy0pkFgkCi2jorVlgFL/DBi0wrum71g4gLiuBV5qz5NWAm44AVKfVsN5tp4PX7867EVg5wTbMW7mTrP4XU126NgWQOrftxC+yL3m0WGghf71jiB9QAAA==",
+  "alt": {
+   "ar": "موعد أطفال، مجسم مصغّر",
+   "en": "Children's clinic appointment, miniature model"
+  },
+  "recipe": "20e905e15516bc55"
+ },
+ "products/physiotherapy-appointment": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAADwBACdASocABwAPtVaokyoJSMiMAwBABqJbACdMxDZQAfkVl3AVrLlwU3pgKvLpsAA/UcT1saufz/lechNM3WU2kHgwpA+rKJfcR9tAeyZkAQYvXIW5n7TIFp3tIsXk86knRvw0cXNteg70n57/bkHPqr8cyxA60VIEge44Soj2Oazljsz8oM/S7TUEope9avOPPrZpSYeZhVuRqXPrAqnAAA=",
+  "alt": {
+   "ar": "موعد علاج طبيعي، مجسم مصغّر",
+   "en": "Physiotherapy appointment, miniature model"
+  },
+  "recipe": "db96ad486157b3a8"
+ },
+ "products/nutrition-appointment": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAAAwBQCdASocABwAPt1cqE6opKOiMBgIARAbiWwAnTLevOgStFhACIUt0oN7VZrrTQE3UAD8zxhgZwn/LHAw9Q/V8gGfDmmih7DeR1TzmFHWLZL46opnEXDLqX5Ny++cX3HG2AadkJ+8pAfERH5Ad8Dnaek46vgL4wHOqoq1/jRN4BXJzxfWwcBEqd5Uh9ea4dVS0g8h/ZQAAA==",
+  "alt": {
+   "ar": "موعد تغذية، مجسم مصغّر",
+   "en": "Nutrition appointment, miniature model"
+  },
+  "recipe": "e540d8926111a596"
+ },
+ "products/ear-nose-and-throat-appointment": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAAAQBQCdASocABwAPt1ep02opSOiKA1REBuJaACdMtpBqCOz1/D+KcQT9uwFO8xt5P4AAP7ZPdsBS2UiC+2EcUermVV7i3CZPt0+jJMNMPPwtph3WBOLTblG2jCfniYzPkW72GY0A/F5g2NmwUG51q2dVPedwzrw/urq3+WFU1gtrsNLLnrdKRs1Lh505ibRNLatP49ZvKgHtuDohUwKwYLqsmpugAAA",
+  "alt": {
+   "ar": "موعد أنف وأذن، مجسم مصغّر",
+   "en": "Ear, nose and throat appointment, miniature model"
+  },
+  "recipe": "7d7258d7b6313752"
+ },
+ "products/orthopaedic-appointment": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAADQBQCdASocABwAPt1cp06opKMiMBgIARAbiWwAnTLjdPflAaFMGda0Xqc8wpe0NtM6f3kqHrAAAM4d9NBnCE5dphULgWA3frMDLsSr0OeUFYrSZ0+vb71Ayy44OuykclCz8Mp2ZhujEDfMhtbvvoclyqx5fvdIEu3PBbzQAuI2ttBewzU88U7mz2rzy1X5DeyONKuHgQZEHD3zC3tLyAAAAAA=",
+  "alt": {
+   "ar": "موعد عظام، مجسم مصغّر",
+   "en": "Orthopaedic appointment, miniature model"
+  },
+  "recipe": "83f29542977a4dfb"
+ },
+ "products/follow-up-appointment": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAACQBQCdASocABwAPt1WqEyopCQiMBgMARAbiWwAnTLjcAAVOPQoJXn+bFC1AkO12vMVJFmeAAD8Gpw3umCunJ7VbwN8Fu1M4qPpZxrBzT69vu/guC+U2o0l7F/dN1nreFY28oMnBJBecjYd7af/xQOYibwHaKqtRQXZXkW2oCvlpM9uc7qbQxWv31mo76GkDOvcZUXoP57zKiwxno336H5Gu2w075pE2WVTXm7DFdCjaSrHYAA=",
+  "alt": {
+   "ar": "موعد استشارة متابعة، مجسم مصغّر",
+   "en": "Follow-up appointment, miniature model"
+  },
+  "recipe": "6266ce5d2ef31ea1"
+ },
+ "products/sewing-for-beginners": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAABQBQCdASocABwAPt1cpE0opSMiMBgMARAbiWwAsR+TPCEAADOmY/6R8J5/6xZdCADhVgAA/M8X7d78Aac7m0UoQz3KOmkY9mQUr+JShz5GJK3ASsfpqzUlVh1p8SCWGuuITu9bd6Z4/TEQdm9xP4fSZ4uoXV9jN2OCEnzM7BR+4p/zeyBP3VGcV3bKyogpPpc0Wj2SEC8SOANzpCcAAA==",
+  "alt": {
+   "ar": "خياطة للمبتدئين، مجسم مصغّر",
+   "en": "Sewing for beginners, miniature model"
+  },
+  "recipe": "944c29150117e36a"
+ },
+ "products/phone-photography": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAAAQBQCdASocABwAPt1iqFAopSOiqAqpEBuJagCdMoABRWoieSkPZKloOX7enEHjaF0AAOGCw2kqkmxwAnOAYkhkkdzjMB6WdHcrarEKk19smJ7D+4XwDfujx4ZNDfP5EqXnIV43W37ha/dUPfM4pW12/fghd9trBar7JG57QwO4A+LHbNSbAMFdiradSNWKr5EjVrlzL1F2LVmgm/85SmtjbUsQsZlxgAA=",
+  "alt": {
+   "ar": "تصوير بالموبايل، مجسم مصغّر",
+   "en": "Phone photography, miniature model"
+  },
+  "recipe": "1bf7a4560d6f685b"
+ },
+ "products/barista-basics": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAADQBQCdASocABwAPt1kp02opiOiMBgIARAbiWoAnTLRJwAOZzNoGJYGXrReafWologjw3jyLeMAAP7i9TmdVLE3Rot4SeqqiLlLxxcphMyWzg6GUStjzBIC5cEDaN9VhHt1kbN/OQUMsstRl3mU8+e5OmTb72OAllvMYxSPAHwLxAFzWQkd3T01zBzQrthPRwXFDE9aXdy/r5CPocb1rqyRzEw9IKqQAAA=",
+  "alt": {
+   "ar": "أساسيات الباريستا، مجسم مصغّر",
+   "en": "Barista basics, miniature model"
+  },
+  "recipe": "632b4d6f21305376"
+ },
+ "products/arabic-calligraphy": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAABQBQCdASocABwAPt1kqU+opaOiKAqpEBuJbACdMtU0KBKFPVx1uziKVinaRpDEU1DPGYAA/k331+61N5jMiGGYxfYUfDFhh0ABS1C/JD96Gthv+SZX/XUydww7lXtuiPkyfX8p8eNcwCnVhabox/oRhiv+m7hzARJRPWAPPT/D6xCfHiuYtYG68p9gNxaWidhjg5GdDZ4r5Ph675u1acBhgozhqSAAAAA=",
+  "alt": {
+   "ar": "خط عربي، مجسم مصغّر",
+   "en": "Arabic calligraphy, miniature model"
+  },
+  "recipe": "c5a4381b1cad9a3f"
+ },
+ "products/home-electrics-safety": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAADQBQCdASocABwAPs1So0ynpKMiN/qoAPAZiWwAtSFBUx3oCtgZJBCXu8hoT9UXBVVFvgHomllAAP7o5dc+D56hlErXqZIXiekJvYf0gEXmXyNRsTWRViTkzPD8j02tFmU3drI6kx/D6eBeu9X5I3skN4xe9N+VOOuddEpKKztaSodMecmo2FZuQHWz9LmHYsKpZdbdIyftcWmpJ+fTrwAAAAA=",
+  "alt": {
+   "ar": "كهربا البيت بأمان، مجسم مصغّر",
+   "en": "Home electrics safety, miniature model"
+  },
+  "recipe": "e2f17e3286866e91"
+ },
+ "products/spreadsheet-evenings": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAADQBQCdASocABwAPt1eqE2opSQiKA1REBuJbACdMoR09oHhwAG336wY68pwEG0awF4J737A72AAAPzPGGBnCjSwjHsvO/iJkhkUq9/k3r145u28oACP3YuI7GifSGAk7thF8rZad2nrsaWmqmaZhN+LDEtlpq5HSYUb1x24r88wo2p2YTPbEbRYi3pdJs8bTb2qBiEs77VG997nJDcRA9IRPgxit443ENcHQAAA",
+  "alt": {
+   "ar": "إكسل بالليل، مجسم مصغّر",
+   "en": "Spreadsheet evenings, miniature model"
+  },
+  "recipe": "8f2c30ba2906e339"
+ },
+ "products/leather-wallet-workshop": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAABQBQCdASocABwAPt1qr1GopaQiqAgBEBuJbACdMt64wBTMbu5Hk1SH0qBpvGTvpbw7YiwA/uM1eGxI4GNlA0e3FCa7u+bvwpYFTAbgFirCGC4aeT9s6/EoHFM/8NDJ5WDZY3FbNUMiI9Tpe6W+70vzsfmMd1hXZymFxryN1AahiXAPHV012+V5Wjfzp9YrY4RqmCSP0yXcsumDZ/k7EiF3b4sPjCvwZWliqpEgdQAAAA==",
+  "alt": {
+   "ar": "ورشة محفظة جلد، مجسم مصغّر",
+   "en": "Leather wallet workshop, miniature model"
+  },
+  "recipe": "1caf44ad0682d3d4"
+ },
+ "products/english-speaking-circle": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAACQBQCdASocABwAPt1YpU2opKMiMBgMARAbiWwAnTLT4IAkp2bnpXNaF0senCR7LpsaidngAAD+2Pakc3lGHyOlUtr/f2S24uxoBVQ4jofHJwFcepj2G43fnuLT4XKHhjJ+FwdkyQ4vmF+239XtaeO/iPOrKchD3ZQl72zFYmbgLRRThjAjlI8NDzZ+PG+huY62aZWmnJZaXfvWYtFvzTGsdFov2/NRjQ7xiXUbAAA=",
+  "alt": {
+   "ar": "دايرة محادثة إنجليزي، مجسم مصغّر",
+   "en": "English speaking circle, miniature model"
+  },
+  "recipe": "f3a8c710b2bacba9"
+ },
+ "products/pottery-taster": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAABwBQCdASocABwAPt1kqFAopSOiqAqpEBuJbACdMt6+J6mBW0STdNHUg/YUptGuqm7nVJuIAPwanEbT5lDDfD6ENaa2LVWIfzKvgL5gofQQS8/D4eYCEiFDRvg7pfKY4dmHtktr28X9+nuzSsSVC9zNSJ1KZueWhkVffj4RFqEAEZQX7WWjxrRBRydEisHJxQt/id1ZXLZasKAQebNsimgAAAA=",
+  "alt": {
+   "ar": "تجربة فخار، مجسم مصغّر",
+   "en": "Pottery taster, miniature model"
+  },
+  "recipe": "2e80f1319dd354cd"
+ },
+ "products/small-business-pricing": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAABQBQCdASocABwAPt1gp0yopaOiMAgBEBuJZgCdMs3ggAcTpMvdzGQo+q+HKWpzVZgul+AA/tjtMABA5aaSXAvx2ZT1ewuS+Q/bNDbfst3rPDWjhCqsWg3iDjT3+w2PeO4QO2kvX7txM82cra7FMzM3ZWjY0cJu8ukFG7k507aN9BUNxPD51461NgXG6BBnWEIzCHj0zZ6TgAAA",
+  "alt": {
+   "ar": "تسعير المشروع الصغير، مجسم مصغّر",
+   "en": "Small business pricing, miniature model"
+  },
+  "recipe": "7ea5d261ac1499fc"
+ },
+ "products/double-six-dominoes": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAABwBQCdASocABwAPt1kqFAopSOiqAqpEBuJbACdMtU/+BLGw0nZhqnfYhmRoyw36QCwx09AAOGCvasxiMNETTcg40H4s9Bvpk/0hOy3MXvlP1qscHZfDkhrvcV3JVjrB2O3zZsPKU5YP4QL8H30s9Un+mTiotjCFG+DQsQLQcbbDrpA11GuuWBI3ueFrEA5gId0P/GsntGA2lgA",
+  "alt": {
+   "ar": "دومينو أصلي، مجسم مصغّر",
+   "en": "Double-six dominoes, miniature model"
+  },
+  "recipe": "d80114be630c4ce3"
+ },
+ "products/playing-cards-two-decks": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAADQBQCdASocABwAPt1ep02opSOiKA1REBuJagCdMuIpNcAAYTJDdpqCCDRUIbSvgdWKm2GNHaAAAP7Y7SqhSCvMIz7VndHejYwKVEp4EI/zKpTbGS0+s950S63GaDbVOieQEN/iEogO7E7Rfnn6WO3p7y9jNA2+p1OlsTN3JhXdMGJgg/emgfduiVrBahJ5WQ+7JIMgGl1z+pbxP11xvaKqOhax5mwxkfEpDGyFNaafyPmJTf27IxAA",
+  "alt": {
+   "ar": "كوتشينة دستتين، مجسم مصغّر",
+   "en": "Playing cards, two decks, miniature model"
+  },
+  "recipe": "f081fecc68125874"
+ },
+ "products/wooden-backgammon": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAACwBQCdASocABwAPt1eqE2opSOiKA1REBuJbACdMtBYAAK/rA/K858WXP9Nr9vdrv1bPXe+vwAA/cJFKGE8rjzQy0bZLBJ/yH6oHoP3y7fq9qpZVdF6xK2pSvElw97efZJJIF+rSDWOV/OrhgFDYvNfFjZQNPML5yOM89La3NKPpmyDPpkt5YueOwmsobfxHbCSvUsqV3UcqN62AHIKUAAA",
+  "alt": {
+   "ar": "طاولة خشب، مجسم مصغّر",
+   "en": "Wooden backgammon, miniature model"
+  },
+  "recipe": "5d08c683f321e0cf"
+ },
+ "products/folding-chess-set": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAACwBQCdASocABwAPt1ip02opaOiMBgIARAbiWwAnTLeuMAPYhkD+5CCyPnVKNhNdtaIO7lTkIAA/sv+S58H8rC8W6609YF42MlwE59qN1+p5ficFDipWEUadFMW74DaT0OIKu09PUhg9D+4UhjrwnKoOePXIrqVJyE2pZyI/dSJiOKw3cDKXKl2ZwNMXnyVei6yoauM5utoSEWRkomxqqIdyzOuUY/ZMqIVcAwZMAgBYAAA",
+  "alt": {
+   "ar": "شطرنج بيتطبق، مجسم مصغّر",
+   "en": "Folding chess set, miniature model"
+  },
+  "recipe": "7887f7e9001dcb85"
+ },
+ "products/family-trivia-game": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAADwBQCdASocABwAPtVeo0yoJaMiMAwBABqJbAC1IUFSnioHABlky6vkBZqiZPhF5jAxJQ/v1+kUWAD+6NBU/mWJ7KVxEDEHleTjhHkstAIH8pOz42X7seXckUsayzeNhrMLPspYF0yL8LEbTOpP0/RFs8GjkhlFEORseOn4dLwEwjX56vloEgsunQZ0Tv1QhuhzLkrZfN/vrP4+odOQCOJpb8X+RLAAAAA=",
+  "alt": {
+   "ar": "لعبة أسئلة للعيلة، مجسم مصغّر",
+   "en": "Family trivia game, miniature model"
+  },
+  "recipe": "5e428708fc4b9b47"
+ },
+ "products/500-piece-puzzle": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAACQBQCdASocABwAPt1kqE+opaOiKAqpEBuJbACdMoR1QBVio7FYNJljY9gAByxBLgNd7ovc0AD4wKp+Kic/aR4ATKPLMC8B4HJ5xt/RKCkP5T0RLnKkn0hci0TXOZ/WDDv0ldS8vm8coeuM4GRB7o1I3i32uFZEOh9qS01z/uJILYgWltCFPr19uZLH6a3f7EA8J08xiXHQ8Dg+NzTsvkYLGBcuTY07V+hFOTYtrQV2ejSkd0XVoncPbizM0gAA",
+  "alt": {
+   "ar": "بازل ٥٠٠ قطعة، مجسم مصغّر",
+   "en": "500-piece puzzle, miniature model"
+  },
+  "recipe": "b13895318f91dee4"
+ },
+ "products/building-blocks-tub": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRsgAAABXRUJQVlA4ILwAAADwBQCdASocABwAPt1gqU2opaQiMBgIARAbiWwAnTlBUt4NhsakF2ZggBi8VLX3RkVGC8qRiPBygAD+6+WpMJVx9cAoM9Eeryv2/e6wFj9BkIk9FYj0vv+/hEHbeuxHLhAPR7/ZeDDHNXVxv560Qc0llEaLa+U9UHB8o83TOO/ShDGKgI0dWtqblFUFQh2MYBlVH+pvY+V8vvgmqXJw81L4hNBXZFM9KHu4ZV3ISf7ZZrMvLuSilBLY70IAAA==",
+  "alt": {
+   "ar": "علبة مكعبات، مجسم مصغّر",
+   "en": "Building blocks tub, miniature model"
+  },
+  "recipe": "6d2383736f37e747"
+ },
+ "products/wooden-spinning-top": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAACQBQCdASocABwAPt1kqE+opaOiKAqpEBuJbACdL7DAlQdAJ90/sJ5vHi7d+JUw3a9/0I7iYAD2tejqTH605JSscsf0c1bZGPc4Vo4Ba4V9QC3jmXX5R/HPSZXoXCtu3O6d/x6Nrpksvgi+K45gViFtYuc2Hu/sa3JaaWzNQGKtahNJV+ExNaNREHRdcWHm8l2xZPaVPwdNb/FrI1eDqNbAMUAAAA==",
+  "alt": {
+   "ar": "نحلة خشب، مجسم مصغّر",
+   "en": "Wooden spinning top, miniature model"
+  },
+  "recipe": "c830b7831358c4b7"
+ },
+ "products/ludo-and-ladders": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAADQBQCdASocABwAPtVaoUyoJSMiMAwBABqJZgCdMuN/d8WJg5Z6qr/UGAn40dq2Qs37mmimFAEwAP70T/vhGgqKfhKuU6J8HZjT1uJ5Q1uA1VJA0RuV2gcHTd0zNmVEUBfNOTaLCx5T2MVECmyEt0Q1i4BBtoLXvurOdn6kFx3KfXtEVZWdzjxjKtTZr7rdmWA91LG+sGBH2zhfkRsPY9H5bYj9/UzifmcPM0TLGLhJXlgAAAA=",
+  "alt": {
+   "ar": "ليدو والسلم والتعبان، مجسم مصغّر",
+   "en": "Ludo and ladders, miniature model"
+  },
+  "recipe": "3f22fdfd491e07e9"
+ },
+ "products/drawing-party-game": {
+  "width": 1000,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAAAQBQCdASocABwAPt1grE8opSQiKAqpEBuJagCdMt6/UBJ3YL8rVeUq8C9nwZ400fcAAP35lVXyukNrolmkpCzS64blnBOQrHC3qgxrkEED6V3ZDohI1PHReFhgRlJlbw9O5y7RjPBF7uTcYDHwqSePGBJZWfbRq3gGJAwfY8+iCPRbXMGjKPRBXGDrLRYVdwKkmyOGXXlcvE5tUMyK3XRoo9UnE9CM2FNdMUC+YZnpAAAA",
+  "alt": {
+   "ar": "لعبة رسم للجماعة، مجسم مصغّر",
+   "en": "Drawing party game, miniature model"
+  },
+  "recipe": "7b20cac3060ef37a"
+ },
+ "ideas/home": {
+  "width": 1200,
+  "height": 900,
+  "blur": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAQBACdASocABUAPt1eqE2opSQiKA1REBuJZgCw7AxPYHAs0rIWXVE6AAD+wnD8EOdTtEJzgy4FQHJBPxxnROhdQKgy2H27E9LtPysSUpNlBTLFoswVv9ckUkXIhAVs84mJIoxyoiXKkGK75kOs41xcztNfEI7qt0AAAA==",
+  "alt": {
+   "ar": "أفكار من البيت",
+   "en": "Ideas from home"
+  },
+  "recipe": "580c16d75d7ec370"
+ },
+ "ideas/food": {
+  "width": 1200,
+  "height": 900,
+  "blur": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAAAwBQCdASocABUAPt1ip04opaOiMBgIARAbiWoAsR8hgXpl+tT9qLBZLZshLHXxACvcAAD+6/91nlYTUy9VQOz8YgiAXLQUeil8L0KNvvqt06gGiek/2RPBonIuo0qb/XxyN6UHaQ+RHZNGSZcj75Mv6O9EfHAbfhnZVGjCmn7bKGQahJExkWJulojuRAgN1bRAAA==",
+  "alt": {
+   "ar": "أفكار أكل",
+   "en": "Food ideas"
+  },
+  "recipe": "8865e2fb745abb42"
+ },
+ "ideas/services": {
+  "width": 1200,
+  "height": 900,
+  "blur": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAADwBACdASocABUAPt1cqU6opKOiMBgIARAbiWYAsR80OWgPM2ML5ZUbRRCEgQY79MAA/tJFh+gccShIljiokX9+pQPSioz9himsh81BWazHK00CryF3nGXc3LSzTLdRiOYH8P+zBYuFdGIFLoe3s8BHoD2OWE/bNfBK9T1W8U7BhDZAAAA=",
+  "alt": {
+   "ar": "أفكار خدمات",
+   "en": "Service ideas"
+  },
+  "recipe": "70200c04eba67503"
+ },
+ "ideas/games": {
+  "width": 1200,
+  "height": 900,
+  "blur": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAACwBACdASocABUAPt1gq08opSQiKAqpEBuJagCsMyGFJYwaEpVEfEr/MkvhNyHgAP7uiBh2R/Gjdr+7FJPXo39j2m1bYzhxsU4q7dWzoX9BXveRnmAXUZpNPW7yyp1Vlpb9ZHBr30Y77TWu2JW9g49Rz3xNgQ13DI4FbxAlMTnKBaKTVoy7zkZtG1VWAo39tmlAKAAA",
+  "alt": {
+   "ar": "أفكار لعب",
+   "en": "Game ideas"
+  },
+  "recipe": "9f600390d5eaf633"
+ },
+ "ideas/crafts": {
+  "width": 1200,
+  "height": 900,
+  "blur": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAADwBACdASocABUAPtVYo0yoJSMiMAwBABqJaAC1IUE5oAwWr47sLuEKU3bTm2n9OYAA/ujKCd5Oza21YUE/9XrUaEmUfg7RJLb37Gz8AHkYRdB4ebo4H+5n63gQxHypm20gA1Fp21jyYSygMYpo+iy5sicjf/epIYSUlqWC8D4bR3tfdGnyIlwgAAA=",
+  "alt": {
+   "ar": "أفكار شغل يدوي",
+   "en": "Craft ideas"
+  },
+  "recipe": "89606b72a17ee713"
+ },
+ "ideas/learning": {
+  "width": 1200,
+  "height": 900,
+  "blur": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAACwBACdASocABUAPtVYo0yoJSMiMAwBABqJZACsMuuulElPBkwKXijs6Gfgz9oAAP7ozwV96Z5NPOQ5/bOjIwUOGHOh4jV+bpCO4eGK69Jz42naXQGsbn1n+LHl4WOeu1PhmCwYNygFKFEBoJjw3RmjaeR6Fw71MVgFx8/3SVkT29CiqZovPnmNZCGFrj8n45YAAA==",
+  "alt": {
+   "ar": "أفكار تعليم",
+   "en": "Learning ideas"
+  },
+  "recipe": "a68a4a6439c508f4"
+ },
+ "articles/first-night": {
+  "width": 1400,
+  "height": 900,
+  "blur": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAAAQBQCdASocABIAPt1cpEyopSOiMAgBEBuJaACpHIAB0slSwMsNrF7B02znEFRK7xmMAP7kEk8AD0vX+CptNgmMI0yvjjIEj8nilbchPrG/Pl8lezLwkgf+rD58a5/d2xQjYtQOQlrhrOKjaU+/qQygWoWTCQAeCVRsw3VsJEl+l0/QvtQbAAAA",
+  "alt": {
+   "ar": "أول ليلة بيع",
+   "en": "A first night of selling"
+  },
+  "recipe": "18d9998de0662d9a"
+ },
+ "articles/pricing-margin": {
+  "width": 1400,
+  "height": 900,
+  "blur": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAABwBACdASocABIAPt1cpkyopSOiMAgBEBuJZAC1IUAA4nSwTGTcAk+6f7bbAAD+4vG5VCohjSQ+MmMZmaSHShIE5me691AFFNp48/obb1ZkD40axOYQliJHqDiCKCjrXnO6wi/8eRjO9VkeAAA=",
+  "alt": {
+   "ar": "حساب هامش الربح",
+   "en": "Working out a margin"
+  },
+  "recipe": "d392c78e8d369ab6"
+ },
+ "articles/product-photos": {
+  "width": 1400,
+  "height": 900,
+  "blur": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAwBACdASocABIAPt1cpkyopSOiMAgBEBuJQBbZBD3Z/69v/0DS3OPmdQAA/uLzqiazE1PmAd4mNHxC5fAhFbsk2U1cV9HCtnCOBpf99WBqyebZhvEkuAUQWsIE1cM+qv3i+H1C+SAAAA==",
+  "alt": {
+   "ar": "تصوير المنتج بالموبايل",
+   "en": "Photographing products by phone"
+  },
+  "recipe": "eadd075cd0a36734"
+ },
+ "articles/neighbourhood-delivery": {
+  "width": 1400,
+  "height": 900,
+  "blur": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAACQBACdASocABIAPt1ep0yopSOiMAgBEBuJZgC7Mxs34CSw/W0Ca6zhq5p9KKAA/s8fUok1Ixi4NWuR6UvVpYcUwHBz9yHaQY/Z9ZnrCSAgyngsPk7kHp2KZL4c/v8IbVC/mNOj4eQ652E/X5P138iUte1/16FmezPmpQKhQqn7pgAAAAA=",
+  "alt": {
+   "ar": "توصيل جوّه الحي",
+   "en": "Delivery inside the neighbourhood"
+  },
+  "recipe": "bc443415d7ceef44"
+ },
+ "articles/home-packages": {
+  "width": 1400,
+  "height": 900,
+  "blur": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAABwBACdASocABIAPt1cpkyopSOiMAgBEBuJYgCw7CHlseti9IDe0b2Zjh+LIAD+4vG5BKBxikm4sEyM29EHdnOlN0X/a2gHivo4VeWGx9OZuEJ2umMJUofOWviGNY/vyB95vYWwtgF6LpSZghEiAAAA",
+  "alt": {
+   "ar": "باكدج للبيت",
+   "en": "A package for home"
+  },
+  "recipe": "ad03e1a0be655d74"
+ },
+ "articles/fair-commission": {
+  "width": 1400,
+  "height": 900,
+  "blur": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAQBACdASocABIAPt1ep0yopSOiMAgBEBuJYgC/OCG7UuQltHvYcvx6AAD+4vOqJrZbOPK37moWRb3x2rRSeDFpLepnwaiKtPH859/DFdmkSZup6uqRsKARtFfm72Z2BjqKNMQmiz+YiljQYAAAAA==",
+  "alt": {
+   "ar": "عمولة عادلة",
+   "en": "Fair commission"
+  },
+  "recipe": "1fb7cba25b78c339"
+ },
+ "articles/returns-that-build-trust": {
+  "width": 1400,
+  "height": 900,
+  "blur": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAABwBQCdASocABIAPt1gp04opaOiMBgIARAbiWgAsR8cgUgTIH72X2cvFaqGEBlffhyoq9DgAP7mLnHy1U95z4YZ2+HOjr3dv6+Va5IwpmOBP5iGghOYwmerf44jfH1D+EM2/vA+2e1D+yZhfgDv72191gV6W/RV6LA9ptxAMWgBD0QJ6//R/CRowW5PWxDEAAA=",
+  "alt": {
+   "ar": "مرتجع يبني ثقة",
+   "en": "Returns that build trust"
+  },
+  "recipe": "a4040ad709210bc3"
+ },
+ "articles/quiet-streets": {
+  "width": 1400,
+  "height": 900,
+  "blur": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAACwBACdASocABIAPt1apUyopSOiMAgBEBuJYgC7MuiC+cnwV4G9vV0aZnLl0mQAAP7STix5xh/PfLv9jN+XfsbUDPXBpMIayXV0pneXWBvE5F5JQLCa0ZHVJQxtkWqnx/a9K64ZOHuX7V9mGPbixZRlnIoAAA==",
+  "alt": {
+   "ar": "شارع هادي بعد ٩",
+   "en": "A quiet street after nine"
+  },
+  "recipe": "5307d2117b13a726"
+ },
+ "home/closed": {
+  "width": 1800,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAQBACdASocABAAPt1kqU2opaQiMAgBEBuJaAC7ACIJ5Ar0IQoiMV+4eAD+7NsiEqLIHX/MDsNnJiWkT6WOxVfvThZtkTZBvOofD4/1scMkXsTe3LZAULqRuRET/JwJ2KL4pXFwAAA=",
+  "alt": {
+   "ar": "الشارع مقفول والأنوار مطفية",
+   "en": "The street closed and dark"
+  },
+  "recipe": "81f74e8590180e72"
+ },
+ "home/open": {
+  "width": 1800,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAAAwBACdASocABAAPt1apkyopSOiMAgBEBuJbACdLwABOQGk7OK/2vzBywAA/un5045oU7e8TDSsCbP3KWbbDOC2m1Mdv/mfiVzPNKK2KMcuvoHrseiMmD+Mn/T30kl1d8tzD9TWi7cGAEr+/LTefN+r0QiqKsGiu7c+Y+Gb1u1ghz6oS0eRirsV82QAAA==",
+  "alt": {
+   "ar": "نفس الشارع والمحل مفتوح والسكوتر واقف",
+   "en": "The same street with the shop open and a scooter waiting"
+  },
+  "recipe": "0f385bdf441513fd"
+ },
+ "home/city": {
+  "width": 1600,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAABQBACdASocABEAPt1ep0yopSOiMAgBEBuJYgCnFBuhk4XBCHPBWHsgcJ4AAP7svxIuScfFa7Kq/x3abY6OdisPk0z5Pd+UOQXzszKhLN9+HsOH8EglrSVMR0d5WwM8YYiacXhSGKswCLtP4epOEt5fSzyKbNugNpFi/YAA",
+  "alt": {
+   "ar": "الشارع من بعيد بالليل",
+   "en": "The street from further away at night"
+  },
+  "recipe": "85c4955f8f189996"
+ },
+ "home/morning": {
+  "width": 1800,
+  "height": 1000,
+  "blur": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAAAwBACdASocABAAPt1cpkyopSOiMAgBEBuJagCw7B9v/r4EL9hxgemH7AAA4nX6s23XBi9stQA9dbVdbFVuXOdzi39UUyjcWeaoO8uRW+x0dIRVd3NaDl/sNVwh+kGb/8fgkcR8nIgMpWQjIV8LXcbpIyLlzxpmZS8RZsKAAAA=",
+  "alt": {
+   "ar": "الشارع الصبح والأبواب مرفوعة",
+   "en": "The street in the morning with shutters up"
+  },
+  "recipe": "b66e7c18785af48d"
+ }
+}

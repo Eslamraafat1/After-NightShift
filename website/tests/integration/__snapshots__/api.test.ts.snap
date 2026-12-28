@@ -1,0 +1,38 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`access > guards every address in the table, not only the ones above > addresses open to everyone 1`] = `
+[
+  "GET /categories",
+  "GET /closing-hour",
+  "GET /jobs/:name",
+  "GET /links/:code",
+  "GET /media/:id",
+  "GET /payments/local/:tryId",
+  "GET /products",
+  "GET /products/:slug",
+  "GET /products/:slug/packages",
+  "GET /products/:slug/reviews",
+  "GET /products/:slug/slots",
+  "GET /referral-merchants",
+  "GET /shops/:slug",
+  "GET /stores/:handle",
+  "GET /testimonials",
+  "GET /tonight",
+  "GET /track/:code",
+  "GET /track/:code/events",
+  "GET /whatsapp/webhook",
+  "POST /checkout",
+  "POST /checkouts/:code/pay",
+  "POST /jobs/:name",
+  "POST /leads",
+  "POST /links/:code/click",
+  "POST /payments/local/:tryId",
+  "POST /payments/paymob/callback",
+  "POST /quote",
+  "POST /reports",
+  "POST /slots/:id/book",
+  "POST /track/:code/cancel",
+  "POST /track/:code/return",
+  "POST /whatsapp/webhook",
+]
+`;

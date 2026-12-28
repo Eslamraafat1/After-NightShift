@@ -1,0 +1,26 @@
+node_modules/
+.expo/
+dist/
+ios/
+android/
+.env
+.env.*
+!.env.example
+expo-env.d.ts
+*.log
+# Signing keys and store accounts
+*.jks
+*.keystore
+*.p8
+*.p12
+*.key
+*.pem
+*.mobileprovision
+credentials.json
+*service-account*.json
+*firebase-adminsdk*.json
+# google-services.json is committed on purpose: it holds identifiers, not secrets, and cloud builds do not see ignored files
+# App builds
+*.apk
+*.aab
+*.ipa

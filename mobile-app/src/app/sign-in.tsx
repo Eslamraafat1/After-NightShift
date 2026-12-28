@@ -1,0 +1,27 @@
+import { useQueryClient } from "@tanstack/react-query";
+import { useRouter } from "expo-router";
+import { openBrowserAsync } from "expo-web-browser";
+import { useState } from "react";
+import { api, auth, base, egyptPhone, western } from "@/lib/api";
+import type { Me } from "@/lib/data";
+import { useT } from "@/lib/prefs";
+import { signInWord, type SignInStep } from "@/lib/sign-in";
+import { Btn, Field, Head, Oops, Pick, Plate, Row, Screen, Txt } from "@/ui/kit";
+import { tap } from "@/ui/shutter";
+
+export default function SignIn() {
+  const { t, l } = useT(); const router = useRouter(); const cache = useQueryClient(); const [way, setWay] = useState<"phone" | "email">("email"); const [fresh, setFresh] = useState(false); const [f, setF] = useState({ name: "", email: "", password: "", phone: "", code: "" }); const [sent, setSent] = useState<string | null>(null); const [busy, setBusy] = useState(false); const [error, setError] = useState<string | null>(null);
+  const run = async (step: SignInStep, job: () => Promise<{ error: { status?: number; code?: string } | null }>) => { setBusy(true); setError(null); try { const r = await job(); if (!r.error) return true; const word = signInWord(step, r.error); setError(t(word)); if (word === "smsOff") setWay("email"); return false; } catch { setError(t("e_OFFLINE")); return false; } finally { setBusy(false); } };
+  const [naming, setNaming] = useState(false);
+  /** Someone who comes in by phone has no name yet, and the shop and the rider need one. */
+  const byPhone = async () => { await auth.updateUser({ locale: l } as never).catch(() => undefined); const me = await api<Me>("/me").catch(() => null); if (me && !me.named) setNaming(true); else await enter(); };
+  const enter = async () => { tap("win"); await cache.invalidateQueries(); if (router.canGoBack()) router.back(); else router.replace("/"); };
+  const phone = egyptPhone(f.phone); const ask = () => { if (!phone) { setError(t("badPhone")); return; } void run("phone", () => auth.phoneNumber.sendOtp({ phoneNumber: phone })).then((ok) => ok && setSent(phone)); };
+  const check = (code: string) => void run("code", () => auth.phoneNumber.verify({ phoneNumber: sent!, code: western(code) })).then((ok) => { if (ok) void byPhone(); });
+  if (naming) return <Screen edges={["top", "bottom"]} head={<Head title={t("yourName")} />}><Plate edge="window"><Txt>{t("yourNameBody")}</Txt><Oops text={error} /><Field label={t("name")} value={f.name} autoFocus onChangeText={(name) => setF({ ...f, name })} autoComplete="name" maxLength={60} /><Btn busy={busy} disabled={f.name.trim().length < 2} label={t("save")} onPress={() => void run("email", () => auth.updateUser({ name: f.name.trim() })).then((ok) => { if (ok) void enter(); })} /><Btn kind="quiet" label={t("cancel")} onPress={() => void enter()} /></Plate></Screen>;
+  return <Screen edges={["top", "bottom"]} head={<Head title={fresh ? t("signUp") : t("signIn")} />}><Pick wrap label={t("signIn")} options={[{ id: "email", label: t("byEmail") }, { id: "phone", label: t("byPhone") }]} value={way} onChange={(w) => { setWay(w); setError(null); }} /><Oops text={error} />
+    {way === "phone" ? sent ? <><Txt>{t("codeSent", { n: `\u2066${sent}\u2069` })}</Txt><Field label={t("code")} value={f.code} autoFocus keyboardType="number-pad" textContentType="oneTimeCode" autoComplete="one-time-code" maxLength={6} onChangeText={(code) => { setF({ ...f, code }); if (western(code).length === 6 && !busy) check(code); }} style={{ fontSize: 28, letterSpacing: 8, textAlign: "center", minHeight: 64 }} /><Btn busy={busy} label={t("signIn")} disabled={f.code.length < 6} onPress={() => check(f.code)} /><Btn kind="quiet" label={t("otherNumber")} onPress={() => { setSent(null); setF({ ...f, code: "" }); }} /></> : <><Field label={t("phone")} value={f.phone} onChangeText={(x) => setF({ ...f, phone: x })} keyboardType="phone-pad" autoComplete="tel" textContentType="telephoneNumber" /><Btn busy={busy} label={t("sendCode")} onPress={ask} /></>
+      : <>{fresh && <Field label={t("name")} value={f.name} onChangeText={(name) => setF({ ...f, name })} autoComplete="name" />}<Field label={t("email")} value={f.email} onChangeText={(email) => setF({ ...f, email })} keyboardType="email-address" autoCapitalize="none" autoCorrect={false} autoComplete="email" /><Field label={t("password")} value={f.password} onChangeText={(password) => setF({ ...f, password })} secureTextEntry autoCapitalize="none" autoComplete={fresh ? "new-password" : "current-password"} hint={fresh ? t("passHint") : undefined} />
+        <Btn busy={busy} label={fresh ? t("signUp") : t("signIn")} disabled={!f.email || !f.password || (fresh && (f.name.trim().length < 2 || f.password.length < 10))} onPress={() => void run("email", () => (fresh ? auth.signUp.email({ name: f.name.trim(), email: f.email.trim(), password: f.password, locale: l } as Parameters<typeof auth.signUp.email>[0]) : auth.signIn.email({ email: f.email.trim(), password: f.password }))).then((ok) => { if (ok) void enter(); })} />{!fresh && <Btn kind="quiet" label={t("forgot")} onPress={() => void openBrowserAsync(`${base}/${l}/reset`)} />}<Btn kind="quiet" label={fresh ? t("signIn") : t("signUp")} onPress={() => { setFresh(!fresh); setError(null); }} /></>}
+    <Txt look="small" tone="muted">{t("terms")}</Txt><Row><Btn kind="quiet" label={t("termsPage")} onPress={() => void openBrowserAsync(`${base}/${l}/terms`)} /><Btn kind="quiet" label={t("privacy")} onPress={() => void openBrowserAsync(`${base}/${l}/privacy`)} /></Row></Screen>;
+}

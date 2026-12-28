@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@custom-variant day (&:where([data-theme="day"], [data-theme="day"] *));
+
+/* Colour means who: shutter = merchant, tomato = seller and primary action, window = buyer, rider = rider. */
+:root {
+  --bg: #071d1e; --surface: #0e2e2e; --ink: #f2faf4; --ink-muted: #9dbdb6;
+  --shutter: #4fc3ae; --tomato: #ff6a4d; --window: #ffdf8e; --rider: #a9c7ff;
+  --line: #24504d; --on-accent: #071d1e; --shade: #031112;
+  color-scheme: dark;
+}
+[data-theme="day"] {
+  --bg: #eaf3ef; --surface: #ffffff; --ink: #0a2a29; --ink-muted: #4c6b67;
+  --shutter: #0c6f64; --tomato: #d8361c; --window: #ffd36b; --rider: #2f5fb8;
+  --line: #b9d0c9; --on-accent: #ffffff; --shade: #c9ddd6;
+  color-scheme: light;
+}
+@theme inline {
+  --color-bg: var(--bg); --color-surface: var(--surface); --color-ink: var(--ink); --color-muted: var(--ink-muted);
+  --color-shutter: var(--shutter); --color-tomato: var(--tomato); --color-window: var(--window); --color-rider: var(--rider);
+  --color-line: var(--line); --color-on-accent: var(--on-accent); --color-shade: var(--shade); --color-night: #071d1e;
+  --font-display: var(--f-display-ar), var(--f-display-la), "Arial Black", sans-serif;
+  --font-text: var(--f-text-ar), var(--f-text-la), Tahoma, sans-serif;
+  --font-sign: var(--f-sign), var(--f-display-la), serif;
+}
+@layer base {
+  html { background: var(--bg); -webkit-text-size-adjust: 100%; }
+  body { font-family: var(--font-text); color: var(--ink); background: var(--bg); line-height: 1.65; min-height: 100dvh; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.22; text-wrap: balance; }
+  button:not(:disabled), summary { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--window); outline-offset: 3px; }
+  [data-theme="day"] :focus-visible { outline-color: var(--shutter); }
+  ::selection { background: var(--window); color: #071d1e; }
+}
+@utility wrap { width: min(100% - 2rem, 76rem); margin-inline: auto; }
+@utility num { font-variant-numeric: tabular-nums; unicode-bidi: isolate; }
+/* A lowered shutter: horizontal slats lit from above. */
+@utility slats { background-image: repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.09) 0 1px, transparent 1px 11px, rgb(0 0 0 / 0.22) 11px 14px); }
+/* The dark veil over the first picture of the home page. Both pictures come from scripts/veil.ts, which says why they are not gradients. */
+@utility veil {
+  --veil-tall: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAABkCAYAAABHLFpgAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAO0lEQVQY02Ngl5V7y8TAwPCPiYGB4S+c9Y9kMYoNINPQP0wMDAw/mRgYGH7BCZxcKqr7y8TAwMAwFAkA+Go/CRLT7ggAAAAASUVORK5CYII=");
+  --veil-wide: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAAABCAYAAAAo2wu9AAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAM0lEQVQY02Nkl5VjGCSAhYGBgYOBgYEdSiNjcsWQ+awMDAxMUMyIxGYiQpwcPYxINNEAABwmATbG3VEKAAAAAElFTkSuQmCC");
+  background: var(--veil-tall) 0 0 / 100% 100%;
+  @media (width >= 64rem) { background-image: var(--veil-wide); }
+}
+@utility btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 3rem; padding: .55rem 1.35rem; border-radius: 4px; font-weight: 600; text-align: center;
+  &:disabled { opacity: .55; }
+}
+@utility btn-primary { background: var(--tomato); color: var(--on-accent); &:hover:not(:disabled) { filter: brightness(1.08); } }
+@utility btn-line { border: 2px solid var(--line); &:hover:not(:disabled) { border-color: var(--ink); } }
+@utility field {
+  width: 100%; min-height: 3rem; padding: .6rem .9rem; background: var(--bg); color: var(--ink); border: 2px solid var(--line); border-radius: 4px;
+  &:focus { border-color: var(--shutter); } &::placeholder { color: var(--ink-muted); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+@custom-variant moving (&:where([data-motion="on"], [data-motion="on"] *));
+
+/* A stage is a tall track with a sticky screen inside. Without motion it is an ordinary section. */
+.stage { position: relative; }
+.pin { position: relative; isolation: isolate; }
+[data-motion="on"] .stage { height: calc(100svh * var(--len, 2)); }
+/* While a page opens, sections the visitor has not reached are not laid out. Each gets its real height when it comes near or wakes (components/later.tsx). */
+[data-still] [data-art] { content-visibility: hidden; } /* pictures without words, below the first screen */
+[data-fresh] [data-late] > :is(section, footer) { content-visibility: auto; contain-intrinsic-size: auto 100svw auto var(--tall, 60rem); overflow-clip-margin: 4rem; }
+[data-scan]:has(#shutter) [data-late] > :is(section, footer) { display: none; } /* for one moment, see lib/motion-boot.ts */
+[data-motion="on"] .stage > .pin { position: sticky; top: 0; height: 100svh; }
+
+/* The night outside: four skies, only their opacity moves. Every one keeps body text above WCAG AA. */
+.sky { position: fixed; inset: 0; z-index: -1; background: linear-gradient(#0b2c33, #14353a 60%, #40292a); }
+[data-fresh][data-still] .sky { visibility: hidden; } /* the first screen covers it until the visitor moves */
+.sky i { position: absolute; inset: 0; opacity: 0; }
+.sky i:nth-child(1) { background: linear-gradient(#04110f, #071d1e); opacity: var(--deep, 0); }
+.sky i:nth-child(2) { background: linear-gradient(#071d2e, #0c3348); opacity: var(--blue, 0); }
+.sky i:nth-child(3) { background: linear-gradient(#123049, #3b3244 70%, #5a332c); opacity: var(--dawn, 0); }
+[data-theme="day"] .sky { background: linear-gradient(#dcebee, #eaf3ef); }
+[data-theme="day"] .sky i:nth-child(1) { background: linear-gradient(#e6f1ec, #f1f6ee); }
+[data-theme="day"] .sky i:nth-child(2) { background: linear-gradient(#e2edf5, #eef4f1); }
+[data-theme="day"] .sky i:nth-child(3) { background: linear-gradient(#fdf0d8, #fbe6c8); }
+
+.range { -webkit-appearance: none; appearance: none; height: 2.750rem; background: transparent; cursor: grab; }
+.range:active { cursor: grabbing; }
+.range::-webkit-slider-runnable-track { height: .5rem; background: color-mix(in srgb, currentColor 35%, transparent); }
+.range::-moz-range-track { height: .5rem; background: color-mix(in srgb, currentColor 35%, transparent); }
+.range::-webkit-slider-thumb { -webkit-appearance: none; width: 1.750rem; height: 2.250rem; margin-top: -.875rem; background: var(--tomato); border-block: 4px solid var(--window); }
+.range::-moz-range-thumb { width: 1.750rem; height: 1.750rem; border-radius: 0; border-inline: 0; background: var(--tomato); border-block: 4px solid var(--window); }
+
+[data-doors] { --swing: -104deg; }
+[dir="rtl"] [data-doors] { --swing: 104deg; }
+
+@keyframes bob { 50% { transform: translateY(-3px) rotate(-3deg); } }
+@keyframes stretch { 50% { transform: scaleY(1.060) skewX(-5deg); } }
+@keyframes nod { 0%, 60%, 100% { transform: translateY(0); } 80% { transform: translateY(6px); } }
+.room-bob, .room-stretch, .room-nod { transform-box: fill-box; transform-origin: bottom; }
+.room-bob { animation: bob 2.600s ease-in-out infinite; } .room-stretch { animation: stretch 2.200s ease-in-out infinite; } .room-nod { animation: nod 4.500s ease-in-out infinite; }
+@keyframes paint { from { clip-path: inset(-30% 0 -30% 100%); } to { clip-path: inset(-30% -5% -30% -5%); } }
+@keyframes paint-ltr { from { clip-path: inset(-30% 100% -30% 0); } to { clip-path: inset(-30% -5% -30% -5%); } }
+.sign-paint { animation: paint 1.100s .15s cubic-bezier(.5,.1,.3,1) backwards; } [dir="ltr"] .sign-paint { animation-name: paint-ltr; }
+
+/* Dawn sweeps the page when the theme changes. */
+[data-sweep]::view-transition-old(root) { animation: none; }
+[data-sweep]::view-transition-new(root) { animation: sweep .75s cubic-bezier(.6,0,.2,1); }
+[data-sweep="night"]::view-transition-new(root) { animation-name: sweep-down; }
+@keyframes sweep { from { clip-path: inset(100% 0 0 0); } } @keyframes sweep-down { from { clip-path: inset(0 0 100% 0); } }
+
+dialog.map-dialog[open] { animation: unroll .5s cubic-bezier(.2,.8,.2,1); }
+@keyframes unroll { from { clip-path: inset(0 0 100% 0); } }
+[data-motion="off"] *, [data-motion="off"] ::before, [data-motion="off"] ::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+@keyframes breathe { 50% { transform: scaleY(1.040); } }
+.cat-breathe { transform-box: fill-box; transform-origin: bottom; animation: breathe 4s ease-in-out infinite; }
+.prose-night { max-width: 68ch; font-size: 1.125rem; line-height: 1.9; }
+.prose-night > * + * { margin-top: 1.1em; }
+.prose-night h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-top: 1.7em; scroll-margin-top: 1rem; }
+.prose-night h3 { font-family: var(--font-text); font-weight: 700; font-size: 1.3rem; margin-top: 1.5em; }
+.prose-night a { text-decoration: underline; text-underline-offset: .25em; font-weight: 600; }
+.prose-night :is(ul, ol) { padding-inline-start: 1.5rem; } .prose-night ul { list-style: square; } .prose-night ol { list-style: arabic-indic; } [lang="en"] .prose-night ol { list-style: decimal; }
+.prose-night li::marker { color: var(--tomato); } .prose-night li + li { margin-top: .4em; }
+.prose-night table { width: 100%; min-width: 30rem; border-collapse: collapse; font-size: 1rem; } .prose-night :is(th, td) { padding: .8rem; text-align: start; border-bottom: 2px solid var(--line); } .prose-night th { background: #0b6258; color: #fff; }
+.prose-night pre { overflow-x: auto; padding: 1rem; background: var(--surface); font-size: .95rem; line-height: 1.7; text-align: left; } .prose-night :not(pre) > code { overflow-wrap: anywhere; }
+.prose-night blockquote { border-inline-start: 8px solid var(--window); padding-inline-start: 1.2rem; }
+.prose-night .tick { display: inline-block; width: 1.1rem; height: 1.1rem; margin-inline-end: .5rem; border: 2px solid var(--shutter); vertical-align: -.15em; } .prose-night .contains-task-list { list-style: none; padding: 0; }
+::view-transition-old(shopfront), ::view-transition-new(shopfront) { animation-duration: .6s; }
+@keyframes ticket { from { transform: translateY(1.5rem) rotate(-1.5deg); opacity: 0; } } .toast { animation: ticket .22s ease-out; }
+/* Market shelves: each row stands on a plank, each product under a lamp. */
+.shelf { position: relative; padding-top: 1.5rem; list-style: none; }
+.lamp::before { content: ""; position: absolute; inset: -1.2rem 8% auto; height: 3.5rem; z-index: 1; pointer-events: none; background: radial-gradient(closest-side at 50% 0, #ffdf8ecc, transparent); }
+[data-theme="day"] .lamp::before { opacity: 0; }
+.lamp { transition: filter .25s, opacity .25s; }
+[data-dark] .lamp { filter: brightness(.35) saturate(.4); }
+[data-motion="on"] .shelves .lamp { animation: lamp-on .55s calc(var(--at) * 45ms) backwards steps(5); }
+@keyframes lamp-on { 0% { filter: brightness(.3) saturate(.3); } 35% { filter: brightness(1.15); } 55% { filter: brightness(.55); } 100% { filter: none; } }
+::view-transition-group(product) { animation-duration: .42s; animation-timing-function: cubic-bezier(.3, .9, .3, 1); }
+[data-motion="on"] .sign-paint { animation: sign-in 1.5s .1s cubic-bezier(.5, 0, .3, 1) backwards; }
+@keyframes sign-in { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% 0 -20% 0); } }
+[dir="rtl"] .sign-paint { animation-name: sign-in-rtl; }
+@keyframes sign-in-rtl { from { clip-path: inset(-20% 0 -20% 100%); } to { clip-path: inset(-20% 0 -20% 0); } }

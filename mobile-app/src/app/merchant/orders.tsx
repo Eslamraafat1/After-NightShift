@@ -1,0 +1,37 @@
+import { useState } from "react";
+import { Linking, View } from "react-native";
+import { areaName } from "@/contract/areas";
+import type { OrderStatus } from "@/contract/order-state";
+import { systemReasons } from "@/contract/order-state";
+import type { Localized } from "@/contract/types";
+import { api, western } from "@/lib/api";
+import { useAct, useApi } from "@/lib/data";
+import { useT } from "@/lib/prefs";
+import type { Word } from "@/lib/words";
+import { Btn, Empty, Field, Load, Oops, Pick, Plate, Row, Screen, Tag, Txt } from "@/ui/kit";
+import { Shop, type ShopOrder } from "@/ui/shop";
+import { tap } from "@/ui/shutter";
+
+interface Rider { id: string; name: string; online: boolean; capacity: number; load: number; suggested: boolean }
+interface Back { orderId: string; reason: string; refund: number; items: { name: Localized; variantName: Localized; qty: number }[] }
+const next: Partial<Record<OrderStatus, [OrderStatus, Word]>> = { pending: ["confirmed", "accept"], confirmed: ["preparing", "do_preparing"], preparing: ["ready", "do_ready"], ready: ["out_for_delivery", "do_out_for_delivery"], out_for_delivery: ["delivered", "do_delivered"], delivery_failed: ["out_for_delivery", "do_retry"], return_requested: ["returned", "do_returned"] };
+const rank: OrderStatus[] = ["pending", "return_requested", "delivery_failed", "confirmed", "preparing", "ready", "out_for_delivery"];
+function Card({ o, riders, back }: { o: ShopOrder; riders: Rider[]; back?: Back }) {
+  const { t, l, pick, money, num, when } = useT(); const { act, busy, error } = useAct(); const [ask, setAsk] = useState<"decline" | "refuse" | "door" | null>(null); const [why, setWhy] = useState(""); const [code, setCode] = useState(""); const step = o.unpaid ? undefined : next[o.status];
+  const go = (to: OrderStatus, more: { note?: string; handoverCode?: string } = {}) => void act(() => api(`/orders/${o.id}/status`, { body: { to, ...more } })).then((ok) => { if (ok) { tap(to === "confirmed" ? "win" : "light"); setAsk(null); setWhy(""); setCode(""); } }); const open = (x: typeof ask) => { setAsk(x); setWhy(""); };
+  const assign = !o.unpaid && ["confirmed", "preparing", "ready", "delivery_failed"].includes(o.status); const best = riders.find((r) => r.suggested); const give = (riderId: string) => void act(() => api(`/orders/${o.id}/rider`, { body: { riderId } })); const cash = o.paymentMethod === "cod"; const digits4 = /^\d{4}$/.test(western(code)); const said = o.why && (systemReasons[o.why.note]?.[l] ?? o.why.note);
+  return <Plate edge={o.status === "pending" || o.status === "return_requested" ? "tomato" : "shutter"}><Row style={{ justifyContent: "space-between" }}><Txt look="bold">{t(`s_${o.status}`)}</Txt><Txt look="small" tone="muted">{`${o.code} · ${when(o.createdAt)}`}</Txt></Row>{o.items.map((i, n) => <Txt key={n} look="title">{`${pick(i.name)}${["عادي", "Standard"].includes(pick(i.variantName)) ? "" : ` (${pick(i.variantName)})`} × ${num(i.qty)}`}</Txt>)}{o.unpaid && <Txt look="bold" tone="tomato">{t("unpaidYet")}</Txt>}{said && <Txt>{t("reasonSaid", { r: said })}</Txt>}<Txt>{`${o.address.recipient} · ${areaName(o.address.area, l)}\n${o.address.line}${o.address.notes ? `\n${o.address.notes}` : ""}`}</Txt>
+    <Row style={{ justifyContent: "space-between" }}><Txt look="small" tone="muted">{`${t(cash ? "cod" : o.paymentMethod === "wallet" ? "wallet" : "card")} · ${money(o.buyerTotal)}`}</Txt><Txt look="num">{money(o.merchantNet)}</Txt></Row>{o.sellerName && <Txt look="small" tone="muted">{t("sellerWas", { n: o.sellerName })}</Txt>}{o.isSimulation && <Tag label={t("simulation")} />}<Oops text={error} />
+    {back && (o.status === "return_requested" || o.status === "returned") && <View style={{ gap: 4 }}><Txt look="bold">{t("comingBack", { n: back.items.map((i) => `${pick(i.name)} × ${num(i.qty)}`).join(t("comma")) })}</Txt><Txt>{t("buyerSays", { r: back.reason })}</Txt><Txt>{t("refundIs", { p: money(back.refund) })}</Txt></View>}
+    {assign && riders.length > 0 && <View style={{ gap: 6 }}><Txt look="small" tone="muted">{t("noRider")}</Txt><Pick wrap label={t("rider")} options={riders.map((r) => ({ id: r.id, label: `${r.name} (${r.online ? t("carrying", { n: num(r.load), m: num(r.capacity) }) : t("riderOff")})` }))} value={o.riderId} onChange={give} />{!o.riderId && best && <Btn kind="line" icon="bike" busy={busy} label={t("giveTo", { n: best.name })} onPress={() => give(best.id)} />}</View>}
+    {ask === "door" ? <View style={{ gap: 10 }}><Field label={t("doorCode")} value={code} onChangeText={setCode} keyboardType="number-pad" maxLength={4} />{!code && <Field label={t("doorNoCode")} value={why} onChangeText={setWhy} maxLength={300} />}<Row><Btn style={{ flex: 1 }} busy={busy} disabled={!digits4 && why.trim().length < 3} label={t("do_delivered")} onPress={() => go("delivered", digits4 ? { handoverCode: western(code) } : { note: why.trim() })} /><Btn style={{ flex: 1 }} kind="line" label={t("cancel")} onPress={() => open(null)} /></Row></View>
+      : step && <Row><Btn style={{ flex: 2 }} busy={busy} label={t(step[1])} onPress={() => (step[0] === "delivered" ? open("door") : go(step[0]))} /><Btn style={{ flex: 1 }} kind="line" icon="phone" label={t("call")} onPress={() => void Linking.openURL(`tel:${o.address.phone}`)} /></Row>}
+    {o.status === "returned" && cash && <Btn busy={busy} label={t("refundedCash", { p: money(back?.refund ?? o.buyerTotal) })} onPress={() => go("refunded")} />}
+    {ask === "decline" || ask === "refuse" ? <><Txt look="bold">{t(ask === "refuse" ? "refuseWhy" : "declineSure")}</Txt><Field label={t("declineWhy")} value={why} onChangeText={setWhy} maxLength={300} /><Row><Btn style={{ flex: 1 }} busy={busy} disabled={why.trim().length < 3} label={t(ask === "refuse" ? "refuseReturn" : "decline")} onPress={() => go(ask === "refuse" ? "delivered" : "cancelled", { note: why.trim() })} /><Btn style={{ flex: 1 }} kind="line" label={t("cancel")} onPress={() => open(null)} /></Row></>
+      : o.status === "return_requested" ? <Btn kind="quiet" style={{ alignSelf: "flex-start" }} label={t("refuseReturn")} onPress={() => open("refuse")} /> : ["pending", "confirmed", "preparing", "ready", "delivery_failed"].includes(o.status) && <Btn kind="quiet" style={{ alignSelf: "flex-start" }} label={t("decline")} onPress={() => open("decline")} />}</Plate>;
+}
+function Work({ id }: { id: string }) {
+  const { t } = useT(); const [view, setView] = useState<"open" | "done">("open"); const q = useApi<{ items: ShopOrder[] }>(`/merchants/${id}/orders?limit=100${view === "open" ? "&open=1" : ""}`, view === "open" ? 8000 : 30_000); const riders = useApi<Rider[]>(`/merchants/${id}/riders`, 15_000).data ?? []; const backs = useApi<Back[]>(`/merchants/${id}/returns`, 30_000).data;
+  return <><Pick wrap label={t("t_work")} options={[{ id: "open", label: t("openWork") }, { id: "done", label: t("oldWork") }]} value={view} onChange={setView} /><Load q={q}>{(d) => { const rows = d.items.filter((o) => rank.includes(o.status) === (view === "open")); const shown = view === "open" ? rows.sort((a, b) => rank.indexOf(a.status) - rank.indexOf(b.status) || a.createdAt.localeCompare(b.createdAt)) : rows.slice(0, 60); return shown.length ? <>{shown.map((o) => <Card key={o.id} o={o} riders={riders} back={backs?.find((x) => x.orderId === o.id)} />)}</> : <Empty text={t("noWork")} />; }}</Load></>;
+}
+export default function MerchantOrders() { return <Screen edges={[]}><Shop>{(m) => <Work id={m.id} />}</Shop></Screen>; }

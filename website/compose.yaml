@@ -1,0 +1,37 @@
+# One server, everything included. See HANDOVER.md. Values come from the file .env next to this one.
+# The name also names the volumes. Without it a new version in another folder would start with an empty database.
+name: after9
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment: { POSTGRES_USER: after9, POSTGRES_PASSWORD: "${DB_PASSWORD:?letters and numbers only}", POSTGRES_DB: after9 }
+    volumes: ["db:/var/lib/postgresql/data"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U after9"], interval: 5s, retries: 20 }
+  launch:
+    build: { context: ., target: tools, args: { NEXT_PUBLIC_SITE_URL: "https://${DOMAIN:?your domain, for example after9.example}" } }
+    # The last two are only for a private test server with demo accounts.
+    environment: { DATABASE_URL: "postgres://after9:${DB_PASSWORD}@db:5432/after9", ALLOW_DEMO_DATA: "${ALLOW_DEMO_DATA:-}", DEMO_PASSWORD: "${DEMO_PASSWORD:-}" }
+    depends_on: { db: { condition: service_healthy } }
+    restart: "no"
+  web:
+    build: { context: ., target: web, args: { NEXT_PUBLIC_SITE_URL: "https://${DOMAIN}", ALLOW_DEMO_DATA: "${ALLOW_DEMO_DATA:-}" } }
+    restart: unless-stopped
+    env_file: [.env]
+    environment: { DATABASE_URL: "postgres://after9:${DB_PASSWORD}@db:5432/after9", NEXT_PUBLIC_SITE_URL: "https://${DOMAIN}", STORAGE_DIR: /data/uploads }
+    volumes: ["uploads:/data/uploads"]
+    depends_on: { launch: { condition: service_completed_successfully } }
+  jobs:
+    image: curlimages/curl:latest
+    restart: unless-stopped
+    environment: { JOBS_SECRET: "${JOBS_SECRET:?at least 32 random characters}" }
+    command: ["sh", "-c", "while true; do sleep 60; curl -fsS -m 50 -X POST -H \"authorization: Bearer $$JOBS_SECRET\" http://web:3000/api/v1/jobs/all || true; echo; done"]
+    depends_on: [web]
+  https:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    command: ["caddy", "reverse-proxy", "--from", "${DOMAIN}", "--to", "web:3000"]
+    volumes: ["certificates:/data"]
+    depends_on: [web]
+volumes: { db: {}, uploads: {}, certificates: {} }

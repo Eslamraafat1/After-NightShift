@@ -1,0 +1,33 @@
+node_modules/
+.next/
+.data/
+test-results/
+playwright-report/
+*.log
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+.vercel/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+# Signing keys and store accounts
+*.jks
+*.keystore
+*.p8
+*.p12
+*.key
+*.pem
+*.mobileprovision
+credentials.json
+*service-account*.json
+# App builds
+*.apk
+*.aab
+*.ipa
+# Backups hold customer data
+*.dump
+uploads-*/

@@ -1,0 +1,10 @@
+{
+  "cli": { "version": ">=21.0.0", "appVersionSource": "remote" },
+  "build": {
+    "base": { "node": "24.13.1" },
+    "development": { "extends": "base", "environment": "development", "developmentClient": true, "distribution": "internal", "android": { "buildType": "apk" } },
+    "preview": { "extends": "base", "environment": "preview", "distribution": "internal", "android": { "buildType": "apk" }, "env": { "EXPO_PUBLIC_API_URL": "https://REPLACE-WITH-YOUR-DOMAIN" } },
+    "production": { "extends": "base", "environment": "production", "autoIncrement": true, "android": { "buildType": "app-bundle" }, "env": { "EXPO_PUBLIC_API_URL": "https://REPLACE-WITH-YOUR-DOMAIN" } }
+  },
+  "submit": { "production": { "android": { "track": "internal" } } }
+}
