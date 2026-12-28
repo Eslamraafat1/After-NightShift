@@ -18,7 +18,8 @@ const config: NextConfig = {
   typescript: { ignoreBuildErrors: process.env.SKIP_TSC === "1" },
   outputFileTracingIncludes: { "/**": ["./content/blog/**", ...(process.env.DEMO_MEMORY === "1" ? ["./demo/**", "./node_modules/@electric-sql/pglite/dist/**"] : [])] }, // Vercel sends a page only the files it can see being used; these are read by name
   serverExternalPackages: ["@electric-sql/pglite", "postgres"],
-  images: { formats: ["image/avif", "image/webp"], qualities: [60, 75] },
+  // The free plan resizes few pictures a month and then answers 402, so a showroom copy sends the files as they are: none is over 90 KB.
+  images: { unoptimized: process.env.DEMO_MEMORY === "1", formats: ["image/avif", "image/webp"], qualities: [60, 75] },
   rewrites: async () => [{ source: "/.well-known/:file(apple-app-site-association|assetlinks.json)", destination: "/app-links/:file" }],
   headers: async () => [{
     source: "/(.*)",

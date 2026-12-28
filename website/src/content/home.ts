@@ -61,6 +61,7 @@ export const home = {
   builder: {
     bare: L("الرفوف لسه بتتملي. احجز اسمك دلوقتي.", "The shelves are still being filled. Reserve your name now."),
     title: L("محلك جاهز في دقيقة. جرّب.", "Your shop, up in a minute. Try it."), name: L("اسم المحل", "Shop name"), placeholder: L("مثلًا: سهرة نادية", "e.g. Nadia's Late Shelf"), style: L("شكل اليافطة", "Sign style"),
+    signSample: L("محلي", "Shop"),
     styles: [{ id: "enamel", name: L("مينا", "Enamel") }, { id: "neon", name: L("لمبات", "Bulbs") }, { id: "paper", name: L("ورق", "Paper") }, { id: "brass", name: L("نحاس", "Brass") }],
     products: L("اختار ٣ منتجات", "Pick three products"), picked: L("اخترت {n} من ٣", "{n} of 3 picked"), reserve: L("احجز المحل ده", "Reserve this shop"), hint: L("بنحفظه لك وتكمّل التسجيل في خطوة.", "We keep it for you while you sign up."), empty: L("الرف فاضي. اختار منتج.", "Empty shelf. Pick a product."), need: L("اكتب اسم واختار منتج واحد على الأقل.", "Type a name and pick at least one product."),
   },
