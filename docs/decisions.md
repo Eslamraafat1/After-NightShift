@@ -110,3 +110,4 @@ Why things are the way they are, for whoever works on the code next.
 - Newsletter addresses are kept apart from contact requests.
 - Incoming payment notices are claimed before they are handled, so the same notice is never handled twice.
 - CSV import updates products with a known code instead of repeating them.
+- The showroom copy sends sign-in, share links and page reads to the API's server, because Vercel gives each its own memory and an order would be unknown to its own page. The real site has a database and uses none of this.
