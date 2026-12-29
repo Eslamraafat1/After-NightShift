@@ -1,10 +1,11 @@
 /** Browser side of the image pipeline: a miniature Egyptian street, lit and accumulated over many passes. */
 import * as THREE from "three";
 import { buildProp, mat } from "../../src/scene/props";
+import { buildPlace, type PlaceName } from "../../src/scene/sets";
 import { box, random, streetSet, type StreetPlan } from "../../src/scene/street";
 
 export interface Shot extends StreetPlan {
-  id: string; width: number; height: number; kind: "product" | "street"; camera?: "low" | "wide" | "close" | "top" | "hero"; passes?: number;
+  id: string; width: number; height: number; kind: "product" | "street" | "place"; place?: PlaceName; camera?: "low" | "wide" | "close" | "top" | "hero"; passes?: number;
 }
 function productSet(shot: Shot, r: () => number) {
   const g = new THREE.Group();
@@ -21,7 +22,8 @@ function productSet(shot: Shot, r: () => number) {
   return g;
 }
 
-export function renderShot(shot: Shot): string {
+/** The picture, and how near each part of it is (white = nearest), which lets the page move the camera a little. `only: "depth"` skips the slow part. */
+export function renderShot(shot: Shot, only?: "depth"): { png: string; depth: string } {
   const r = random(shot.seed);
   const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, powerPreference: "high-performance" });
   renderer.setSize(shot.width, shot.height, false);
@@ -30,30 +32,31 @@ export function renderShot(shot: Shot): string {
   const scene = new THREE.Scene();
   const night = !shot.day;
   scene.background = new THREE.Color(night ? "#0a2b30" : "#bfe0dc");
-  const street = shot.kind === "street";
-  if (street) scene.fog = new THREE.Fog(night ? "#0a2b30" : "#bfe0dc", 20, 52);
-  scene.add(street ? streetSet(shot).group : productSet(shot, r));
+  const place = shot.kind === "place" ? buildPlace(shot.place!, shot.seed) : null; const street = shot.kind !== "product";
+  if (street) scene.fog = new THREE.Fog(night ? "#0a2b30" : "#bfe0dc", ...(place ? place.fog ?? [40, 120] as const : [20, 52] as const));
+  scene.add(place ? place.group : street ? streetSet(shot).group : productSet(shot, r));
 
-  const cam = new THREE.PerspectiveCamera(street ? 34 : 27, shot.width / shot.height, 0.1, 120);
+  const view = place ? (shot.width > shot.height ? place.wide : place.tall) : null;
+  const cam = new THREE.PerspectiveCamera(view?.fov ?? (street ? 34 : 27), shot.width / shot.height, 0.1, 120);
   const wide = shot.width / shot.height;
   const views = {
     low: { at: [2.2, 1.5, 16.5 / Math.min(1.25, Math.max(0.8, wide / 1.4))], to: [0.3, 3.7, 0] }, wide: { at: [-5.5, 5.4, 22], to: [0, 5.1, 0] }, hero: wide > 1 ? { at: [5.8, 1.75, 15.2], to: [3.9, 3.5, 0] } : { at: [1.4, 2.1, 21], to: [0.35, 5.6, 0] }, close: { at: [-2.2, 1.9, 9.4], to: [0.2, 1.9, 0] }, top: { at: [0.5, 14, 15], to: [0, 1.5, 0.5] },
   }[shot.camera ?? "low"];
-  const eye = street ? new THREE.Vector3(...(views.at as [number, number, number])) : new THREE.Vector3((r() - 0.5) * 2.2, 2.35, 9);
-  const target = street ? new THREE.Vector3(...(views.to as [number, number, number])) : new THREE.Vector3(0, 1.22, 0);
+  const eye = view ? new THREE.Vector3(...view.eye) : street ? new THREE.Vector3(...(views.at as [number, number, number])) : new THREE.Vector3((r() - 0.5) * 2.2, 2.35, 9);
+  const target = view ? new THREE.Vector3(...view.to) : street ? new THREE.Vector3(...(views.to as [number, number, number])) : new THREE.Vector3(0, 1.22, 0);
 
-  const span = street ? 15 : 5;
+  const span = place?.span ?? (street ? 15 : 5);
   const light = (color: string, power: number) => {
     const l = new THREE.DirectionalLight(color, power);
     l.castShadow = true; l.shadow.mapSize.set(1024, 1024); l.shadow.bias = -0.0006; l.shadow.normalBias = 0.03;
     Object.assign(l.shadow.camera, { left: -span, right: span, top: span, bottom: -span, near: 0.5, far: 70 });
     l.target.position.copy(target); scene.add(l, l.target); return l;
   };
-  const key = light(night ? "#ffc987" : "#fff1d6", night ? (street ? 1.5 : 2.5) : 2.7);
-  const dome = light(night ? "#6fc6bd" : "#cfeaf0", night ? 1.25 : 1.3);
+  const key = light(night ? "#ffc987" : "#fff1d6", place?.key ?? (night ? (street ? 1.5 : 2.5) : 2.7));
+  const dome = light(night ? "#6fc6bd" : "#cfeaf0", place?.dome ?? (night ? 1.25 : 1.3));
   scene.add(new THREE.HemisphereLight(night ? "#2f7f7c" : "#e8f6f2", night ? "#2a1a10" : "#a58f6c", night ? 0.42 : 0.7));
-  if (street) { const spill = new THREE.PointLight("#ffcf80", (shot.shutter ?? 0.55) * 30, 14, 1.7); spill.position.set(0.4, 3.3, 3.1); scene.add(spill); }
-  const keyAt = street ? new THREE.Vector3(-9, 11, 13) : new THREE.Vector3(-5, 6.4, 5.4);
+  if (street && !place) { const spill = new THREE.PointLight("#ffcf80", (shot.shutter ?? 0.55) * 30, 14, 1.7); spill.position.set(0.4, 3.3, 3.1); scene.add(spill); }
+  const keyAt = place?.keyAt ? new THREE.Vector3(...place.keyAt) : street ? new THREE.Vector3(-9, 11, 13) : new THREE.Vector3(-5, 6.4, 5.4);
 
   // Accumulate linear light: jittered key (soft shadow), random dome light (ambient occlusion), lens (depth of field), subpixel (antialiasing).
   const size = [shot.width, shot.height] as const;
@@ -65,11 +68,11 @@ export function renderShot(shot: Shot): string {
   const add = quad(new THREE.ShaderMaterial({ uniforms: { t: { value: frame.texture } }, vertexShader, fragmentShader: "varying vec2 v; uniform sampler2D t; void main(){ gl_FragColor = vec4(min(texture2D(t, v).rgb, vec3(6.)), 1.); }", blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, depthTest: false, depthWrite: false }));
   renderer.autoClear = false;
   renderer.setRenderTarget(sum); renderer.setClearColor(0, 1); renderer.clear();
-  const passes = shot.passes ?? 72;
+  const passes = only ? 0 : shot.passes ?? 72;
   const forward = target.clone().sub(eye).normalize();
   const right = forward.clone().cross(new THREE.Vector3(0, 1, 0)).normalize();
   const up = right.clone().cross(forward);
-  const aperture = street ? 0.075 : 0.085;
+  const aperture = place?.aperture ?? (street ? 0.075 : 0.085);
   for (let i = 0; i < passes; i++) {
     const [u, v] = [(i + 0.5) / passes, (i * 0.61803398875) % 1]; // evenly spread samples
     const a = v * Math.PI * 2;
@@ -100,7 +103,19 @@ export function renderShot(shot: Shot): string {
   }));
   renderer.setRenderTarget(null); renderer.clear(); renderer.render(grade, quadCam);
   const url = renderer.domElement.toDataURL("image/png");
+  const depth = nearness(renderer, scene, cam, eye, target, shot.width / shot.height);
   frame.dispose(); sum.dispose(); renderer.dispose(); renderer.forceContextLoss();
-  return url;
+  return { png: url, depth };
+}
+function nearness(renderer: THREE.WebGLRenderer, scene: THREE.Scene, cam: THREE.PerspectiveCamera, eye: THREE.Vector3, target: THREE.Vector3, wide: number): string {
+  const [w, h] = wide > 1 ? [480, Math.round(480 / wide)] : [Math.round(480 * wide), 480]; const rt = new THREE.WebGLRenderTarget(w, h, { type: THREE.FloatType });
+  cam.clearViewOffset(); cam.position.copy(eye); cam.lookAt(target); cam.updateMatrixWorld();
+  const fog = scene.fog; const back = scene.background; scene.fog = null; scene.background = null;
+  scene.overrideMaterial = new THREE.ShaderMaterial({ side: THREE.DoubleSide, vertexShader: "varying float z; void main(){ vec4 p = vec4(position, 1.);\n#ifdef USE_INSTANCING\n p = instanceMatrix * p;\n#endif\n vec4 v = modelViewMatrix * p; z = -v.z; gl_Position = projectionMatrix * v; }", fragmentShader: "varying float z; void main(){ gl_FragColor = vec4(1. / z, 0., 0., 1.); }" });
+  renderer.setRenderTarget(rt); renderer.setClearColor(0, 1); renderer.clear(); renderer.render(scene, cam); const px = new Float32Array(w * h * 4); renderer.readRenderTargetPixels(rt, 0, 0, w, h, px); renderer.setRenderTarget(null); scene.overrideMaterial = null; scene.fog = fog; scene.background = back; rt.dispose();
+  const all = Array.from({ length: w * h }, (_, i) => px[i * 4]!); const sorted = [...all].sort((a, b) => a - b); const lo = sorted[Math.floor(sorted.length * 0.02)]!; const hi = sorted[Math.floor(sorted.length * 0.985)]!;
+  const c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d")!; const im = x.createImageData(w, h);
+  for (let y = 0; y < h; y++) for (let i = 0; i < w; i++) { const v = Math.max(0, Math.min(1, (all[(h - 1 - y) * w + i]! - lo) / (hi - lo || 1))) * 255; im.data.set([v, v, v, 255], (y * w + i) * 4); }
+  x.putImageData(im, 0, 0); return c.toDataURL("image/png");
 }
 (globalThis as unknown as { renderShot: typeof renderShot }).renderShot = renderShot;

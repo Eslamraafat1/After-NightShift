@@ -10,7 +10,7 @@ import { getDb } from "@/db/client";
 import * as schema from "@/db/schema";
 import { sendEmail } from "./adapters/email";
 import { needSms, sendSms } from "./adapters/sms";
-import { demoAllowed, isLive, secret, siteUrl } from "./env";
+import { demoAllowed, inMemory, isLive, secret, siteUrl } from "./env";
 import { AppError } from "./errors";
 import { canEmail } from "./buyer-news";
 import { issueOtp, smsBudget, verifyOtp } from "./otp";
@@ -25,7 +25,7 @@ export function createAuth(db: Db) {
     baseURL: siteUrl,
     basePath: "/api/auth",
     // The showroom copy runs on several servers that share no database, so each must know the visitor from the signed cookie alone.
-    ...(process.env.DEMO_MEMORY === "1" && { session: { cookieCache: { enabled: true, maxAge: 7 * 24 * 3600 } } }),
+    ...(inMemory && { session: { cookieCache: { enabled: true, maxAge: 7 * 24 * 3600 } } }),
     secret: key,
     database: drizzleAdapter(db, { provider: "pg", schema, usePlural: true, transaction: true }),
     trustedOrigins: [siteUrl, `${brand.app.scheme}://`, ...(isLive() ? [] : ["exp://", "http://localhost:3000"])],

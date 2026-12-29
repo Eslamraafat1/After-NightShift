@@ -26,10 +26,12 @@ export async function connect(url = process.env.DATABASE_URL, dataDir = process.
     const [{ default: postgres }, { drizzle }, { migrate }] = await Promise.all([
       import("postgres"), import("drizzle-orm/postgres-js"), import("drizzle-orm/postgres-js/migrator"),
     ]);
-    const client = postgres(url, { max: Number(process.env.DATABASE_POOL) || 10 });
+    const client = postgres(url, { max: Number(process.env.DATABASE_POOL) || 10, idle_timeout: 20, connect_timeout: 20 });
+    // A shared pooler such as Neon's hands every query to any free connection, so listening for events needs the direct address.
+    const direct = process.env.DATABASE_URL_UNPOOLED; let ears = client;
     const db = drizzle(client, { schema });
-    return { db: db as unknown as Db, kind: "postgres", migrate: () => migrate(db, { migrationsFolder }), close: () => client.end(),
-      notify: (channel, payload) => client.notify(channel, payload), listen: (channel, on) => client.listen(channel, on) };
+    return { db: db as unknown as Db, kind: "postgres", migrate: () => migrate(db, { migrationsFolder }), close: async () => { if (ears !== client) await ears.end(); await client.end(); },
+      notify: (channel, payload) => client.notify(channel, payload), listen: (channel, on) => { if (direct && ears === client) ears = postgres(direct, { max: 1, connect_timeout: 20 }); return ears.listen(channel, on); } };
   }
   const packed = process.env.DEMO_MEMORY === "1";
   if (packed && !demoAllowed()) throw new Error("DEMO_MEMORY=1 also needs ALLOW_DEMO_DATA=1. Never set either on the real site.");

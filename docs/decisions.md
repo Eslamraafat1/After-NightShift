@@ -111,3 +111,10 @@ Why things are the way they are, for whoever works on the code next.
 - Incoming payment notices are claimed before they are handled, so the same notice is never handled twice.
 - CSV import updates products with a known code instead of repeating them.
 - The showroom copy sends sign-in, share links and page reads to the API's server, because Vercel gives each its own memory and an order would be unknown to its own page. The real site has a database and uses none of this.
+- The demo copy now has a Neon database on its free plan, in Frankfurt beside the site. Each build prepares its tables first and adds free appointments for the next 21 nights; it never deletes anything.
+- The demo copy runs its jobs once a day, because the free plan refuses more. The real site runs them every minute.
+- Live events listen on Neon's direct address, because its shared pooler hands every query to any free connection.
+- Every inner page opens on a rendered place of its own: the market street, the rooftop, a shop window, a balcony, a basket on a rope, scales, locks, a front door, a newspaper kiosk, a card table and others. A small shader moves the camera through the picture with a depth map, so no 3D library is loaded there.
+- Objects turn as the visitor scrolls. They are 25 rendered pictures in one file, which costs a phone far less than live 3D.
+- Every scroll effect reads one number, `--p`. It is written only when motion is wanted, so a visitor who turned motion off sees each section finished.
+- Edges in the depth maps are softened before use: the picture stretches there instead of tearing.

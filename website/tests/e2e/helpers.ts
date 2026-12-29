@@ -28,4 +28,4 @@ export function watchConsole(page: Page) {
   return problems;
 }
 /** Signs a browser page in without touching the form. */
-export async function signInPage(page: Page, who: string) { const r = await page.request.post("/api/auth/sign-in/email", { data: { email: `${who}@demo.after9.test`, password: PASSWORD }, headers: { origin: "http://localhost:3100", "x-forwarded-for": from() } }); expect(r.ok()).toBe(true); }
+export async function signInPage(page: Page, who: string) { const r = await page.request.post("/api/auth/sign-in/email", { data: { email: `${who}@demo.after9.test`, password: PASSWORD }, headers: { origin: "http://localhost:3190", "x-forwarded-for": from() } }); expect(r.ok()).toBe(true); }

@@ -4,7 +4,7 @@ import postgres from "postgres";
 import { connection, type Db } from "@/db/client";
 import * as s from "@/db/schema";
 import { toE164 } from "@/server/phone";
-import { seedActivity } from "./activity";
+import { addSlots, seedActivity } from "./activity";
 import { DEMO_PASSWORD, demoPeople, PUBLISHED_PASSWORD, seedCategories, seedMerchants } from "./seed-data";
 
 const slugify = (x: string) => x.toLowerCase().replace(/\(demo\)/, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -95,6 +95,7 @@ async function main() {
     if (demo) {
       result = (await seed(c.db)) ? "Migrated and seeded demo data." : "Migrated; demo data already present.";
       const made = process.argv.includes("--basic") ? 0 : await seedActivity(c.db);
+      if (process.env.ALLOW_DEMO_DATA === "1") await addSlots(c.db, new Date(), 21); // a demo copy on a server stays up for weeks
       if (made) result += ` Played ${made} simulated past orders.`;
     }
     console.log(`Database: ${c.kind}. ${result}`);

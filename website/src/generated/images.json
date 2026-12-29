@@ -1178,5 +1178,305 @@
    "en": "The street in the morning with shutters up"
   },
   "recipe": "b66e7c18785af48d"
+ },
+ "places/market-wide": {
+  "width": 1920,
+  "height": 1080,
+  "blur": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAADwAwCdASocABAAPt1qqU4opqQiMAgBEBuJZgCdAGodvcygjHHDcTO4AP718a7I9IY/pTT4RX7WX5+4MnTBzD7wYZ9yuGq591e9kAzZibQscQ/qSCXyVy9FAsJsn+qkgph6AOwGs/voY7J+qlPmnc/Zszc0+8MJnAkvuf3gkCKvYsrMbIQbOWUYRvHAAA==",
+  "alt": {
+   "ar": "سوق مسقوف بالليل، صفّين دكاكين منوّرة",
+   "en": "A covered market at night, two rows of lit stalls"
+  },
+  "recipe": "5f166572960cf75f"
+ },
+ "places/market-tall": {
+  "width": 1000,
+  "height": 1500,
+  "blur": "data:image/webp;base64,UklGRvAAAABXRUJQVlA4IOQAAAAQBwCdASocACoAPt1ipU2opaMiKqwBEBuJbACnQ8dLAI/AdLbIuuZkTvaFE0QZKmEps40peBHkEH2saGAIkkfqAAD+/Rni3QP2zhlOAQ3w49ks1vXLunoQD4rdDRr9tvW9rwKU2oglJXHHLCJJt01QCJZcLOAS3EynaN2D49KFKRWxginquBCs5Nr0zTY7kWalVA0da7C6LDt/6IGFScsgHVPS2+RUlbKvcBprPj/oBZZYfyaj28Y3zYVaqJlggYfvDHDn9oi3FhmOnT+ZNyxA+KvSXTwNREtEszbrObIlkOouAAA=",
+  "alt": {
+   "ar": "سوق مسقوف بالليل، صفّين دكاكين منوّرة",
+   "en": "A covered market at night, two rows of lit stalls"
+  },
+  "recipe": "bd3f664cc7eb4409"
+ },
+ "places/tonight-wide": {
+  "width": 1920,
+  "height": 1080,
+  "blur": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAQBACdASocABAAPt1cpkyopSOiMAgBEBuJQBOgBEP3oDGLWvn1amnIAAD+7omczFrTjXs3RbgAPC1QhuZqo29Rk8uUGTQwCpI3pX1L1mcVyc04b99vHP8FZnpHdbWyCAA=",
+  "alt": {
+   "ar": "أسطح البيوت تحت القمر، وبرج حمام",
+   "en": "Rooftops under the moon with a pigeon tower"
+  },
+  "recipe": "0afd154932f0bbf9"
+ },
+ "places/tonight-tall": {
+  "width": 1000,
+  "height": 1500,
+  "blur": "data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAABQBgCdASocACoAPsVSoEynpSMiOrmYAPAYiUAWI/2wvA5toi8B4UKP1S+BM/g+S9bngrBbf3hoADcgAAD+93gSRpKJRD6Xue6IMHlECO+0Gf77FaMRBiEkJwOSzikvySggoFIrxX8ahY22QfXs7kH/l0/qQoNsIxZXrNo3/4BCUIlvQkCLQx8LhJvBjQMZF186z3LZ+8D6gQt76c/FN0+jrEHhmU/PgKAKgAAA",
+  "alt": {
+   "ar": "أسطح البيوت تحت القمر، وبرج حمام",
+   "en": "Rooftops under the moon with a pigeon tower"
+  },
+  "recipe": "01ee1a8319cdc9a9"
+ },
+ "places/windows-wide": {
+  "width": 1920,
+  "height": 1080,
+  "blur": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAwBACdASocABAAPt1cpkyopSOiMAgBEBuJaACdMoADTdg+LmVxD9Z4ANAA/ukyx5ad8i1VC+wCdjprdb/n0QzCI9WgCwepLDSxRuYlV2pe+wFHxNfJ/3/kxKfupixJef6Aly7mnQrm4vEsxrg8l5HgPHviIFQNAAA=",
+  "alt": {
+   "ar": "تلات شبابيك منوّرة على حيطة واحدة",
+   "en": "Three lit windows on one wall"
+  },
+  "recipe": "32f4db606c44fa3e"
+ },
+ "places/windows-tall": {
+  "width": 1000,
+  "height": 1500,
+  "blur": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAAAwBQCdASocACoAPtFWo0yoJKeiNVgMAQAaCWoAgvIcPoYyxZR7JjC/QBjAIVgOgE4xgAD+9CHpS5VU/nf6qOCTAgygLTvJCFKdMggdE51KnmZgpbgDEJ2+ftdPETFN6Vsm2bH6JE3WO7ukWAjELH9Ehgr0Mto8oDOO4Ijx640OELiP5lyY4DWEE+EoAvPrQdjhPRlTHmCC+2DhAAA=",
+  "alt": {
+   "ar": "تلات شبابيك منوّرة على حيطة واحدة",
+   "en": "Three lit windows on one wall"
+  },
+  "recipe": "f4dded7f772434fb"
+ },
+ "places/shutter-wide": {
+  "width": 1920,
+  "height": 1080,
+  "blur": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAACQBACdASocABAAPt1cpkyopSOiMAgBEBuJagCdMoMljEKUBoq7t2j2Fb2vMmAA/VLue4aKER2Fr722qc/XQOoawnXSU7z9xLoR63Fbv86hiWOtD2Piqk6cnqP5BsDXn7qLsWiUeFLj7Pl4UxaQut1V68l4FtOT0BwAAA==",
+  "alt": {
+   "ar": "باب محل نازل والنور طالع من تحته، وقدامه موبايل وطرود وسكوتر",
+   "en": "A closed shutter with light beneath it, a phone, parcels and a scooter outside"
+  },
+  "recipe": "f7a9d65f94e5e674"
+ },
+ "places/shutter-tall": {
+  "width": 1000,
+  "height": 1500,
+  "blur": "data:image/webp;base64,UklGRuwAAABXRUJQVlA4IOAAAAAQBwCdASocACoAPt1cp06opKMiMBVaqRAbiWoAp0eR6+z+k6TQG6he2nfj2Efy1aOmEg5q8gpX+G9CS2LLfSq2EAD++2nmko3B9/4zic7PIQfjatu4rQLuFim4TfLLl0nC/0ypv2PiPnj8a5/E4uxLPpcnb/1iLNkd3bgapXESP2RtwtONV0Cq076fRPztcpyHBE6UoHUu1Dbj934906QfMvmhqY1H75w4nlrYVNVEN4AoHRGAvR0W3VUkXosz3TzUB3KUSRqBPMWRCfXVAmy+mVJ9hBQEVt2/jhgQrPAAAA==",
+  "alt": {
+   "ar": "باب محل نازل والنور طالع من تحته، وقدامه موبايل وطرود وسكوتر",
+   "en": "A closed shutter with light beneath it, a phone, parcels and a scooter outside"
+  },
+  "recipe": "ee39027259274cfe"
+ },
+ "places/balcony-wide": {
+  "width": 1920,
+  "height": 1080,
+  "blur": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAADQBACdASocABAAPt1kqU2opaQiMAgBEBuJagCdMoMlmBADOtwsqtM/2XBemm0fwAD+5THLjiRdNvPVkC6fzx6HmWROXJErBolLkTrdMV9wDXwQMx4T8JHvBli5aPEciEe3BH+/tbKrMM8d49r5molsoo1SUgM13pi2S7pFBODknh5qGp/XAAAA",
+  "alt": {
+   "ar": "بلكونة بالليل عليها موبايل وقهوة وطرد",
+   "en": "A balcony at night with a phone, coffee and a parcel"
+  },
+  "recipe": "82973223636d41ba"
+ },
+ "places/balcony-tall": {
+  "width": 1000,
+  "height": 1500,
+  "blur": "data:image/webp;base64,UklGRgoBAABXRUJQVlA4IP4AAAAwBgCdASocACoAPsVQoUynpKMiNUwA8BiJagC7L8jszAYlV80QfoDpLj8ENe9sWnrZZFQpS99nFo5oAP72TYFh/Cn/Lzov9jT2r5cj9bujdqRY/dbURttPBTZ2BI4c2Pl1G0yeobwSmyqww1AFYtrOBGn1KKfzX+LfK+j4fww7ZloXPqoNnut8cVSDdqUMmvJNObjA4j5vCOJ7SE2PJIoONtWXi6bBC2WdA03DsRxpfUjTDD+jBn+EPlsCZz1znbBBcRlWfTPx9FOjH8qD6bzygmo4goyMTT6+aKPKG6iueEJfLUGd7VopumsWG02Zljgh5I920pwVZ9d7NaEAAA==",
+  "alt": {
+   "ar": "بلكونة بالليل عليها موبايل وقهوة وطرد",
+   "en": "A balcony at night with a phone, coffee and a parcel"
+  },
+  "recipe": "b3ecc88a842e3856"
+ },
+ "places/basket-wide": {
+  "width": 1920,
+  "height": 1080,
+  "blur": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAAAQBACdASocABAAPt1ep00opSOiMAgBEBuJQBOkERhGrNpcl9EHDpSEgAD+0amZhdMZxvG35+FT6+381f4jkdjULwzkKQZb+e1vb0RsZz4Dy0kABUvqrDOZs/yT/9DqOm+FX5UrCVtIsg4crYQltalzZS9zcY9rGwJApPCgNIQmVv4C7IcdFIGAAAA=",
+  "alt": {
+   "ar": "سَبَت نازل بالحبل من البلكونة",
+   "en": "A basket lowered on a rope from a balcony"
+  },
+  "recipe": "f687c0863da8bbe4"
+ },
+ "places/basket-tall": {
+  "width": 1000,
+  "height": 1500,
+  "blur": "data:image/webp;base64,UklGRjQBAABXRUJQVlA4ICgBAAAwBwCdASocACoAPt1cp02opKOiMBqoARAbiUAVhmwkFs0uAqApMRDtxB9ZicsxaIHrptXjRSEbX2KtX+FtmFioaAAA/tKShgc28J7k8OrVq0ohjBBGC0Y1lnZoMGvVOAjVhVzzA7fa0GJH0Z3MUq402knEMEW53oDVXewrkV/pb1cBS7uSN9QAPjY49U+a8hSzjHBbNwzxUdyA2uNhV/1uZnhD3YSb8JBsq/ybfHRQlg5q0/foH//pigodkoLkTLeFVEI9YiPribo15Qd+chXZHk/LTU/9PfxzGdiS+LcSsAqJAhmu4qHKVKKitucnbTcgGUhakaZm/bNOe8uwsQyifPi/Fr6kXH0cjBSDW2TXQCQxXuj+MsHOF3EIUfsF2XSgWsSAmgAAAA==",
+  "alt": {
+   "ar": "سَبَت نازل بالحبل من البلكونة",
+   "en": "A basket lowered on a rope from a balcony"
+  },
+  "recipe": "9530ac3c37e327c6"
+ },
+ "places/scale-wide": {
+  "width": 1920,
+  "height": 1080,
+  "blur": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAAAQBACdASocABAAPt1cp0yopSOiMAgBEBuJbACdMoABMtSY3njd2hs8AAD+6PDrdDxz7l3r8FrmvFHmYk6HxcVv6a0nMylHdOGtm9ipkVFhw4TcLhFVpPcshlWPqQTElWbVJsx7CrNRvBO9fw77vK4vrQAAAA==",
+  "alt": {
+   "ar": "ميزان نحاس، بضاعة في كفة وعملات في كفة",
+   "en": "A brass balance with goods on one side and coins on the other"
+  },
+  "recipe": "89c0d929564785fd"
+ },
+ "places/scale-tall": {
+  "width": 1000,
+  "height": 1500,
+  "blur": "data:image/webp;base64,UklGRuwAAABXRUJQVlA4IOAAAABQBwCdASocACoAPt1mqk4opaQiKqoBEBuJZgCsM3Vn6X/AZuewBeSItPZIcGbX8CfdXcMb6dn46XlrkyfWy1/l3a1gAP78qHYzwksZ213AO9sFmmPWN0Jesz5ttaqQYCC8jp5xxYlfty49dCNMlIgb9JFxlO2CJgQsCJbbEc0YVAHBwr1s+tBdosW4NxwTbkjhp8GqNeeMWRdPTZe+qfj2EN0UbtNpsXEsOwkxQ4qiJR/kl5y7sAy1gYd4ZF3d6XxL7ezuBKpd0DjFlqUMIi336zhHxq/0pgk4fsy0MAAAAA==",
+  "alt": {
+   "ar": "ميزان نحاس، بضاعة في كفة وعملات في كفة",
+   "en": "A brass balance with goods on one side and coins on the other"
+  },
+  "recipe": "f61c2d431226ecd0"
+ },
+ "places/locks-wide": {
+  "width": 1920,
+  "height": 1080,
+  "blur": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAAAwBACdASocABAAPt1cpkyopSOiMAgBEBuJbACdL1yBLKaLVYE2YQmTMQAA/L8P0SpR/kxEXnfScHNO2h6w9ot89j4LzAGSyCooWsEPQlIJHFF0amy/MgE10rs8DoMQlnm9Y6tAdfnCngAA",
+  "alt": {
+   "ar": "تلات أقفال نحاس على باب صاج",
+   "en": "Three brass padlocks on a shutter"
+  },
+  "recipe": "c0f94fef8b417018"
+ },
+ "places/locks-tall": {
+  "width": 1000,
+  "height": 1500,
+  "blur": "data:image/webp;base64,UklGRs4AAABXRUJQVlA4IMIAAACQBgCdASocACoAPt1cpE0opSMotVQIARAbiWwAnTLCQ9gfvAAUcyj9q3BIMVbrioOVW44FxvPgGK2m5aygAP7kYIYmV3sqUUbUwVao6G6nVihfY204XAN+NuIWBfRPkPDzUr9QRB2xvxsPGvmeJVgo0pzhW5qp2R1ZYGgSh9u9i7EXlela1zMrkadXiWBsZTm25LPuXM54tHdNIqZvCk4TFokPjlQZb5jLwAXGvvG6sGkqfdMjtufNNJQoGqrEnEAAAA==",
+  "alt": {
+   "ar": "تلات أقفال نحاس على باب صاج",
+   "en": "Three brass padlocks on a shutter"
+  },
+  "recipe": "6009b4e619a69131"
+ },
+ "places/phone-wide": {
+  "width": 1920,
+  "height": 1080,
+  "blur": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAAAwBACdASocABAAPt1ep00opSOiMAgBEBuJbACdB3gAiPGMIYdVu7U1NwAA/uy5bIx9GH2aWG0nAiVh+3c4EuOih82AjhPGzrJf8PaEWNVxdb+5vSGvrtlAb2r1Ith5RWrLC1gpObjoHfnCCMZhArIeQR3ps+Sttj58AAAA",
+  "alt": {
+   "ar": "موبايل بحجم عمارة واقف في الشارع",
+   "en": "A phone the size of a building standing in the street"
+  },
+  "recipe": "eac36db1287c927e"
+ },
+ "places/phone-tall": {
+  "width": 1000,
+  "height": 1500,
+  "blur": "data:image/webp;base64,UklGRgwBAABXRUJQVlA4IAABAADwBgCdASocACoAPtVaoEyoJaMiMA1RABqJagCdMzxymNbnJ/jG+7EaidftdqIoWtQoj7B3hekni9sgPTL+R7DCAP751jviYNCJFwvAFra5G92FIOEPvnTva39qaRFxcvcqEsZ8Tu3UI1qxxP/XNQjibHNWP5vg7bmDJzmqAY/caCKSy8EVnjWUwJgLCOUymufxxRra68gCP1qQoYLFG8BYSpmBoMOQ2zuJ4b5l4TwJXXGmnPnNBVVJgoDtgQyoz568OrPsoNxLXssk8Q9af7tPerf0FzxG6Y4R8A/a62/BBeA4Oh6d182PVSNNQDWBx1NVvJwNEOgwJc7MzAFkAAAA",
+  "alt": {
+   "ar": "موبايل بحجم عمارة واقف في الشارع",
+   "en": "A phone the size of a building standing in the street"
+  },
+  "recipe": "21cfc9cefbb4c496"
+ },
+ "places/door-wide": {
+  "width": 1920,
+  "height": 1080,
+  "blur": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAABwBACdASocABAAPt1apkyopSOiMAgBEBuJbACdMoR3AB6ihYSCgFIh2JD5AAD+QIgI/p4oxr/pJoLNjhMhDkG13zfd3PeTKSwTsPI9jqMOfSSkQE/LqI7JiN6IS3NIOetRD7mmruuBMewNsJDKXLDHxjAxT5AA",
+  "alt": {
+   "ar": "باب بيت أحمر وجوابات تحته",
+   "en": "A red front door with letters slipped under it"
+  },
+  "recipe": "2f0f8d8cd00b4712"
+ },
+ "places/door-tall": {
+  "width": 1000,
+  "height": 1500,
+  "blur": "data:image/webp;base64,UklGRu4AAABXRUJQVlA4IOIAAABQBgCdASocACoAPs1WoUynpKMiNUgA8BmJbACdMzRBsPZIV1YVr/kCbFfdmHRCE5C4/DFffxpe91JsgAD+/QA3RYiIgkSJaXe4aYc8+GC500ZD8YbfJhW4dhqYE2MeDVn32Hnu+x6aR+aTXwIQ0FH0D/+nP6dQzB5Y6v/E3vtJgpBWTX87ZeYBN8Iqro587O8VuSFrpJncWMh/dgaMzT3anlGQiOOus+H/gQZ/q3PaM19A4oiqbpIBFVgTjnZ8Rzb3OE4VS6Sx8gMH0gMQ0Ku/TlJsudmUhCcswft+3UzyugAA",
+  "alt": {
+   "ar": "باب بيت أحمر وجوابات تحته",
+   "en": "A red front door with letters slipped under it"
+  },
+  "recipe": "7896ede7cb2bb020"
+ },
+ "places/store-wide": {
+  "width": 1920,
+  "height": 1080,
+  "blur": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAABQBACdASocABAAPt1cpkyopSOiMAgBEBuJYgCdACKRRPjmXGup9E+ArWQAAP7j36Dv5spGNZwnxtYWprcAbw7K2yppTYEUxkhWKpyHIf1ZZXduG5pghdXglLxMHU6B90z6VzKPaFoUg8sPZMXQtuf2NiSgtYkphQalUAHiIMfb8WWuMmOlBcAA",
+  "alt": {
+   "ar": "مخزن رفوفه مليانة لحد السقف",
+   "en": "A stockroom with shelves full to the ceiling"
+  },
+  "recipe": "d408d47a820438b9"
+ },
+ "places/store-tall": {
+  "width": 1000,
+  "height": 1500,
+  "blur": "data:image/webp;base64,UklGRkgBAABXRUJQVlA4IDwBAADQBwCdASocACoAPt1cqU0opSQiMBVaqRAbiWYAnTNjwB8nPAYVgzVgRaZ207UP+ZEDUa3a4DoUDvvMya+ioLE3pdscrp5iAAD+zy08PTQ+b7hWMDPuZy0haV9oiHn843V8mMp4MBvhrG6qSHGTf/OC75R1W9bO2p7maq8TdtWnzwwLHqrWTpOpFKReiE6KBdCJM7z+VXI7yIzAFkrzHTCRWHuNptp2HEX/37bewhU1BsNL0maqy+7yAhEUQ4A0lHVfrSq76mJ/V2+n3mr08GebZuUr/+uLF3wy/uN4Tkqslt+u/IjC5maFGL6j3sM+TM+WyVYsIY2JRT6LEYzBmJoMtbZdDdXBkgCU9Z/1XS8XvtAX5C1FyEDkwLVZnyCvRTa1VLJc4NMTWDaxt8cmPYDIwiAH7VF4X4WgAAAA",
+  "alt": {
+   "ar": "مخزن رفوفه مليانة لحد السقف",
+   "en": "A stockroom with shelves full to the ceiling"
+  },
+  "recipe": "b98762799c57053b"
+ },
+ "places/kiosk-wide": {
+  "width": 1920,
+  "height": 1080,
+  "blur": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAACQBACdASocABAAPt1ep00opSOiMAgBEBuJbACdMoADE70EyYVYAl/jrsyHMaAA/rsvsHfoS6B6uOXn0DJiolpr6qsa2dTD7xvvdae7RPsuwY0TMQYO/j0C2Y41x3HC9OgwW9DE0oLFgciuo7wYUr7dOoN3KK0FYsG6ylq3K5sAAA==",
+  "alt": {
+   "ar": "كشك جرايد منوّر آخر الليل",
+   "en": "A newspaper kiosk lit late at night"
+  },
+  "recipe": "49afa8b4b544fb80"
+ },
+ "places/kiosk-tall": {
+  "width": 1000,
+  "height": 1500,
+  "blur": "data:image/webp;base64,UklGRgIBAABXRUJQVlA4IPYAAADQBgCdASocACoAPt1mqk+opaOiKqgBEBuJaACxH2PCrfVF4nCsAragj44DWe1VfOgtCNDC+CNj7yXjC6Cc91AA/vtmisHGs0xFGCxd9l9YKETsqXRWnf1DhF8hs6TQyDCjOu1znsDr9r4de66RoIDzw9rhaDJtrr7be1DunPCSEE5Oo+neCvqcLh9Urvs8TaQUutyCQ2jenTm+SdSiESXL44AmE+1rSb7vXWgm7oluUAnh5qcZvS6EXrDWiQurnrbtKzqmWABUawzP1fvT2a3zg/SZ/N6nO/YnsRfDztclifoS7+7cUVRvD6VMr+2DsRwRtY/AAAA=",
+  "alt": {
+   "ar": "كشك جرايد منوّر آخر الليل",
+   "en": "A newspaper kiosk lit late at night"
+  },
+  "recipe": "279f69b1276aafdd"
+ },
+ "places/table-wide": {
+  "width": 1920,
+  "height": 1080,
+  "blur": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAAAQBACdASocABAAPt1eqE0opSQiMAgBEBuJbACsAB6MccQQFv8Fhp/p5AD+8rTUHV5OrLIQMomg1e+x+sA7R1U4orXWAtlkNg4Iz1JAglKcdlUTs2HkdxwwQlHdB5/nFxfAhcMddsfn8dpPcd+xBJ3AEiqAAA==",
+  "alt": {
+   "ar": "ترابيزة كوتشينة ودومينو من فوق",
+   "en": "A table of cards and dominoes from above"
+  },
+  "recipe": "970e7ccc17dbf6dd"
+ },
+ "places/table-tall": {
+  "width": 1000,
+  "height": 1500,
+  "blur": "data:image/webp;base64,UklGRtIAAABXRUJQVlA4IMYAAABQBgCdASocACoAPt1ipk6opaMiKqoBEBuJagC1GyghaBYrXMKjzsKuZYDA1gR5Xnn99x2yUAskdocc0AD+/Eg3VSCI5zGswi9Yhjwkt+wWpfnEbZov8gwP67S6omTxac2t4sbHPIV5ld1YRI6tHYnCUofrhNuQAmWxeL/t/cBIOMjr+UqCbytccM6w6uwf1B0S/TDlYsK63Mn1DLl7EfhAQqX3zO4JPrSx26X4r6/wQuMGoEl7iHO6dTUB7VeMdXfwBraAAAA=",
+  "alt": {
+   "ar": "ترابيزة كوتشينة ودومينو من فوق",
+   "en": "A table of cards and dominoes from above"
+  },
+  "recipe": "501a722ddf839c1e"
+ },
+ "places/counter-wide": {
+  "width": 1920,
+  "height": 1080,
+  "blur": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAACQBACdASocABAAPt1apkyopSOiMAgBEBuJbACdMoAC+0iYmN0rq8pvfE/2CgAA/uv/gs0b3FzEzZqcA46xKjMqGEPaqPc/IO8Jw47fcQG6T6V806J5VjBmN0fJNTQY2XBCAWYo6NFutLheN+hb8/5BSAQnOZNGXIvJOaU1e1HQBSP3Tb/Xj8PX8OyfoAAA",
+  "alt": {
+   "ar": "شنطة وطرود على الكاونتر وفاتورة طويلة",
+   "en": "A bag and parcels on the counter beside a long receipt"
+  },
+  "recipe": "0924721f19a92150"
+ },
+ "places/counter-tall": {
+  "width": 1000,
+  "height": 1500,
+  "blur": "data:image/webp;base64,UklGRu4AAABXRUJQVlA4IOIAAADQBgCdASocACoAPtFSokyoJKMiOrZoAQAaCWoArDlBWH4/gv2r51bJvI+FStWssdfiqV6pLzfKarKz7i4J0gAA/vENJpw3XpgWAwVYqo+/o04F8c8ShCg4uTYOAHfakUwGyURz6CMO+Vu4Gq2RTGtWh/srKitfy566Fxb0bHDsiJEx+A/4wS5I8kfnJHnppDQ3rgLitUT4XnePNlGqy0xhBoazzR52arnTmKNpzFtXN85lFVtl7ST8F8Y2wHmE1TS3tmF+9PAPAh+1bgGp7AkcHqCt1nyCHoRQJn9kl4Aa0KAA",
+  "alt": {
+   "ar": "شنطة وطرود على الكاونتر وفاتورة طويلة",
+   "en": "A bag and parcels on the counter beside a long receipt"
+  },
+  "recipe": "16f28d959e742749"
+ },
+ "places/street-wide": {
+  "width": 1920,
+  "height": 1080,
+  "blur": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAABQBACdASocABAAPt1ap0yopSOiMAgBEBuJbACdMoADDWDX+MP0mfdy7DCcAP7o+2uoNtc01IVYIx6beAhuKUXUDC5L0p/FJqPHSb7I3b5VhjyfdBJcqVUV3jtEv98VlHKzEpQMIodJMhPieOjrSIsefUyzgAAA",
+  "alt": {
+   "ar": "الشارع فاتح آخر الليل",
+   "en": "The street open late at night"
+  },
+  "recipe": "cd82f988d4aa5b66"
+ },
+ "places/street-tall": {
+  "width": 1000,
+  "height": 1500,
+  "blur": "data:image/webp;base64,UklGRh4BAABXRUJQVlA4IBIBAAAwBwCdASocACoAPt1WpEyopCOiNVgIARAbiWoAnTPahSfajKrALf+0H/4vdNP9XydeX9RckZpRUdxiQk5nD/oo44AA/v1SzfvlzHZaTOvSbG7k91NyB2LMilee/U8T3OpWuiSvNv5a9kpY5fA0sxC9DGN9dsW09agM33uTvP3ZE/sbbkOOtCcxVZ/Az0H5IfjGkBYI+OEc20Cj7R4e5IR0qB/vbFKIFRyBHes1vIqpAxtthEHWuLxI//OG0N5QVcrhorvM5nEzAZHN2liNxt0CXmTgZOTXWSd7Fb8MJ9rtNHcOVAeCoY05w/kOdbpRlaPluTUkxfc6LMs7eFP/cW2jRyQ0hQK6ESzqQMEuzWxeUwAA",
+  "alt": {
+   "ar": "الشارع فاتح آخر الليل",
+   "en": "The street open late at night"
+  },
+  "recipe": "a2735c50829b3598"
  }
 }

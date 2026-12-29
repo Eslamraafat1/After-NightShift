@@ -1,14 +1,14 @@
 import { GET as openLink } from "@/app/l/[code]/route";
 import { handleApi } from "./api";
 import { getAuth } from "./auth";
-import { siteUrl } from "./env";
+import { inMemory, siteUrl } from "./env";
 
 /**
  * A showroom copy (DEMO_MEMORY=1) keeps its data in memory, and Vercel gives pages, sign-in and the API a server each. An order made
  * through the API would then be unknown to its own page. So here everything that reads or writes is sent to the API's server:
  * next.config.ts sends /api/auth and /l to /api/v1/showroom, and pages ask over HTTP. The real site has a database and uses none of this.
  */
-export const showroom = process.env.DEMO_MEMORY === "1";
+export const showroom = inMemory;
 /** While building there is no site to ask yet. */
 export const askOverHttp = showroom && process.env.NEXT_PHASE !== "phase-production-build";
 

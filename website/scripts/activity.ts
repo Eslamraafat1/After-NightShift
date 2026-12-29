@@ -14,6 +14,13 @@ function dice(seed: number) { let a = seed; const next = () => { a = (a + 0x6d2b
 /** 21:00 in Cairo on the night `back` days ago. */
 function nightStart(now: Date, back: number) { const d = new Date(now.getTime() - back * DAY); const day = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo" }).format(d); const utc = new Date(`${day}T21:00:00Z`); const h = Number(new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Cairo", hour: "2-digit", hourCycle: "h23" }).format(utc)); return new Date(utc.getTime() - ((h - 21 + 24) % 24) * 3_600_000); }
 
+/** Free appointments for the coming nights. Safe to repeat: a time that is already there stays as it is. */
+export async function addSlots(db: Db, now: Date, nights: number) {
+  const services = await db.select({ id: s.products.id }).from(s.products).where(and(eq(s.products.kind, "service"), eq(s.products.isDemo, true))).orderBy(s.products.id); const slots: (typeof s.serviceSlots.$inferInsert)[] = [];
+  services.forEach((p, i) => { for (let d = 0; d < nights; d++) { const night = nightStart(now, -d); const day = Math.floor(night.getTime() / DAY); if ((day + i) % 2 === 0) for (const h of [0, 60, 120]) { const at = new Date(night.getTime() + (h - 60) * MIN); if (at > now) slots.push({ id: `slot-${i}-${day}-${h}`, productId: p.id, startsAt: at, endsAt: new Date(at.getTime() + 45 * MIN), capacity: 1 + (i % 4) }); } } });
+  return slots.length ? db.insert(s.serviceSlots).values(slots).onConflictDoNothing().returning() : [];
+}
+
 /** Twenty past nights through the real order engine, plus packages, coupons, appointments, reviews and referrals. Everything belongs to demo shops. */
 export async function seedActivity(db: Db, now = new Date()): Promise<number> {
   const [there] = await db.select({ id: s.packages.id }).from(s.packages).where(eq(s.packages.id, "demo-package-cafe")); if (there) return 0;
@@ -25,11 +32,8 @@ export async function seedActivity(db: Db, now = new Date()): Promise<number> {
     bundle("home", "demo-beit-nour", "ركن القراية", "Reading corner", "أباجورة وبطانية وكيس مخدة.", "A lamp, a throw and a cushion cover.", [v("brass-reading-lamp"), v("cotton-throw-blanket"), v("linen-cushion-cover")]),
   ]);
   await db.insert(s.coupons).values([{ id: "demo-coupon-1", merchantId: "demo-dosh", code: "LAILA10", kind: "percent", value: 1000, minGoods: 20_000, maxUses: 100 }, { id: "demo-coupon-2", merchantId: "demo-beit-nour", code: "NOUR25", kind: "fixed", value: 2500, minGoods: 30_000 }]);
-  // Appointments for the coming week, never on the past side of now.
-  const services = await db.select({ id: s.products.id }).from(s.products).where(eq(s.products.kind, "service")); const slots: (typeof s.serviceSlots.$inferInsert)[] = [];
-  services.forEach((p, i) => { for (let d = 0; d < 7; d++) if ((d + i) % 2 === 0) for (const h of [0, 60, 120]) { const at = new Date(nightStart(now, -d).getTime() + (h - 60) * MIN); if (at > now) slots.push({ id: `slot-${i}-${d}-${h}`, productId: p.id, startsAt: at, endsAt: new Date(at.getTime() + 45 * MIN), capacity: 1 + (i % 4) }); } });
-  if (slots.length) await db.insert(s.serviceSlots).values(slots);
-  if (slots.length > 9) await db.insert(s.bookings).values([[2, "Omar (demo)", "requested"], [5, "Laila (demo)", "confirmed"], [8, "Tarek (demo)", "requested"]].map(([n, name, status], i) => ({ id: `demo-booking-${i}`, slotId: slots[n as number]!.id!, name: name as string, phone: `+20100000009${i}`, status: status as "requested" })));
+  const slots = await addSlots(db, now, 7);
+  if (slots.length > 9) await db.insert(s.bookings).values([[2, "Omar (demo)", "requested"], [5, "Laila (demo)", "confirmed"], [8, "Tarek (demo)", "requested"]].map(([n, name, status], i) => ({ id: `demo-booking-${i}`, slotId: slots[n as number]!.id, name: name as string, phone: `+20100000009${i}`, status: status as "requested" })));
 
   const goods = seedMerchants.filter((m) => m.kind !== "service"); const links = await db.select().from(s.shareLinks).where(isNotNull(s.shareLinks.productId)); const names = ["Salma", "Omar", "Nadia", "Youssef", "Laila", "Tarek", "Farida", "Adham"]; let made = 0;
   const hours = [0, 25, 50, 70, 95, 120, 150, 175, 200, 235, 270, 320];

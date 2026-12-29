@@ -3,20 +3,30 @@ import { pages, type PageKey } from "@/content/pages";
 import { pick } from "@/content/pick";
 import type { Locale } from "@/i18n/routing";
 import { breadcrumbs, faq, service } from "@/lib/json-ld";
-import { Fx } from "../fx";
 import { JsonLd } from "../json-ld";
-import { Sections } from "./sections";
+import { Place, type Exit, type PlaceName } from "./place";
+import { Sections, type Look } from "./sections";
 import { Testimonials } from "./testimonials";
 
-/** Title, a direct answer that stands on its own, the page's signature, then the detail. */
+const looks: Record<PageKey, Look & { place: PlaceName; exit?: Exit; tint?: string }> = {
+  "how-it-works": { place: "windows", steps: ["road", "windows"], things: ["box", "tote"], say: { place: "scale" }, glow: true, cta: "tote" },
+  sellers: { place: "balcony", steps: ["road"], things: ["keys", "phone"], paper: true, cta: "phone" },
+  merchants: { place: "shutter", exit: "shutter", steps: ["windows"], things: ["coins", "laptop"], glow: true, cta: "scooter" },
+  connectors: { place: "basket", exit: "down", steps: ["stack"], things: ["phone", "keys"], say: { photo: "industries/clinics" }, cta: "basket" },
+  pricing: { place: "scale", tint: "#0a1c18", steps: ["windows"], things: ["coins", "dominoes"], paper: true, cta: "coins" },
+  about: { place: "street", steps: ["stack"], things: ["lamp", "kanaka"], say: { photo: "home/closed" }, cta: "scooter" },
+  trust: { place: "locks", exit: "keyhole", steps: ["stack", "road"], things: ["keys", "box"], cta: "keys" },
+  app: { place: "phone", steps: ["windows"], things: ["phone", "scooter"], cta: "phone" },
+};
+/** A place with the title in it and a direct answer that stands on its own, then the page's signature, then the detail. */
 export function Marketing({ page, locale, children, after }: { page: PageKey; locale: Locale; children: ReactNode; after?: ReactNode }) {
-  const c = pick(pages[page], locale); const path = `/${page}`; const questions = [{ q: c.question, a: c.answer }, ...c.sections.flatMap((s) => (s.k === "faq" ? s.list : []))];
+  const c = pick(pages[page], locale); const path = `/${page}`; const look = looks[page]; const questions = [{ q: c.question, a: c.answer }, ...c.sections.flatMap((s) => (s.k === "faq" ? s.list : []))];
   return (
     <>
       <JsonLd data={[breadcrumbs(locale, [[locale === "ar" ? "الرئيسية" : "Home", ""], [c.title, path]]), faq(questions, locale), service(locale, c.title, c.answer, path)]} />
-      <div className="wrap grid items-end gap-6 pt-14 pb-10 md:grid-cols-[1.2fr_1fr] md:pt-20"><h1 className="max-w-[12ch] text-6xl md:text-8xl">{c.title}</h1><div><h2 className="font-text text-base font-semibold text-shutter">{c.question}</h2><p className="mt-2 max-w-[58ch] text-lg">{c.answer}</p></div></div>
+      <Place place={look.place} exit={look.exit} tint={look.tint} locale={locale} title={c.title} lead={<><h2 className="mb-1 font-text text-base font-semibold text-[#ffdf8e]">{c.question}</h2><p>{c.answer}</p></>} />
       {children}
-      <Fx fx="rise"><Sections list={c.sections} locale={locale} /></Fx>
+      <Sections list={c.sections} locale={locale} look={look} />
       {["merchants", "sellers", "about"].includes(page) && <Testimonials />}
       {after}
     </>

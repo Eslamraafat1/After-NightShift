@@ -4,6 +4,7 @@ import { cache } from "react";
 import { BuyBox } from "@/components/buy-box";
 import { JsonLd } from "@/components/json-ld";
 import { Bundle, Lightbox, ProductTools, Slots, type Pack } from "@/components/product-parts";
+import { Deep } from "@/components/pages/deep";
 import { ProductArt } from "@/components/product-art";
 import { ProductCard } from "@/components/product-card";
 import { Report } from "@/components/report";
@@ -31,7 +32,7 @@ export default async function Page({ params, searchParams }: Props) {
     <JsonLd data={[breadcrumbs(locale, [[m("title"), "/market"], [p.category.name[locale], `/market/${p.category.slug}`], [p.name[locale], `/p/${slug}`]]), product(locale, p)]} />
     <Remember p={{ slug, name: p.name, image: p.image, category: p.category.slug, fromPrice: Math.min(...p.variants.map((v) => v.price)), isDemo: p.isDemo }} />
     <article className="wrap grid gap-8 py-8 md:grid-cols-2 md:gap-14 md:py-12">
-      <div className="self-start md:sticky md:top-6"><Lightbox name={p.name[locale]} src={p.image}><ProductArt src={p.image} alt={p.name[locale]} category={p.category.slug} sizes="(min-width: 48rem) 50vw, 100vw" eager className="aspect-square w-full [view-transition-name:product]" /></Lightbox></div>
+      <div className="relative isolate self-start md:sticky md:top-6"><div className="halo absolute -inset-y-[12%] inset-x-0 md:-inset-x-[12%] -z-10" aria-hidden="true" /><Lightbox name={p.name[locale]} src={p.image}><span className="relative block aspect-square w-full overflow-hidden" data-deep-home=""><span className="absolute inset-0 block" data-deep={p.image?.startsWith("/images/") ? p.image.slice(8, -5) : undefined}><ProductArt src={p.image} alt={p.name[locale]} category={p.category.slug} sizes="(min-width: 48rem) 50vw, 100vw" eager className="size-full [view-transition-name:product]" /></span>{p.image?.startsWith("/images/") && <Deep />}</span></Lightbox></div>
       <div><Link href={`/market/${p.category.slug}`} className="inline-flex min-h-11 items-center text-muted underline underline-offset-4">{p.category.name[locale]}</Link><h1 className="mt-1 text-4xl md:text-6xl">{p.name[locale]}</h1>
         <p className="mt-2 text-muted">{t("by")} <Link href={`/market?merchant=${p.merchant.slug}`} className="inline-flex min-h-11 items-center font-bold text-shutter underline-offset-4 hover:underline">{p.merchant.name[locale]}</Link>{p.isDemo && <span className="ms-2 border border-line px-2 text-xs">{m("demo")}</span>}</p>
         {!p.merchant.nightOpen && <p className="mt-4 border-s-8 border-tomato bg-surface p-3">{t("shut")}</p>}

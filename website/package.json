@@ -19,6 +19,7 @@
     "simulate": "tsx scripts/simulate.ts",
     "jobs": "tsx --env-file-if-exists=.env.local scripts/jobs.ts",
     "images": "tsx --env-file-if-exists=.env.local scripts/generate-images.ts",
+    "turns": "tsx scripts/turning-objects.ts",
     "assets": "tsx scripts/brand-assets.ts",
     "sync:app": "tsx scripts/sync-app.ts",
     "licences": "tsx scripts/licences.ts",

@@ -129,9 +129,16 @@ npx expo start
 
 ### ج. نسخة عرض على Vercel (الخطة المجانية)
 
-للفرجة بس: البيانات تجريبية ومحفوظة في الذاكرة، وأي طلب أو حساب جديد بيختفي. الخطة المجانية للاستخدام غير التجاري. اعمل لها مشروع لوحدها، واختار `website` كـ Root Directory، وحط:
+للفرجة والتجربة بس، والبيانات كلها محاكاة. الخطة المجانية للاستخدام غير التجاري. اعمل لها مشروع لوحدها، واختار `website` كـ Root Directory، وحط:
 
-`DEMO_MEMORY=1` و`ALLOW_DEMO_DATA=1` و`DEMO_PASSWORD` بكلمة سر من عندك و`NEXT_PUBLIC_SITE_URL` و`BETTER_AUTH_SECRET` و`JOBS_SECRET` و`STORAGE_DIR=/tmp/uploads`، وسيب `DATABASE_URL` فاضي. مع كل رفع على `main` النسخة بتتبني من جديد. متحطش `DEMO_MEMORY` أبدًا في الموقع الحقيقي.
+`ALLOW_DEMO_DATA=1` و`DEMO_PASSWORD` بكلمة سر من عندك و`NEXT_PUBLIC_SITE_URL` و`BETTER_AUTH_SECRET` و`JOBS_SECRET` و`CRON_SECRET` (٣٢ حرف عشوائي على الأقل) و`STORAGE_DIR=/tmp/uploads`.
+
+بعدها اختار واحدة:
+
+- **بقاعدة بيانات (الأحسن، والشغالة دلوقتي):** وصّل Neon من صفحة Storage في Vercel، وهو هيحط `DATABASE_URL` و`DATABASE_URL_UNPOOLED` لوحده. زوّد `DATABASE_POOL=3`. الطلبات والحسابات بتفضل محفوظة. كل رفع بيجهّز الجداول ويزوّد مواعيد العيادات والورش لـ٢١ ليلة، ومش بيمسح حاجة.
+- **من غير قاعدة:** حط `DEMO_MEMORY=1` وسيب `DATABASE_URL` فاضي. أي طلب أو حساب جديد بيختفي.
+
+حدودها: الصور اللي بتترفع بتتمسح بعد شوية لأنها على `/tmp`، والمهام بتشتغل مرة في اليوم. متحطش `ALLOW_DEMO_DATA` ولا `DEMO_MEMORY` أبدًا في الموقع الحقيقي، واعمل له قاعدة جديدة فاضية.
 
 ### النسخ الاحتياطي
 
@@ -365,11 +372,18 @@ All of them are explained in `website/.env.example`. Copy it to `.env.local` on 
    After deploying, sign up on the site with an email and password, then repeat the same command with ` -- --admin=you@example.com` at the end. Close the window afterwards, so that no other command works on the live database.
 5. Deploy. For an update with new tables, run `npm run launch` first.
 
-### C. A showroom copy on Vercel (free plan)
+### C. A demo copy on Vercel (free plan)
 
-Only for looking: the data is simulated and kept in memory, and any new order or account disappears. The free plan is for non-commercial use. Give it a project of its own with `website` as the Root Directory, and set:
+Only for looking and trying; all data is simulated. The free plan is for non-commercial use. Give it a project of its own with `website` as the Root Directory, and set:
 
-`DEMO_MEMORY=1`, `ALLOW_DEMO_DATA=1`, a `DEMO_PASSWORD` of your own, `NEXT_PUBLIC_SITE_URL`, `BETTER_AUTH_SECRET`, `JOBS_SECRET` and `STORAGE_DIR=/tmp/uploads`. Leave `DATABASE_URL` empty. Every push to `main` builds it again. Never set `DEMO_MEMORY` on the real site.
+`ALLOW_DEMO_DATA=1`, a `DEMO_PASSWORD` of your own, `NEXT_PUBLIC_SITE_URL`, `BETTER_AUTH_SECRET`, `JOBS_SECRET`, `CRON_SECRET` (at least 32 random characters) and `STORAGE_DIR=/tmp/uploads`.
+
+Then choose one:
+
+- **With a database (better, and what runs today):** connect Neon from the Storage page in Vercel, which adds `DATABASE_URL` and `DATABASE_URL_UNPOOLED` by itself. Add `DATABASE_POOL=3`. Orders and accounts are kept. Every push prepares the tables and adds appointments for the next 21 nights, and deletes nothing.
+- **Without one:** set `DEMO_MEMORY=1` and leave `DATABASE_URL` empty. New orders and accounts disappear.
+
+Limits: uploaded pictures disappear after a while, because they are kept in `/tmp`, and jobs run once a day. Never set `ALLOW_DEMO_DATA` or `DEMO_MEMORY` on the real site, and give it a new, empty database.
 
 ### Backups
 

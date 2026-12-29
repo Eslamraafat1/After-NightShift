@@ -1,4 +1,4 @@
-/** npm run images -- [--only=prefix] [--limit=n] [--draft] [--force]. Resumes: an image is redone only when its recipe changes. Set IMAGE_DRIVER to use a paid provider; otherwise we render our own 3D sets. */
+/** Also saves how near each part of a picture is, in public/depth; --depth makes only the missing ones of those. npm run images -- [--only=prefix] [--limit=n] [--draft] [--force]. Resumes: an image is redone only when its recipe changes. Set IMAGE_DRIVER to use a paid provider; otherwise we render our own 3D sets. */
 import { chromium } from "@playwright/test";
 import { build } from "esbuild";
 import { createHash } from "node:crypto";
@@ -17,9 +17,11 @@ type Entry = { width: number; height: number; blur: string; alt: { ar: string; e
 async function main() {
   const index: Record<string, Entry> = existsSync(indexFile) ? JSON.parse(readFileSync(indexFile, "utf8")) as Record<string, Entry> : {};
   const only = arg("only");
-  const code = ["scripts/render/stage.ts", "src/scene/props.ts", "src/scene/street.ts"].map((f) => readFileSync(f)).reduce((h, b) => h.update(b), createHash("sha256")).digest("hex");
+  const code = ["scripts/render/stage.ts", "src/scene/sets.ts", "src/scene/props.ts", "src/scene/street.ts"].map((f) => readFileSync(f)).reduce((h, b) => h.update(b), createHash("sha256")).digest("hex");
   const api = draft ? null : imageApi(); const limit = Number(arg("limit") ?? (api ? 5 : Infinity));
+  const depthFile = (f: string) => path.join(draft ? path.join(out, "depth") : path.resolve("public/depth"), `${f}.webp`); const depthOnly = process.argv.includes("--depth");
   const jobs = manifest.filter((m) => !only || only.split(",").some((o) => m.file.startsWith(o))).filter((m) => {
+    if (depthOnly) return !existsSync(depthFile(m.file));
     const same = process.argv.includes("--changed-code") ? index[m.file]?.recipe === recipe(m, code) : index[m.file] !== undefined;
     return process.argv.includes("--force") || !same || !existsSync(path.join(out, `${m.file}.webp`));
   }).slice(0, limit);
@@ -48,9 +50,9 @@ async function main() {
     for (const m of jobs) {
       const started = Date.now();
       const shot = draft ? { ...m, width: Math.round(m.width / 2.5), height: Math.round(m.height / 2.5), passes: 20 } : m;
-      const url = await page.evaluate((s) => (globalThis as unknown as { renderShot(x: unknown): string }).renderShot(s), shot);
-      const png = Buffer.from(url.slice(url.indexOf(",") + 1), "base64");
-      await save(m, shot, png, recipe(m, code));
+      const made = await page.evaluate(([s, only]) => (globalThis as unknown as { renderShot(x: unknown, only?: string): { png: string; depth: string } }).renderShot(s, only), [shot, depthOnly ? "depth" : undefined] as const);
+      const bytes = (url: string) => Buffer.from(url.slice(url.indexOf(",") + 1), "base64"); mkdirSync(path.dirname(depthFile(m.file)), { recursive: true });
+      await sharp(bytes(made.depth)).blur(1.1).webp({ quality: 60 }).toFile(depthFile(m.file)); if (!depthOnly) await save(m, shot, bytes(made.png), recipe(m, code));
       console.log(m.file, `${Date.now() - started} ms`);
     }
   } finally { await browser.close(); }
