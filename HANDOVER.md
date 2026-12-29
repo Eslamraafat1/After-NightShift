@@ -140,6 +140,8 @@ npx expo start
 
 حدودها: الصور اللي بتترفع بتتمسح بعد شوية لأنها على `/tmp`، والمهام بتشتغل مرة في اليوم. متحطش `ALLOW_DEMO_DATA` ولا `DEMO_MEMORY` أبدًا في الموقع الحقيقي، واعمل له قاعدة جديدة فاضية.
 
+**منطقة السيرفر:** من Settings ثم Functions في Vercel، اختار نفس منطقة قاعدة البيانات (نسخة العرض: فرانكفورت `fra1`). لما كانوا بعيد عن بعض، تأكيد الطلب أخد ٤ ثواني بدل ربع ثانية. ده ينطبق على الموقع الحقيقي كمان.
+
 ### النسخ الاحتياطي
 
 - **Docker**، كل يوم، وانقل النسخ بره السيرفر:
@@ -384,6 +386,8 @@ Then choose one:
 - **Without one:** set `DEMO_MEMORY=1` and leave `DATABASE_URL` empty. New orders and accounts disappear.
 
 Limits: uploaded pictures disappear after a while, because they are kept in `/tmp`, and jobs run once a day. Never set `ALLOW_DEMO_DATA` or `DEMO_MEMORY` on the real site, and give it a new, empty database.
+
+**Server region:** in Vercel, under Settings then Functions, choose the same region as the database (Frankfurt, `fra1`, for the demo copy). When they were far apart, placing an order took 4 seconds instead of a quarter of one. This applies to the real site too.
 
 ### Backups
 
