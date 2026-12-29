@@ -27,7 +27,7 @@ afterEach(() => { set(today); page.locale = "en"; vi.unstubAllEnvs(); });
 
 describe("facts from brand.ts", () => {
   it("shows nothing at all for an empty one", async () => {
-    set(none); const footer = await html(Footer()); const terms = await html(Legal({ doc: "terms", locale: "en" }));
+    set(none); const footer = (await html(Footer())).replace(/<a [^>]*rel="author".*?<\/a>/, ""); /* the builder credit is always there */ const terms = await html(Legal({ doc: "terms", locale: "en" }));
     for (const s of ["<dl", "https://", "tel:", "mailto:"]) { expect(footer).not.toContain(s); expect(terms).not.toContain(s); }
     expect(label(footer, "/licences.txt")).toBe(en.footer.licences);
   });
