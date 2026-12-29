@@ -27,7 +27,7 @@ export async function Footer() {
           {social.length > 0 && <ul className="flex flex-wrap gap-x-5 text-sm">{social.map(([k, href]) => <li key={k}><a href={href} className={quiet}>{t.has(k) ? t(k) : k}</a></li>)}</ul>}
           {(email || phone || whatsapp) && <p className="num flex flex-wrap gap-4 text-sm">{email && <a href={`mailto:${email}`}>{email}</a>}{phone && <a href={`tel:${phone}`} dir="ltr">{phone}</a>}{whatsapp && <a href={`https://wa.me/${whatsapp.replace(/\D/g, "")}`}>{t("whatsapp")}</a>}</p>}</div></div>
         <Company className="mt-8 flex flex-wrap gap-x-6 gap-y-1 text-sm text-[#9dbdb6]" />
-        <p className="mt-6 text-sm text-[#9dbdb6]">{brand.name[locale]}.{demo() && ` ${t("note")}`}</p>
+        <p className="mt-6 text-sm text-[#9dbdb6]">{brand.name[locale]}.{demo() && ` ${t("note")}`} <a href="https://new-portfolio-ashy-xi.vercel.app" rel="author" target="_blank" className="underline underline-offset-4"><bdi dir="ltr">Built by Eslam Raafat</bdi></a></p>
       </div>
     </footer></Later>
   );

@@ -59,3 +59,7 @@ The shops, products, offers, orders and people that `npm run setup` adds are inv
 ## Ownership
 
 This repository grants no licence: the contract between the client and the developer decides who owns the work and who may use it. Packages, fonts and other parts made by others keep their own licences, listed in `website/public/licences.txt`.
+
+---
+
+Built by [Eslam Raafat](https://new-portfolio-ashy-xi.vercel.app), freelance frontend developer in Egypt.
