@@ -473,6 +473,7 @@ export const orders = pgTable("orders", {
   index("orders_merchant_idx").on(t.merchantId, t.status, t.createdAt),
   index("orders_buyer_idx").on(t.buyerId, t.createdAt),
   index("orders_seller_idx").on(t.sellerId, t.createdAt),
+  index("orders_created_idx").on(t.createdAt),
   index("orders_release_idx").on(t.status, t.returnUntil),
   check("orders_balanced", sql`${t.merchantNet} + ${t.sellerShare} + ${t.platformShare} + ${t.delivery} = ${t.buyerTotal}`),
 ]);
@@ -509,7 +510,7 @@ export const orderEvents = pgTable("order_events", {
   /** Set when the buyer was emailed or messaged about it. */
   toldAt: ts("told_at"),
   createdAt: createdAt(),
-}, (t) => [index("order_events_order_idx").on(t.orderId, t.createdAt)]);
+}, (t) => [index("order_events_order_idx").on(t.orderId, t.createdAt), index("order_events_created_idx").on(t.createdAt)]);
 
 export const attributions = pgTable("attributions", {
   id: id(),
@@ -769,6 +770,9 @@ export const testimonials = pgTable("testimonials", {
   published: boolean("published").notNull().default(false),
   createdAt: createdAt(),
 });
+
+/** What the owner writes for the site itself, one row per subject. src/server/site-words.ts says what may be in it. */
+export const siteSettings = pgTable("site_settings", { id: text("id").primaryKey(), value: jsonb("value").$type<Record<string, unknown>>().notNull(), updatedAt: updatedAt() });
 
 export const auditLogs = pgTable("audit_logs", {
   id: id(),

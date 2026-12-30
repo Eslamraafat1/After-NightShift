@@ -1,5 +1,5 @@
 import { prerender } from "react-dom/static";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Footer } from "@/components/footer";
 import { Legal } from "@/components/pages/legal";
 import { brand } from "@/config/brand";
@@ -23,6 +23,7 @@ type Facts = { [K in "contact" | "social" | "legal"]: Record<string, string> };
 const set = (f: Partial<Facts>) => { for (const k of ["contact", "social", "legal"] as const) Object.assign(brand[k], f[k]); };
 const today = structuredClone({ contact: brand.contact, social: brand.social, legal: brand.legal });
 const none: Facts = { contact: { email: "", phone: "", whatsapp: "" }, social: Object.fromEntries(Object.keys(brand.social).map((k) => [k, ""])), legal: { entity: "", registration: "", address: "" } };
+beforeEach(() => { vi.stubEnv("NEXT_PHASE", "phase-production-build"); }); // no database here: brand.ts alone, as while building
 afterEach(() => { set(today); page.locale = "en"; vi.unstubAllEnvs(); });
 
 describe("facts from brand.ts", () => {

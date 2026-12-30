@@ -125,3 +125,8 @@ Why things are the way they are, for whoever works on the code next.
 - Pointing at a product makes it turn: 25 small views per demo product, fetched only at that moment. `npm run turns -- products` draws them again after the demo products change.
 - The offline, not found and error pages are drawn inside the page itself, so they need nothing from the network.
 - Desk bars are drawn as lit buildings, but keep their labels, keyboard focus and table.
+- The admin desk opens on a control room: a live 3D map of Cairo where a district lights up with its orders. Distances are pressed together towards the edges, so the centre has room and the new cities still fit.
+- A night there runs from noon to noon, and the window before it is cut at the same moment, so half a night is never compared with a whole one.
+- The server tells the screen only that an order moved; the screen then reads again what its owner may see. Support sees no money. The map is given no name, phone or street.
+- "Play a trial night" exists only on demo copies. It uses the real order engine at demo shops, and every order is marked as a simulation.
+- The owner's sign, first words and contacts are kept in the database. Pages stay ready-made: they are made again when the owner saves, and otherwise at most every five minutes. The app still reads its contacts from `brand.ts`.

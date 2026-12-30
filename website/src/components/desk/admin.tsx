@@ -1,6 +1,7 @@
 "use client";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "next-intl";
+import dynamic from "next/dynamic";
 import { useState, type ReactNode } from "react";
 import { brand } from "@/config/brand";
 import { nextStatuses, systemReasons, type OrderStatus } from "@/engines/order-state";
@@ -13,8 +14,10 @@ import { Inbox, Thread } from "./chat";
 import { Desk, Gate, type Me } from "./shell";
 import { Bars, Empty, Grid, Load, Panel, QuickForm, Reason, small, Stat, strong, Sure, Tag, useAct, type Column } from "./ui";
 
+const ControlRoom = dynamic(() => import("./control"), { ssr: false }); const SiteWords = dynamic(() => import("./site-words").then((m) => m.SiteWordsPanel), { ssr: false });
+
 type Two = { ar: string; en: string };
-const sections = [["overview", "support", "finance"], ["merchants", "support"], ["products", "support"], ["packages", "support"], ["reports", "support"], ["flags", "support"], ["orders", "support", "finance"], ["returns", "support", "finance"], ["disputes", "support"], ["reviews", "support"], ["leads", "support"], ["chats", "support"], ["payouts", "finance"], ["refunds", "finance"], ["balances", "finance"], ["ledger", "finance"], ["analytics", "finance"], ["users"], ["content"], ["hours"], ["audit"]] as const;
+const sections = [["overview", "support", "finance"], ["merchants", "support"], ["products", "support"], ["packages", "support"], ["reports", "support"], ["flags", "support"], ["orders", "support", "finance"], ["returns", "support", "finance"], ["disputes", "support"], ["reviews", "support"], ["leads", "support"], ["chats", "support"], ["payouts", "finance"], ["refunds", "finance"], ["balances", "finance"], ["ledger", "finance"], ["analytics", "finance"], ["users"], ["site"], ["content"], ["hours"], ["audit"]] as const;
 type Section = (typeof sections)[number][0];
 const useT = () => useTranslations("desk.admin"); const useL = () => useLocale() as Locale; const useQueue = <T,>(name: string) => useQuery({ queryKey: ["desk", "queue", name], queryFn: () => api<T[]>(`/admin/queue/${name}`), refetchInterval: 30_000 });
 /** The same queue with a search through every row, not only the newest. */
@@ -29,12 +32,8 @@ const Tel = ({ v }: { v: string | null | undefined }) => (v ? <a href={`tel:${v}
 export function AdminDesk({ section }: { section: string }) { return <Gate need={(m) => m.roles.some((r) => ["admin", "support", "finance"].includes(r))} next="/admin">{(me) => <Inside me={me} wanted={section} />}</Gate>; }
 function Inside({ me, wanted }: { me: Me; wanted: string }) {
   const t = useT(); const may = (...who: string[]) => me.roles.includes("admin") || who.some((r) => me.roles.includes(r)); const mine = sections.filter(([, ...who]) => may(...who)).map(([id]) => id); const section = mine.includes(wanted as Section) ? (wanted as Section) : "overview"; const over = useQuery({ queryKey: ["desk", "overview"], queryFn: () => api<Over>("/admin/overview"), refetchInterval: 30_000 }).data;
-  const View = { overview: Overview, merchants: Merchants, products: Products, packages: Packages, reports: Reports, flags: Flags, orders: Orders, returns: Returns, disputes: Disputes, reviews: Reviews, leads: Leads, chats: Chats, payouts: Payouts, refunds: Refunds, balances: Balances, ledger: Ledger, analytics: Analytics, users: Users, content: Content, hours: Hours, audit: Audit }[section];
-  return <Desk kind="admin" section={section} heading={t(section)} sections={mine.map((id) => ({ id, name: t(id), count: over?.[id as keyof Over] }))}><View mine={mine} may={may} /></Desk>;
-}
-function Overview({ mine }: V) {
-  const t = useT(); const l = useL(); const q = useQuery({ queryKey: ["desk", "overview"], queryFn: () => api<Over>("/admin/overview") });
-  return <Load q={q}>{(d) => <><p className="mb-6 max-w-2xl">{t("lead")}</p><ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">{(Object.keys(d) as (keyof Over)[]).filter((k) => mine.includes(k)).map((k) => <li key={k}><Link href={`/admin/${k}`} className={`block min-h-32 border-t-[10px] bg-surface p-4 hover:-translate-y-0.5 ${d[k] ? "border-[#ffdf8e]" : "border-line"}`}><span className="num block font-display text-5xl">{number(d[k], l)}</span><span className="font-semibold">{t(`wait_${k}`)}</span></Link></li>)}</ul></>}</Load>;
+  const View = { overview: () => null, site: SiteWords, merchants: Merchants, products: Products, packages: Packages, reports: Reports, flags: Flags, orders: Orders, returns: Returns, disputes: Disputes, reviews: Reviews, leads: Leads, chats: Chats, payouts: Payouts, refunds: Refunds, balances: Balances, ledger: Ledger, analytics: Analytics, users: Users, content: Content, hours: Hours, audit: Audit }[section];
+  return <Desk kind="admin" section={section} heading={t(section)} sections={mine.map((id) => ({ id, name: t(id), count: over?.[id as keyof Over] }))} cover={section === "overview" ? (links) => <ControlRoom heading={t("overview")} links={links} waiting={Object.entries(over ?? {}).filter(([k]) => mine.includes(k as Section))} /> : undefined}><View mine={mine} may={may} /></Desk>;
 }
 /** Approve, reject or suspend; anything but approval carries a reason the owner can read. */
 function State({ path, state }: { path: string; state: string }) { const t = useT(); const { act, busy } = useAct(); const go = (s: string, reason?: string) => act(path, { body: { state: s, ...(reason && { reason }) } }); return <div className="flex flex-wrap justify-end gap-2">{state !== "approved" && <button type="button" disabled={busy} className={strong} onClick={() => void go("approved")}>{t("approve")}</button>}{state === "pending" && <Reason busy={busy} label={t("reject")} prompt={t("why")} send={t("reject")} onSend={(r) => go("rejected", r)} />}{state === "approved" && <Reason busy={busy} label={t("suspend")} prompt={t("why")} send={t("suspend")} onSend={(r) => go("suspended", r)} />}</div>; }

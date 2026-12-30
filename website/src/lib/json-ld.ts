@@ -3,8 +3,8 @@ import type { Locale } from "@/i18n/routing";
 import { siteUrl } from "@/server/env";
 
 const url = (l: Locale, path = "") => `${siteUrl}/${l}${path}`; const lang = (l: Locale) => (l === "ar" ? "ar-EG" : "en");
-export const organization = (l: Locale) => ({ "@context": "https://schema.org", "@graph": [
-  { "@type": "Organization", "@id": `${siteUrl}/#organization`, name: brand.name[l], url: siteUrl, logo: `${siteUrl}/icon-512.png`, areaServed: "EG", ...(brand.legal.entity && { legalName: brand.legal.entity }), ...(brand.contact.email && { email: brand.contact.email }), ...(Object.values(brand.social).some(Boolean) && { sameAs: Object.values(brand.social).filter(Boolean) }) },
+export const organization = (l: Locale, contact: { email: string } = brand.contact, social: Record<string, string> = brand.social) => ({ "@context": "https://schema.org", "@graph": [
+  { "@type": "Organization", "@id": `${siteUrl}/#organization`, name: brand.name[l], url: siteUrl, logo: `${siteUrl}/icon-512.png`, areaServed: "EG", ...(brand.legal.entity && { legalName: brand.legal.entity }), ...(contact.email && { email: contact.email }), ...(Object.values(social).some(Boolean) && { sameAs: Object.values(social).filter(Boolean) }) },
   { "@type": "WebSite", "@id": `${siteUrl}/#website`, name: brand.name[l], url: url(l), inLanguage: lang(l), publisher: { "@id": `${siteUrl}/#organization` }, potentialAction: { "@type": "SearchAction", target: { "@type": "EntryPoint", urlTemplate: `${url(l, "/market")}?q={query}` }, "query-input": "required name=query" } },
 ] });
 export const faq = (list: { q: string; a: string }[], l: Locale) => ({ "@context": "https://schema.org", "@type": "FAQPage", inLanguage: lang(l), mainEntity: list.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) });

@@ -9,7 +9,7 @@ const places = { merchant: "market", seller: "store", admin: "scale", account: "
 const things: Record<DeskKind, Record<string, TurnName>> = {
   merchant: { tonight: "lamp", orders: "box", products: "basket", offers: "top", packages: "tote", bookings: "clinicChair", sellers: "phone", delivery: "scooter", returns: "box", money: "coins", chats: "phone", insights: "laptop", team: "hoodie", settings: "keys" },
   seller: { tonight: "kanaka", catalogue: "basket", store: "lamp", share: "phone", orders: "box", earnings: "coins", referrals: "cards", lessons: "laptop" },
-  admin: { overview: "lamp", merchants: "keys", products: "basket", packages: "tote", reports: "phone", flags: "cards", orders: "box", returns: "box", disputes: "dominoes", reviews: "kanaka", leads: "phone", chats: "phone", payouts: "coins", refunds: "coins", balances: "coins", ledger: "laptop", analytics: "laptop", users: "hoodie", content: "laptop", hours: "lamp", audit: "keys" },
+  admin: { overview: "lamp", merchants: "keys", products: "basket", packages: "tote", reports: "phone", flags: "cards", orders: "box", returns: "box", disputes: "dominoes", reviews: "kanaka", leads: "phone", chats: "phone", payouts: "coins", refunds: "coins", balances: "coins", ledger: "laptop", analytics: "laptop", users: "hoodie", site: "phone", content: "laptop", hours: "lamp", audit: "keys" },
   account: { orders: "box", bookings: "clinicChair", wishlist: "tote", addresses: "keys", inbox: "phone", help: "kanaka", privacy: "keys" },
 };
 /** The top of every desk: the place it belongs to, seen through a moving camera, and one real object for the section that is open. */

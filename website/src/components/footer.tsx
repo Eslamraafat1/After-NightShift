@@ -4,6 +4,7 @@ import { pick } from "@/content/pick";
 import { legal, streets } from "@/content/site";
 import { Link, type Locale } from "@/i18n/routing";
 import { isLive } from "@/server/env";
+import { getSite } from "@/server/site";
 import { Later } from "./later";
 import { Newsletter } from "./newsletter";
 import { Company } from "./pages/company";
@@ -15,7 +16,7 @@ const quiet = "inline-flex min-h-11 items-center text-[#c5dad4] hover:underline"
 const demo = () => !isLive() || process.env.ALLOW_DEMO_DATA === "1";
 /** The street with every shop shut. Each shutter lifts a little when you reach for it. Contacts, social links and company details appear once brand.ts holds them. */
 export async function Footer() {
-  const locale = await getLocale() as Locale; const t = await getTranslations("footer"); const shops = pick(streets, locale); const { email, phone, whatsapp } = brand.contact; const social = Object.entries(brand.social).filter(([, href]) => href);
+  const locale = await getLocale() as Locale; const t = await getTranslations("footer"); const shops = pick(streets, locale); const site = await getSite(); const { email, phone, whatsapp } = site.contact; const social = Object.entries(site.social).filter(([, href]) => href);
   return (
     <Later soon><footer className="relative bg-[#04110f] text-[#f2faf4]">
       <div className="h-3 bg-[#51605a]" aria-hidden="true" />

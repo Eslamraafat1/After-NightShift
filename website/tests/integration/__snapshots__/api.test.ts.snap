@@ -15,6 +15,7 @@ exports[`access > guards every address in the table, not only the ones above > a
   "GET /products/:slug/slots",
   "GET /referral-merchants",
   "GET /shops/:slug",
+  "GET /site",
   "GET /stores/:handle",
   "GET /testimonials",
   "GET /tonight",

@@ -50,6 +50,13 @@
       "when": 1798189240641,
       "tag": "0006_desk_tables",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1798667089934,
+      "tag": "0007_control_room",
+      "breakpoints": true
     }
   ]
 }

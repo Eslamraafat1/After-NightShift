@@ -10,8 +10,8 @@ export async function publish(topic: string): Promise<void> {
   if (process.env.NODE_ENV === "test") return;
   try {
     const c = await connection();
-    if (c.notify) await c.notify(CHANNEL, topic);
-    else bus.emit(topic);
+    // The control room listens to every order at once.
+    for (const t of topic.startsWith("order:") ? [topic, "pulse"] : [topic]) if (c.notify) await c.notify(CHANNEL, t); else bus.emit(t);
   } catch (e) {
     console.error("[events] publish failed; clients fall back to polling", e);
   }

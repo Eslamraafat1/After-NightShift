@@ -1,0 +1,38 @@
+"use client";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useLocale, useTranslations } from "next-intl";
+import { useId, useState, type ReactNode } from "react";
+import { brand } from "@/config/brand";
+import { home } from "@/content/home";
+import type { Locale } from "@/i18n/routing";
+import { api } from "@/lib/client-api";
+import { toast } from "@/lib/toast";
+import { SignFace } from "../site-sign";
+import { digits, Load, Tabs, useSay } from "./ui";
+
+type Two = { ar: string; en: string };
+interface Words { sign: { on: boolean; text: Two; href: string }; hero: { title: Two; lead: Two }; contact: Record<"email" | "phone" | "whatsapp", string>; social: Record<"instagram" | "facebook" | "tiktok", string> }
+export function SiteWordsPanel() { const q = useQuery({ queryKey: ["desk", "site"], queryFn: () => api<Words>("/site"), refetchOnWindowFocus: false, staleTime: Infinity }); return <Load q={q}>{(w) => <Editor saved={w} />}</Load>; }
+
+const Box = ({ title, note, children }: { title: string; note?: string; children: ReactNode }) => <fieldset className="border-t-8 border-shutter pt-4"><legend className="sr-only">{title}</legend><h2 className="text-2xl" aria-hidden="true">{title}</h2>{note && <p className="mt-1 text-sm text-muted">{note}</p>}<div className="mt-4 grid gap-4 sm:grid-cols-2">{children}</div></fieldset>;
+function Field({ label, value, onChange, hint, bad, dir, max = 140, area, type, placeholder }: { label: string; value: string; onChange: (v: string) => void; hint?: string; bad?: string | false; dir?: "rtl" | "ltr"; max?: number; area?: boolean; type?: string; placeholder?: string }) {
+  const id = useId(); const p = { id, value, dir, maxLength: max, placeholder, className: "field aria-invalid:border-tomato", "aria-invalid": Boolean(bad) || undefined, "aria-describedby": hint || bad ? `${id}h` : undefined, onChange: (e: { target: { value: string } }) => onChange(e.target.value) };
+  return <div className={area ? "sm:col-span-2" : ""}><label htmlFor={id} className="mb-1 block font-semibold">{label}</label>{area ? <textarea rows={3} {...p} /> : <input type={type ?? "text"} {...p} />}{(bad || hint) && <p id={`${id}h`} className={`mt-1 text-sm ${bad ? "font-semibold" : "text-muted"}`}>{bad || hint}</p>}</div>;
+}
+/** Write on one side, watch the site change on the other, publish when it looks right. */
+function Editor({ saved }: { saved: Words }) {
+  const t = useTranslations("desk.siteForm"); const l = useLocale() as Locale; const client = useQueryClient(); const say = useSay(); const [w, setW] = useState(saved); const [busy, setBusy] = useState(false); const [side, setSide] = useState<Locale>(l); const changed = JSON.stringify(w) !== JSON.stringify(saved);
+  const set = <K extends keyof Words>(k: K, v: Partial<Words[K]>) => setW((x) => ({ ...x, [k]: { ...x[k], ...v } })); const badHref = w.sign.href.trim() !== "" && !/^(\/(?!\/)|https:\/\/)/.test(w.sign.href.trim()); const noText = w.sign.on && !(w.sign.text.ar.trim() && w.sign.text.en.trim()); const badTel = (v: string) => v !== "" && !/^\+\d{8,15}$/.test(v); const badSocial = (v: string) => v !== "" && !v.startsWith("https://");
+  const wrong = badHref || noText || badTel(w.contact.phone) || badTel(w.contact.whatsapp) || Object.values(w.social).some(badSocial);
+  const send = async () => { setBusy(true); try { const out = await api<Words>("/admin/site", { method: "PUT", body: w }); client.setQueryData(["desk", "site"], out); setW(out); toast(t("saved")); } catch (e) { toast(say(e), "bad"); } finally { setBusy(false); } };
+  const title = w.hero.title[side] || home.shutter.title[side]; const lead = w.hero.lead[side] || home.shutter.lead[side];
+  return <div className="grid gap-10 xl:grid-cols-[1fr_22rem]"><form className="grid gap-10" onSubmit={(e) => { e.preventDefault(); if (!wrong) void send(); }}><p className="max-w-2xl text-lg">{t("lead")}</p>
+    <Box title={t("sign")}><label className="flex min-h-11 items-center gap-3 font-semibold sm:col-span-2"><input type="checkbox" className="size-5 accent-(--tomato)" checked={w.sign.on} onChange={(e) => set("sign", { on: e.target.checked })} />{t("signOn")}</label>{(["ar", "en"] as const).map((x) => <Field key={x} label={`${t("signText")} (${t(x)})`} dir={x === "ar" ? "rtl" : "ltr"} value={w.sign.text[x]} bad={noText && !w.sign.text[x].trim() && t("both")} onChange={(v) => set("sign", { text: { ...w.sign.text, [x]: v } })} />)}<Field label={t("href")} hint={t("hrefHint")} bad={badHref && t("badLink")} dir="ltr" max={200} value={w.sign.href} onChange={(v) => set("sign", { href: v })} /></Box>
+    <Box title={t("hero")}>{(["ar", "en"] as const).map((x) => <Field key={x} label={`${t("title")} (${t(x)})`} dir={x === "ar" ? "rtl" : "ltr"} max={60} placeholder={home.shutter.title[x]} value={w.hero.title[x]} onChange={(v) => { setSide(x); set("hero", { title: { ...w.hero.title, [x]: v } }); }} />)}{(["ar", "en"] as const).map((x) => <Field key={x} area label={`${t("text")} (${t(x)})`} dir={x === "ar" ? "rtl" : "ltr"} max={260} placeholder={home.shutter.lead[x]} value={w.hero.lead[x]} onChange={(v) => { setSide(x); set("hero", { lead: { ...w.hero.lead, [x]: v } }); }} />)}</Box>
+    <Box title={t("contact")} note={t("contactNote")}><Field label={t("email")} type="email" dir="ltr" placeholder={brand.contact.email} value={w.contact.email} onChange={(v) => set("contact", { email: v.trim() })} />{(["phone", "whatsapp"] as const).map((k) => <Field key={k} label={t(k)} type="tel" dir="ltr" max={16} placeholder={brand.contact[k]} bad={badTel(w.contact[k]) && t("badPhone")} value={w.contact[k]} onChange={(v) => set("contact", { [k]: digits(v).replace(/[\s-]/g, "") })} />)}</Box>
+    <Box title={t("social")} note={t("contactNote")}>{([["instagram", "Instagram"], ["facebook", "Facebook"], ["tiktok", "TikTok"]] as const).map(([k, name]) => <Field key={k} label={name} dir="ltr" max={200} placeholder={brand.social[k] || "https://"} bad={badSocial(w.social[k]) && t("badLink")} value={w.social[k]} onChange={(v) => set("social", { [k]: v.trim() })} />)}</Box>
+    <div className="sticky bottom-0 z-10 flex flex-wrap items-center gap-3 border-t-2 border-line bg-bg py-3"><button disabled={busy || wrong || !changed} className="btn btn-primary disabled:opacity-50">{t("save")}</button>{changed && <><button type="button" className="btn btn-line" onClick={() => setW(saved)}>{t("undo")}</button><span className="text-sm">{t("changed")}</span></>}</div></form>
+    <aside className="xl:sticky xl:top-6 xl:self-start"><div className="mb-3 flex flex-wrap items-center justify-between gap-2"><h2 className="text-2xl">{t("preview")}</h2><Tabs label={t("preview")} value={side} onPick={setSide} list={[["ar", t("ar")], ["en", t("en")]]} /></div>
+      <div dir={side === "ar" ? "rtl" : "ltr"} lang={side} className="mock-phone"><div className="relative isolate flex h-full flex-col overflow-clip text-[#f2faf4]"><img src="/images/hero/tall-night.webp" alt="" className="absolute inset-0 -z-10 size-full object-cover" />{w.sign.on && <SignFace text={w.sign.text[side] || "…"} link={Boolean(w.sign.href)} />}<div className="bg-linear-to-b from-[#04110fe6] via-[#04110fb3] to-transparent px-5 pt-8 pb-16"><p className="font-display text-lg">{brand.name[side]}</p><p className="mt-6 font-display text-[2.600rem] leading-[1.08] [overflow-wrap:anywhere]">{title}</p><p className="mt-3 text-sm text-[#dcebe5] [overflow-wrap:anywhere]">{lead}</p></div></div></div>
+      <a href={`/${side}`} target="_blank" rel="noopener" className="mt-3 inline-flex min-h-11 items-center underline underline-offset-4">{t("open")}</a></aside></div>;
+}

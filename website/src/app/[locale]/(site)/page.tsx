@@ -16,15 +16,16 @@ import { Link, type Locale } from "@/i18n/routing";
 import { cairoShifts } from "@/lib/cairo";
 import { faq, organization } from "@/lib/json-ld";
 import { seo } from "@/lib/seo";
+import { getSite } from "@/server/site";
 
 type Props = { params: Promise<{ locale: Locale }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> { const { locale } = await params; return seo(locale, "/", undefined, home.shutter.lead[locale]); }
 
 export default async function Home({ params }: Props) {
-  const { locale } = await params; setRequestLocale(locale); const c = pick(home, locale); const h2 = "text-5xl md:text-7xl";
+  const { locale } = await params; setRequestLocale(locale); const c = pick(home, locale); const { hero, contact, social } = await getSite(); const h2 = "text-5xl md:text-7xl";
   return (
     <>
-      <JsonLd data={[organization(locale), faq(c.intercom.list, locale)]} />
+      <JsonLd data={[organization(locale, contact, social), faq(c.intercom.list, locale)]} />
       <div data-sky aria-hidden="true" className="sky"><i /><i /><i /><i /></div>
       <Later soon><NightClock chapters={c.chapters} words={c.clock} locale={locale} /></Later>
 
@@ -33,8 +34,8 @@ export default async function Home({ params }: Props) {
           <HeroStage words={c.shutter} poster={<><Photo name="hero/tall-night" locale={locale} sizes="100vw" alt={c.shutter.poster} className="absolute inset-0 size-full object-cover lg:hidden" /><Photo name="hero/wide-night" locale={locale} sizes="100vw" alt="" className="absolute inset-0 size-full object-cover max-lg:hidden" /></>} />
           <div className="wrap flex flex-col justify-start pt-36 lg:justify-center lg:pt-16">
             <NightStatus before={c.shutter.before} open={c.shutter.open} shut={c.shutter.shut} shifts={cairoShifts()} />
-            <h1 className="mt-1 max-w-[11ch] text-[clamp(3.200rem,8.200vw,8.200rem)] leading-[1.08]">{c.shutter.title}</h1>
-            <p className="mt-5 max-w-[46ch] text-base text-[#dcebe5] md:text-lg">{c.shutter.lead}</p>
+            <h1 className="mt-1 max-w-[11ch] text-[clamp(3.200rem,8.200vw,8.200rem)] leading-[1.08]">{hero.title[locale] || c.shutter.title}</h1>
+            <p className="mt-5 max-w-[46ch] text-base text-[#dcebe5] md:text-lg">{hero.lead[locale] || c.shutter.lead}</p>
             <div className="mt-7 flex flex-wrap gap-3"><Go href="/sellers" className="btn bg-[#ff6a4d] text-lg text-[#071d1e]">{c.shutter.sell}</Go><Go href="/merchants" className="btn border-2 border-[#f2faf4] bg-[#071d1e]/60 text-lg">{c.shutter.run}</Go></div>
           </div>
         </div>

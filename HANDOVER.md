@@ -58,6 +58,7 @@ npx expo start
 
 | عايز تغيّر | الملف |
 |---|---|
+| اليافطة اللي فوق الموقع، أول كلام في الرئيسية، الإيميل والتليفون والواتساب والسوشيال | من غير كود: لوحة الإدارة، «كلام الموقع» (`/ar/admin/site`) |
 | الاسم، الجملة، الإيميل، التليفون، السوشيال، بيانات الشركة | `website/src/config/brand.ts` |
 | نسبة المنصة، أقصى فرق سعر، مدة الاسترجاع الافتراضية | نفس الملف، في `fees` و`returnDays` |
 | الألوان في الموقع | أول `website/src/app/globals.css` |
@@ -66,6 +67,8 @@ npx expo start
 | كلام التطبيق | `mobile-app/src/lib/words.ts` |
 | كلام الصفحات والمساعدة والقانوني | `website/src/content/` |
 | المقالات | النص في `website/content/blog/`، والعنوان والتاريخ والصورة في `website/src/content/blog.ts`. المقال الجديد محتاج الاتنين |
+
+اللي يتكتب في «كلام الموقع» بيسبق اللي في `brand.ts` على الموقع. التطبيق بياخد من `brand.ts` بس.
 
 بعد تغيير `brand.ts` شغّل `npm run sync:app` من فولدر `website` عشان التطبيق ياخد نفس القيم.
 
@@ -222,6 +225,7 @@ npx eas-cli submit --profile production --platform ios      # بيروح TestFli
 - **تحويل السحوبات** يدوي، والدفتر بيسجله. لو اتسجّل تحويل غلط، المالية بتلغيه بقيد عكسي. وشاشة المالية بتقول لو جزء من سحب بيّاع محله لسه ما دفعش نصيب المنصة.
 - **فلوس الكاش:** لما المحل بيحصّل كاش بيبقى عليه رسوم المنصة ونصيب البيّاع. المبلغ بيظهر له وللمالية في «الأرصدة»، والتسوية بتتسجّل يدوي. اتفق مع المحلات على مواعيد الدفع في العقد.
 - **استرجاع الفلوس:** الكارت والمحفظة بيرجعوا لوحدهم من شركة الدفع، واللي يتعطل بيظهر للمالية في «الاسترجاعات». الكاش المحل بيرجّعه بنفسه ويسجّله. سيب الكاش شغال لحد ما الدفع الأونلاين يتجرب.
+- **غرفة التحكم (`/ar/admin`):** الأرقام من قاعدة البيانات وبتتحرك لوحدها مع كل طلب. الليلة محسوبة من ١٢ الضهر لـ ١٢ الضهر. الدعم بيشوف الطلبات من غير الفلوس. زرار «شغّل ليلة تجريبية» بيظهر في النسخة التجريبية بس وبيعمل طلبات محاكاة.
 - **الطلب اللي محدش رد عليه:** المحل بيتنبّه بعد ١٠ دقايق، والطلب بيتلغي بعد ٢٤ ساعة. الأرقام في `brand.ts`. نفس قالب واتساب بيبلّغ المحل كمان، ومعاه إيميل.
 - **المناطق:** القاهرة الكبرى بس، والتوصيل بيتقاس من نص المنطقة مش من باب البيت. القايمة في `website/src/lib/areas.ts`، وبعد أي تعديل شغّل `npm run sync:app`.
 - **مفيش خريطة جوه الموقع ولا التطبيق.** الطيّار بيفتح خرايط الموبايل بالعنوان المكتوب، ومشاركة مكانه بتقف طول ما هو جوه تطبيق الخرايط.
@@ -305,6 +309,7 @@ These are for demonstration only, and their password is printed here. So `setup`
 
 | To change | File |
 |---|---|
+| The sign above the site, the first words of the home page, email, phone, WhatsApp and social links | No code: the admin desk, “Site words” (`/en/admin/site`) |
 | Name, tagline, email, phone, social links, company details | `website/src/config/brand.ts` |
 | Platform fee, highest seller margin, default return period | the same file: `fees` and `returnDays` |
 | Website colours | top of `website/src/app/globals.css` |
@@ -313,6 +318,8 @@ These are for demonstration only, and their password is printed here. So `setup`
 | Words in the app | `mobile-app/src/lib/words.ts` |
 | Pages, help and legal text | `website/src/content/` |
 | Articles | The text is in `website/content/blog/`; the title, date and picture are in `website/src/content/blog.ts`. A new article needs both |
+
+On the website, what is written in “Site words” wins over `brand.ts`. The app reads only `brand.ts`.
 
 After changing `brand.ts`, run `npm run sync:app` in the `website` folder so the app gets the same values.
 
@@ -469,6 +476,7 @@ npx eas-cli submit --profile production --platform ios      # goes to TestFlight
 - **Payout transfers** are made by hand; the ledger records them. Finance can undo a transfer recorded by mistake, with a reversing entry. The finance desk also says when the shop has not yet paid the platform the part a seller is asking for.
 - **Cash money:** when a shop collects cash it owes the platform fee and the seller's share. The amount is shown to the shop and to finance under Balances, and settling it is recorded by hand. Agree with shops in the contract on when they pay.
 - **Refunds:** cards and wallets go back by themselves through the payment company, and any that get stuck are shown to finance under Refunds. Cash is given back by the shop, which records it. Keep cash on until online payment has been tried.
+- **Control room (`/en/admin`):** the numbers come from the database and move by themselves with every order. A night is counted from noon to noon. Support sees orders without money. “Play a trial night” appears only on a demo copy and makes simulated orders.
 - **Orders nobody answers:** the shop is reminded after 10 minutes and the order is cancelled after 24 hours. Both numbers are in `brand.ts`. The same WhatsApp template tells the shop too, along with an email.
 - **Areas:** Greater Cairo only, and delivery is measured from the middle of the district, not from the door. The list is in `website/src/lib/areas.ts`; run `npm run sync:app` after any change.
 - **There is no map inside the site or the app.** Riders open the phone's own map with the written address, and sharing their position pauses while they are in the map app.
