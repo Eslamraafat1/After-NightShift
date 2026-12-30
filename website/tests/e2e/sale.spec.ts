@@ -3,6 +3,7 @@ import ar from "../../src/messages/ar.json" with { type: "json" };
 import en from "../../src/messages/en.json" with { type: "json" };
 import { as, watchConsole, words, type Lang } from "./helpers";
 
+test.describe.configure({ mode: "default" }); // both languages move the same seller's balance, so they take turns
 for (const lang of ["ar", "en"] as Lang[]) test.describe(lang, () => {
   test.use({ locale: lang === "ar" ? "ar-EG" : "en-GB" }); // a share link opens in the language of the buyer's browser
   test(`${lang}: merchant lists, seller shares, guest buys, rider delivers, buyer returns`, async ({ page, playwright, baseURL }) => {

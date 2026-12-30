@@ -8,11 +8,11 @@ export const firstMove = () => (awake ??= new Promise<void>((r) => { if (documen
 /** False until that first move. Links use it to fetch their pages ahead only after it, so the first screen has the line to itself. */
 export const useMoved = () => useSyncExternalStore((f) => { addEventListener("a9:move", f); return () => removeEventListener("a9:move", f); }, () => document.documentElement.dataset.still === undefined, () => false);
 let able: boolean | undefined;
-/** Live graphics only on devices that can carry them. Everyone else keeps the rendered poster. Asked once, and the trial context is given back. */
+/** Live graphics only on devices that can carry them. Everyone else keeps the rendered poster. A computer that would draw them without a graphics card counts as unable. Asked once, and the trial context is given back. */
 export const capable = () => (able ??= (() => {
   const n = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
   if (n.connection?.saveData || (n.deviceMemory ?? 8) < 4 || (n.hardwareConcurrency ?? 8) < 4) return false;
-  try { const gl = document.createElement("canvas").getContext("webgl2"); gl?.getExtension("WEBGL_lose_context")?.loseContext(); return Boolean(gl); } catch { return false; }
+  try { const gl = document.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: true }); gl?.getExtension("WEBGL_lose_context")?.loseContext(); return Boolean(gl); } catch { return false; }
 })());
 /** Mounts a WebGL scene near the viewport and unmounts it when far, so canvases never pile up. The fallback gives way only once the scene has drawn. `active` is false when it is off screen or the tab is hidden. */
 export function Near({ children, fallback, className }: { children: (active: boolean, onReady: () => void) => ReactNode; fallback?: ReactNode; className?: string }) {
@@ -28,6 +28,12 @@ export function Near({ children, fallback, className }: { children: (active: boo
     wide.observe(ref.current!); tight.observe(ref.current!); document.addEventListener("visibilitychange", visible);
     return () => { gone = true; wide.disconnect(); tight.disconnect(); document.removeEventListener("visibilitychange", visible); setDrawn(false); };
   }, [on]);
+  // A scene that turns out too heavy here (under 20 pictures a second for a while) gives way to its picture, for the rest of the visit.
+  useEffect(() => {
+    if (!live || !drawn || !active) return; let frame = 0; let n = 0; let from = 0;
+    const count = (t: number) => { n++; if (n === 45) from = t; if (n === 105) { if (t - from > 3000 && !document.hidden) { able = false; setOk(false); } return; } frame = requestAnimationFrame(count); };
+    frame = requestAnimationFrame(count); return () => cancelAnimationFrame(frame);
+  }, [live, drawn, active]);
   const layer = "absolute inset-0 transition-opacity duration-500";
   return (
     <div ref={ref} className={className}>

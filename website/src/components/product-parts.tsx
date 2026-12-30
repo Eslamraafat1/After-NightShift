@@ -6,6 +6,7 @@ import { useRouter, type Locale } from "@/i18n/routing";
 import { areaName, mapQuery } from "@/lib/areas";
 import { egyptPhone, signedIn } from "@/lib/auth-client";
 import { cart } from "@/lib/cart";
+import { packed } from "@/lib/packed";
 import { api, ApiError } from "@/lib/client-api";
 import { dateTime, money, number } from "@/lib/format";
 import { toast } from "@/lib/toast";
@@ -13,6 +14,7 @@ import type { Quote } from "@/lib/types";
 import { useErrorText } from "@/lib/use-error";
 import { onPrice } from "@/lib/visitor";
 import { Field, Problem } from "./account/field";
+import { Scroll } from "./pages/scroll";
 import { Report } from "./report";
 
 type Two = { ar: string; en: string };
@@ -20,7 +22,7 @@ type Two = { ar: string; en: string };
 export function Lightbox({ src, name, children }: { src: string | null; name: string; children: ReactNode }) {
   const t = useTranslations("product"); const box = useRef<HTMLDialogElement>(null); const [near, setNear] = useState(false); const [at, setAt] = useState("50% 50%");
   if (!src) return <>{children}</>;
-  return <><button type="button" className="relative block w-full cursor-zoom-in" aria-label={t("zoom", { name })} onClick={() => box.current?.showModal()}>{children}<span className="absolute end-3 bottom-3 grid size-11 place-items-center bg-[#071d1e] text-[#ffdf8e]" aria-hidden="true"><svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2.200"><circle cx="10" cy="10" r="6.500" /><path d="m15 15 6 6M10 7v6M7 10h6" /></svg></span></button>
+  return <><button type="button" className="absolute inset-0 block size-full cursor-grab active:cursor-grabbing" aria-label={t("zoom", { name })} onClick={() => box.current?.showModal()}>{children}<span className="absolute end-4 bottom-4 grid size-11 lg:bottom-24 place-items-center bg-[#071d1e] text-[#ffdf8e]" aria-hidden="true"><svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2.200"><circle cx="10" cy="10" r="6.500" /><path d="m15 15 6 6M10 7v6M7 10h6" /></svg></span></button>
     <dialog ref={box} aria-label={name} onClose={() => setNear(false)} onClick={(e) => { if (e.target === box.current) box.current.close(); }} className="m-auto max-h-dvh max-w-dvh overflow-hidden bg-[#04110f] p-0 backdrop:bg-black/85"><button type="button" autoFocus onClick={() => box.current?.close()} className="absolute end-2 top-2 z-10 grid size-12 place-items-center bg-[#071d1e] text-2xl text-[#f2faf4]" aria-label={t("close")}>×</button><button type="button" aria-pressed={near} aria-label={t("closer")} className={`block size-[min(96vw,96dvh)] overflow-hidden ${near ? "cursor-zoom-out" : "cursor-zoom-in"}`} onClick={() => setNear(!near)} onPointerMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); setAt(`${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`); }}><Image src={src} alt={name} width={1000} height={1000} sizes="96vmin" quality={75} loading="lazy" className="size-full object-cover transition-transform duration-300" style={{ transform: near ? "scale(2.200)" : "none", transformOrigin: at }} /></button></dialog></>;
 }
 export function ProductTools({ id, merchantId, name, shop }: { id: string; merchantId: string; name: string; shop: string }) {
@@ -57,5 +59,5 @@ export function Bundle({ pack }: { pack: Pack }) {
   useEffect(() => onPrice(() => setTurn((n) => n + 1)), []);
   useEffect(() => { if (!pack.available) return; let on = true; api<Quote>("/quote", { body: { items: JSON.parse(items) as unknown } }).then((q) => { if (on) setLive({ now: q.total, apart: q.orders.reduce((a, o) => a + o.goods, 0) }); }, () => undefined); return () => { on = false; }; }, [items, pack.available, turn]);
   const price = live ?? { now: pack.price, apart: pack.separately };
-  return <article className="border-b-[14px] border-[#a8743d] bg-bg p-5"><h3 className="text-2xl">{pack.name[locale]}</h3><p className="text-muted">{pack.description[locale]}</p><ul className="my-4 flex flex-wrap gap-2">{pack.items.map((i) => <li key={i.variantId} className="w-24 text-sm">{i.image && <Image src={i.image} alt="" width={96} height={96} className="size-24 object-cover" />}<span className="num">{number(i.qty, locale)}×</span> {i.name[locale]}</li>)}</ul><p className="num"><b className="text-2xl">{money(price.now, locale)}</b> {price.apart > price.now && <s className="text-muted">{money(price.apart, locale)}</s>}</p><button type="button" disabled={!pack.available} className="btn btn-primary mt-3" onClick={() => { for (const i of pack.items) cart.add(i.variantId, i.qty); router.push("/cart"); }}>{t(pack.available ? "addPack" : "out")}</button></article>;
+  return <Scroll as="div" className="parcel" data-parcel=""><article className="relative bg-bg p-5 pb-6"><h3 className="text-2xl">{pack.name[locale]}</h3><p className="text-muted">{pack.description[locale]}</p><ul className="parcel-goods my-5 flex flex-wrap gap-3">{pack.items.map((i, n) => <li key={i.variantId} className="w-24 text-sm" style={{ "--i": n } as React.CSSProperties}>{i.image && <Image src={i.image} alt="" width={96} height={96} className="size-24 object-cover" />}<span className="num">{number(i.qty, locale)}×</span> {i.name[locale]}</li>)}</ul><p className="num"><b className="text-2xl">{money(price.now, locale)}</b> {price.apart > price.now && <s className="text-muted">{money(price.apart, locale)}</s>}</p><button type="button" disabled={!pack.available} className="btn btn-primary mt-3" onClick={() => { for (const i of pack.items) cart.add(i.variantId, i.qty); packed.tell(null); router.push("/cart"); }}>{t(pack.available ? "addPack" : "out")}</button></article><i className="parcel-front" aria-hidden="true" /></Scroll>;
 }

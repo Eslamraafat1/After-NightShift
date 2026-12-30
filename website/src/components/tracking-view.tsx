@@ -1,7 +1,7 @@
 "use client";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Link, type Locale } from "@/i18n/routing";
 import { systemReasons } from "@/engines/order-state";
 import { areaName, areas } from "@/lib/areas";
@@ -11,6 +11,7 @@ import { keepOrder, settle } from "@/lib/my-orders";
 import { toast } from "@/lib/toast";
 import type { Tracking } from "@/lib/types";
 import { useErrorText } from "@/lib/use-error";
+import { Journey } from "./live/journey";
 import { OrderWindow } from "./order-window";
 
 const FINAL = ["completed", "cancelled", "refunded"];
@@ -18,7 +19,7 @@ const STEPS = ["pending", "confirmed", "preparing", "ready", "out_for_delivery",
 const km = (a: { lat: number; lng: number }, b: { lat: number; lng: number }) => { const r = Math.PI / 180; const x = (b.lng - a.lng) * r * Math.cos(((a.lat + b.lat) / 2) * r); return 6371 * Math.hypot(x, (b.lat - a.lat) * r); };
 
 /** `returned`: the buyer has just come back from the payment page, which says the money went through; we wait for the payment company's own word. */
-export function TrackingView({ initial, returned }: { initial: Tracking; returned?: boolean }) {
+export function TrackingView({ initial, returned, title, poster }: { initial: Tracking; returned?: boolean; title: ReactNode; poster: ReactNode }) {
   const t = useTranslations("order"); const s = useTranslations("status"); const c = useTranslations("checkout"); const locale = useLocale() as Locale; const client = useQueryClient(); const errorText = useErrorText(); const [error, setError] = useState(""); const [busy, setBusy] = useState(false); const [live, setLive] = useState(false); const back = useRef<HTMLDialogElement>(null);
   const key = ["track", initial.code]; const { data: o, dataUpdatedAt } = useQuery({ queryKey: key, initialData: initial, queryFn: () => api<Tracking>(`/track/${initial.code}`), refetchInterval: (q) => (FINAL.includes(q.state.data?.status ?? "") ? false : live ? 30_000 : 8000) });
   const over = FINAL.includes(o.status); const bill = o.pay ? "waiting" : o.status === "cancelled" ? "off" : "paid";
@@ -33,20 +34,21 @@ export function TrackingView({ initial, returned }: { initial: Tracking; returne
   const stale = o.rider ? dataUpdatedAt - Date.parse(o.rider.at) > 180_000 : false; const hour = (d: string) => dateTime(d, locale, { timeStyle: "short" }); const said = (note: string) => systemReasons[note]?.[locale] ?? note; const last = o.events.at(-1);
   const next = o.pay ? t(returned ? "confirming" : "payBy", { time: hour(o.pay.until) }) : last?.refused ? t("next_refused") : o.status === "delivered" && !canReturn ? t("next_arrived") : o.refund && ["cancelled", "returned", "refunded"].includes(o.status) ? "" : t(`next_${o.status}`);
   return (
-    <div className="grid gap-10 lg:grid-cols-[18rem_1fr]">
-      <OrderWindow lit={reached} dark={off} />
+    <>
+    <section className="relative isolate flex min-h-[68svh] items-end overflow-clip bg-[#04110f] text-[#f2faf4] lg:min-h-[74svh]"><div className="absolute inset-0 -z-10"><Journey status={o.status} names={o.items.map((i) => i.name)} poster={poster} /><div data-side="" className="front-shade absolute inset-0" /></div>
+      <div className="wrap pt-28 pb-8">{title}<p className="mt-1">{t("hello", { name: o.firstName })}</p><p key={o.status} role="status" className="arrive font-display text-5xl leading-tight md:text-7xl" data-testid="status" data-status={o.status}>{s(o.status)}</p>{next && <p className="mt-2 max-w-[56ch] text-lg text-[#e3efea]" role={o.pay ? "status" : undefined}>{next}</p>}
+        <div className="steps mt-6" aria-hidden="true">{STEPS.map((x, i) => <i key={x} data-lit={!off && i < reached ? "" : undefined} data-now={!off && i === reached - 1 ? "" : undefined} />)}</div></div></section>
+    <div className="wrap mt-10 grid gap-10 lg:grid-cols-[18rem_1fr]">
+      <div className="max-lg:hidden"><OrderWindow lit={reached} dark={off} /></div>
       <div className="min-w-0">
-        <p className="text-muted">{t("hello", { name: o.firstName })}</p>
-        <p role="status" className="font-display text-4xl leading-tight md:text-6xl" data-testid="status" data-status={o.status}>{s(o.status)}</p>
-        {next && <p className="mt-2 max-w-[60ch] text-lg text-muted" role={o.pay ? "status" : undefined}>{next}</p>}
         {last?.note && <p className="mt-3 max-w-[60ch] border-s-8 border-tomato bg-surface p-3" data-testid="reason">{said(last.note)}</p>}
         {o.refund && <p className="mt-3 max-w-[60ch] border-s-8 border-shutter bg-surface p-3" data-testid="refund">{t(o.refund.cash ? (o.refund.sent ? "cashBack" : "cashDue") : o.refund.sent ? "moneyBack" : "moneyDue", { v: money(o.refund.amount, locale) })}</p>}
         {o.isSimulation && <p className="mt-3 text-sm text-muted">{t("simulation")}</p>}
         {o.pay && !returned && <div className="mt-5 border-s-8 border-tomato bg-surface p-4"><p className="font-semibold">{t(o.pay.failed ? "failed" : "unpaid")}</p>{o.pay.others.length > 0 && <p className="mt-1">{t("covers", { shops: [o.supplier, ...o.pay.others.map((x) => x.supplier)].map((x) => x[locale]).join(locale === "ar" ? "، " : ", ") })}</p>}<button type="button" disabled={busy} className="btn btn-primary mt-3" onClick={() => void pay()}>{t("payNow", { v: money(o.pay.total, locale) })}</button></div>}
-        {o.handoverCode && <div className="mt-5 w-fit bg-[#ffdf8e] p-4 text-night"><p>{t("handover")}</p><p className="num font-display text-5xl" dir="ltr" data-testid="handover">{o.handoverCode}</p></div>}
+        {o.handoverCode && <div className="ticket mt-5 w-fit bg-[#ffdf8e] px-10 py-5 text-night"><p>{t("handover")}</p><p className="num font-display text-5xl" dir="ltr" data-testid="handover">{o.handoverCode}</p></div>}
         {o.status === "out_for_delivery" && <div className="mt-5 max-w-xl bg-surface p-4"><div className="relative h-14 overflow-hidden border-b-4 border-dashed border-[#ffdf8e]" aria-hidden="true"><svg viewBox="0 0 80 50" className="absolute bottom-0 h-12 transition-[inset-inline-end] duration-1000 ltr:-scale-x-100" style={{ insetInlineEnd: `${Math.min(80, Math.round((away ?? 3) * 12))}%` }}><circle cx="16" cy="40" r="8" fill="none" stroke="currentColor" strokeWidth="4" /><circle cx="62" cy="40" r="8" fill="none" stroke="currentColor" strokeWidth="4" /><path d="M16 40h24l12-20h8M20 32h22V14H22z" fill="#c42d14" stroke="currentColor" strokeWidth="3" /></svg></div><p className="mt-2">{away === null ? t("noSpot") : t(stale ? "lastSeen" : "away", { km: number(Math.max(0.1, Math.round(away * 10) / 10), locale), area: areaName(o.area, locale), time: hour(o.rider!.at) })}{o.rider && !stale && <span className="num block text-sm text-muted">{t("spotAt", { time: hour(o.rider.at) })}</span>}</p></div>}
         <ol className="mt-6 space-y-1">{o.events.map((e, i) => <li key={i} className="flex flex-wrap gap-x-4"><span className="num text-muted">{dateTime(e.at, locale)}</span>{e.refused ? t("refused") : s(e.to)}{e.note && e !== last && <span className="w-full text-sm text-muted">{said(e.note)}</span>}</li>)}</ol>
-        <div className="mt-8 border-t-2 border-line pt-4"><p>{t("supplier")} <strong className="text-shutter">{o.supplier[locale]}</strong></p>
+        <div className="receipt mt-10 max-w-2xl p-6 pb-10"><p>{t("supplier")} <strong className="text-shutter">{o.supplier[locale]}</strong></p>
           <ul className="my-3">{o.items.map((i) => <li key={i.id} className="border-b border-line py-2"><div className="flex justify-between gap-4"><span>{titled(i.name, i.variantName, locale)} <span className="num">×{number(i.qty, locale)}</span>{!i.returnable && <span className="block text-sm text-muted">{t("fixed")}</span>}</span><span className="num">{money(i.paid, locale)}</span></div>{o.isMine && (["delivered", "completed", "refunded"] as string[]).includes(o.status) && <Rate id={i.id} name={titled(i.name, i.variantName, locale)} />}</li>)}</ul>
           {o.discount > 0 && <p className="flex justify-between"><span>{c("discount")}</span><span className="num">{money(-o.discount, locale)}</span></p>}<p className="flex justify-between"><span>{c("delivery")}</span><span className="num">{money(o.delivery, locale)}</span></p><p className="flex justify-between text-xl font-bold"><span>{c("total")}</span><span className="num">{money(o.total, locale)}</span></p>
           <p className="mt-3 text-sm text-muted">{o.returnPolicy[locale]} {canReturn && o.returnUntil && t("returnUntil", { date: dateTime(o.returnUntil, locale, { dateStyle: "medium" }) })}</p></div>
@@ -54,7 +56,7 @@ export function TrackingView({ initial, returned }: { initial: Tracking; returne
         {error && <p role="alert" className="mt-3 border-s-4 border-tomato ps-3">{error}</p>}
       </div>
       <dialog ref={back} aria-labelledby="return-title" className="m-auto w-[min(34rem,94vw)] border-t-8 border-shutter bg-surface p-6 text-ink backdrop:bg-black/75"><h2 id="return-title" className="text-3xl">{t("askReturn")}</h2><form className="mt-4 grid gap-3" onSubmit={(e) => void giveBack(e)}>{o.items.filter((i) => i.returnable).map((i) => <label key={i.id} className="flex items-center justify-between gap-3 border-b border-line pb-2"><span>{titled(i.name, i.variantName, locale)}</span><select name={i.id} className="field w-24" defaultValue={o.items.length === 1 ? i.qty : 0} aria-label={t("howMany", { name: titled(i.name, i.variantName, locale) })}>{Array.from({ length: i.qty + 1 }, (_, n) => <option key={n} value={n}>{number(n, locale)}</option>)}</select></label>)}<label><span className="mb-1 block font-semibold">{t("why")}</span><textarea name="reason" required minLength={3} maxLength={500} rows={3} className="field" /></label><p className="text-sm text-muted">{o.items.length > 1 && <><strong>{t("returnOnce")}</strong> </>}{t("returnNote")}</p>{error && <p role="alert" className="border-s-4 border-tomato ps-3">{error}</p>}<div className="flex flex-wrap gap-3"><button disabled={busy} className="btn btn-primary">{t("sendReturn")}</button><button type="button" className="btn btn-line" onClick={() => back.current?.close()}>{t("notNow")}</button></div></form></dialog>
-    </div>
+    </div></>
   );
 }
 /** The first message opens the chat about this order; the answer comes to the account. */

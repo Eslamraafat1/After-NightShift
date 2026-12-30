@@ -7,6 +7,7 @@ import { api, ApiError } from "@/lib/client-api";
 import { number } from "@/lib/format";
 import { toast } from "@/lib/toast";
 import { useErrorText } from "@/lib/use-error";
+import { Turning } from "../pages/turning";
 
 export const digits = (v: string) => v.replace(/[٠-٩۰-۹]/g, (c) => String(c.charCodeAt(0) & 0xf)).replace(/٫/g, ".").replace(/[٬,]/g, "").trim();
 /** Pounds as typed, in either numeral set, to piastres. */
@@ -22,14 +23,14 @@ export function useAct() {
 export const once = () => ({ "idempotency-key": crypto.randomUUID() });
 
 export const Panel = ({ title, aside, children, className = "" }: { title: string; aside?: ReactNode; children: ReactNode; className?: string }) => <section className={`mb-8 ${className}`}><div className="mb-3 flex flex-wrap items-end justify-between gap-3"><h2 className="text-2xl">{title}</h2>{aside}</div>{children}</section>;
-export const Empty = ({ children }: { children: ReactNode }) => <p className="border-2 border-dashed border-line px-5 py-8 text-center text-muted">{children}</p>;
+export const Empty = ({ children }: { children: ReactNode }) => <div className="border-2 border-dashed border-line px-5 pt-3 pb-8 text-center text-muted"><Turning name="box" idle className="mx-auto w-32 opacity-90" /><p>{children}</p></div>;
 export const Loading = () => { const t = useTranslations("desk"); return <div role="status" aria-label={t("loading")} className="grid gap-2">{[0, 1, 2, 3].map((i) => <i key={i} className="slats block h-14 animate-pulse bg-surface" />)}</div>; };
 export function Load<T>({ q, children }: { q: { data: T | undefined; error: unknown; refetch: () => unknown }; children: (d: T) => ReactNode }) {
   const t = useTranslations("errors"); const say = useSay();
   if (q.data !== undefined) return <>{children(q.data)}</>;
   return q.error ? <div role="alert" className="border-s-4 border-tomato bg-surface p-4"><p>{say(q.error)}</p><button type="button" className="btn btn-line mt-3" onClick={() => q.refetch()}>{t("retry")}</button></div> : <Loading />;
 }
-export const Stat = ({ label, value, note }: { label: string; value: ReactNode; note?: ReactNode }) => <div className="border-t-4 border-line bg-surface px-3 py-3 sm:px-4"><p className="text-sm text-muted">{label}</p><p className="num font-display text-2xl sm:text-3xl leading-tight">{value}</p>{note && <p className="text-sm text-muted">{note}</p>}</div>;
+export const Stat = ({ label, value, note }: { label: string; value: ReactNode; note?: ReactNode }) => <div className="stat border-t-4 border-line bg-surface px-3 py-3 sm:px-4"><p className="text-sm text-muted">{label}</p><p className="overflow-clip"><span className="stat-value num inline-block font-display text-2xl leading-tight sm:text-3xl">{value}</span></p>{note && <p className="text-sm text-muted">{note}</p>}</div>;
 const tones = { wait: "border-[#ffdf8e]", go: "border-shutter", bad: "border-tomato", done: "border-line text-muted" } as const;
 export type Tone = keyof typeof tones;
 export const Tag = ({ tone = "done", children }: { tone?: Tone; children: ReactNode }) => <span className={`inline-block border-s-[6px] ps-2 text-sm font-semibold whitespace-nowrap ${tones[tone]}`}>{children}</span>;
@@ -47,7 +48,7 @@ export function Grid<T>({ rows, columns, id, search, onFind, empty, caption }: {
   return <>
     {((search && rows.length > 6) || onFind || q) && <label className="mb-3 block max-w-sm"><span className="sr-only">{t("filter")}</span><input ref={box} type="search" value={q} onChange={(e) => type(e.target.value)} placeholder={t(onFind ? "findHint" : "filterHint")} className="field" /></label>}
     <table className="w-full border-collapse max-md:block"><caption className="sr-only">{caption}</caption><thead className="max-md:sr-only"><tr>{columns.map((c) => <th key={c.key} scope="col" aria-sort={by?.key === c.key ? (by.up ? "ascending" : "descending") : undefined} className={`border-b-2 border-line py-2 pe-4 text-sm font-semibold text-muted ${c.end ? "text-end" : "text-start"}`}>{c.sort ? <button type="button" className="min-h-9 hover:text-ink" onClick={() => setBy({ key: c.key, up: by?.key === c.key ? !by.up : true })}>{c.head}<span aria-hidden="true" className="ms-1">{by?.key === c.key ? (by.up ? "↑" : "↓") : ""}</span></button> : c.head}</th>)}</tr></thead>
-      <tbody className="max-md:grid max-md:gap-3">{list.slice(0, shown).map((r) => <tr key={id(r)} className="border-b border-line hover:bg-surface max-md:block max-md:border-2 max-md:bg-surface max-md:p-3">{columns.map((c) => <td key={c.key} className={`py-2.5 pe-4 align-middle max-md:flex max-md:items-center max-md:justify-between max-md:gap-4 max-md:p-1 ${c.end ? "md:text-end" : ""}`}><span className="text-sm text-muted md:hidden">{c.head}</span><div className="max-md:text-end">{c.cell(r)}</div></td>)}</tr>)}</tbody></table>
+      <tbody className="rows max-md:grid max-md:gap-3">{list.slice(0, shown).map((r) => <tr key={id(r)} className="border-b border-line hover:bg-surface max-md:block max-md:border-2 max-md:bg-surface max-md:p-3">{columns.map((c) => <td key={c.key} className={`py-2.5 pe-4 align-middle max-md:flex max-md:items-center max-md:justify-between max-md:gap-4 max-md:p-1 ${c.end ? "md:text-end" : ""}`}><span className="text-sm text-muted md:hidden">{c.head}</span><div className="max-md:text-end">{c.cell(r)}</div></td>)}</tr>)}</tbody></table>
     {!list.length && <p className="py-6 text-muted">{t("noMatch")}</p>}
     {list.length > shown && <button type="button" className={`${small} mt-3`} onClick={() => setShown(shown + 50)}>{t("more", { n: number(list.length - shown, locale) })}</button>}
   </>;
@@ -89,7 +90,7 @@ export function Tabs<K extends string>({ list, value, onPick, label }: { list: [
 export function Bars({ data, label, unit, format }: { data: { key: string; name: string; value: number }[]; label: string; unit: string; format: (n: number) => string }) {
   const t = useTranslations("desk"); const [at, setAt] = useState<number | null>(null); const top = Math.max(1, ...data.map((d) => d.value)); const peak = data.reduce((b, d, i) => (d.value > data[b]!.value ? i : b), 0); const on = at ?? peak; const every = Math.ceil(data.length / 8);
   return <figure><figcaption className="mb-2 flex flex-wrap items-baseline justify-between gap-2"><span className="font-semibold">{label}</span><output className="num text-sm text-muted">{data[on]?.name}: <b className="text-ink">{format(data[on]?.value ?? 0)}</b></output></figcaption>
-    <div className="flex h-44 items-end gap-0.5 border-b-2 border-line" onPointerLeave={() => setAt(null)}>{data.map((d, i) => <button key={d.key} type="button" aria-label={`${d.name}: ${format(d.value)}`} onPointerEnter={() => setAt(i)} onFocus={() => setAt(i)} onBlur={() => setAt(null)} className="group flex h-full min-w-0 flex-1 items-end"><i className={`mx-auto block w-full max-w-8 rounded-t-[4px] bg-shutter ${i === on ? "" : "opacity-60"}`} style={{ height: d.value ? `${Math.max(2, (d.value / top) * 100)}%` : 0 }} /></button>)}</div>
+    <div className="flex h-44 items-end gap-0.5 border-b-2 border-line" onPointerLeave={() => setAt(null)}>{data.map((d, i) => <button key={d.key} type="button" aria-label={`${d.name}: ${format(d.value)}`} onPointerEnter={() => setAt(i)} onFocus={() => setAt(i)} onBlur={() => setAt(null)} className="group flex h-full min-w-0 flex-1 items-end"><i className={`tower mx-auto block w-full max-w-9 bg-shutter ${i === on ? "tower-on" : ""}`} style={{ "--i": i, height: d.value ? `${Math.max(2, (d.value / top) * 100)}%` : 0 } as React.CSSProperties} /></button>)}</div>
     <div className="flex gap-0.5 pt-1" aria-hidden="true">{data.map((d, i) => <span key={d.key} className="num min-w-0 flex-1 overflow-visible text-center text-xs whitespace-nowrap text-muted">{i % every === 0 ? d.name : ""}</span>)}</div>
     <details className="mt-2 text-sm"><summary className="inline-flex min-h-9 items-center underline underline-offset-4">{t("asTable")}</summary><table className="mt-1"><thead><tr><th className="pe-8 text-start">{label}</th><th className="text-end">{unit}</th></tr></thead><tbody>{data.filter((d) => d.value).map((d) => <tr key={d.key}><td className="num pe-8">{d.name}</td><td className="num text-end">{format(d.value)}</td></tr>)}</tbody></table></details></figure>;
 }

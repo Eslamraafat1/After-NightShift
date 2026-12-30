@@ -5,5 +5,5 @@ const styles: Record<string, { board: string; text: string; shadow: string }> = 
 /** A seller's own shop sign, in the hand-lettering face. */
 export function StoreSign({ name, style, small, as: Tag = "p", paint }: { name: string; style: string; small?: boolean; as?: "p" | "h1"; paint?: boolean }) {
   const s = styles[style] ?? styles.enamel!;
-  return <Tag dir="auto" className={`${s.board} ${small ? "border-2 px-1 py-2 text-xl" : `border-4 px-4 py-5 ${Tag === "h1" ? "text-5xl md:text-8xl" : "text-4xl"}`} text-center font-sign leading-[1.6] font-normal break-words`} style={{ color: s.text, textShadow: s.shadow }}><span className={paint ? "sign-paint inline-block" : undefined}>{name}</span></Tag>;
+  return <Tag dir="auto" className={`${s.board} ${small ? "border-2 px-1 py-2 text-xl" : `border-4 px-4 py-5 ${Tag === "h1" ? "text-4xl md:text-7xl" : "text-4xl"}`} text-center font-sign leading-[1.6] font-normal break-words`} style={{ color: s.text, textShadow: s.shadow }}><span className={paint ? "sign-paint inline-block" : undefined}>{name}</span></Tag>;
 }

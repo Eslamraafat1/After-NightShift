@@ -118,3 +118,10 @@ Why things are the way they are, for whoever works on the code next.
 - Objects turn as the visitor scrolls. They are 25 rendered pictures in one file, which costs a phone far less than live 3D.
 - Every scroll effect reads one number, `--p`. It is written only when motion is wanted, so a visitor who turned motion off sees each section finished.
 - Edges in the depth maps are softened before use: the picture stretches there instead of tearing.
+- The product page, the seller's store and order tracking are live 3D scenes built from the same models as the pictures. A picture is there first; the scene replaces it only after the visitor moves, on a device that can carry it, and with motion on.
+- A shop's own uploaded photo has no 3D model, so it leans towards the pointer instead of turning.
+- A cart line carries only a name, so the carton finds its model by the product's English name. A product without a model is simply not drawn; the count and the totals never depend on the drawing.
+- The scooter on the tracking page shows the order's step, not the driver's real position. The real distance stays written below it.
+- Pointing at a product makes it turn: 25 small views per demo product, fetched only at that moment. `npm run turns -- products` draws them again after the demo products change.
+- The offline, not found and error pages are drawn inside the page itself, so they need nothing from the network.
+- Desk bars are drawn as lit buildings, but keep their labels, keyboard focus and table.

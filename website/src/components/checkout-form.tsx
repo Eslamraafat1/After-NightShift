@@ -13,6 +13,7 @@ import { keepOrder, paying } from "@/lib/my-orders";
 import { useErrorText } from "@/lib/use-error";
 import { useQuote } from "@/lib/use-quote";
 import { Bag } from "./bag";
+import { Crate } from "./live/crate";
 import { Stopped } from "./cart-view";
 import { Districts } from "./districts";
 import { Unpaid } from "./my-orders";
@@ -33,7 +34,7 @@ export function CheckoutForm() {
   const router = useRouter();
   const client = useQueryClient();
   const errorText = useErrorText();
-  const [areaId, setAreaId] = useState("");
+  const [areaId, setAreaId] = useState(""); const [full, setFull] = useState(0);
   const [choice, setPay] = useState<"cod" | "card" | "wallet">("cod");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -43,7 +44,7 @@ export function CheckoutForm() {
   // The bank's page was left with the back button: the form is alive again.
   useEffect(() => { const back = (e: PageTransitionEvent) => { if (e.persisted) setBusy(false); }; addEventListener("pageshow", back); return () => removeEventListener("pageshow", back); }, []);
   const tryCode = async (shop: string, code: string) => { const next = { ...codes }; if (code) next[shop] = code; else delete next[shop]; if (code) await api<Quote>("/quote", { body: { items, coupons: next } }); setCodes(next); };
-  const fillFrom = (a: Saved) => { const f = form.current!.elements; for (const k of ["recipient", "phone", "line"] as const) (f.namedItem(k) as HTMLInputElement).value = a[k]; setAreaId(areas.find((x) => x.ar === a.area || x.en === a.area)?.id ?? ""); };
+  const fillFrom = (a: Saved) => { const f = form.current!.elements; for (const k of ["recipient", "phone", "line"] as const) (f.namedItem(k) as HTMLInputElement).value = a[k]; setAreaId(areas.find((x) => x.ar === a.area || x.en === a.area)?.id ?? ""); setFull(4); };
   // One key per distinct order, so a retry after a lost reply never orders twice.
   const attempt = useRef({ body: "", key: "" });
   const noCod = data?.orders.some((o) => !o.merchant.acceptsCod) ?? false;
@@ -79,11 +80,12 @@ export function CheckoutForm() {
   }
   if (!items.length && !busy) return <div className="py-16"><p className="text-xl">{c("empty")}</p><Link href="/market" className="btn btn-primary mt-5">{c("browse")}</Link></div>;
   if (quoteError && !data) return <Stopped error={quoteError} again={() => void refetch()} />;
+  // The carton closes as the form is filled in, and is taped shut when the order goes.
   const input = (name: string, props: Record<string, unknown> = {}) => <label className="block"><span className="mb-1 block font-semibold">{t(name as "phone")}</span><input name={name} className="field" required {...props} /></label>;
   const row = (label: string, value: number) => <p className="flex justify-between"><span>{label}</span><span className="num">{money(value, locale)}</span></p>;
   const sum = (k: "goods" | "discount" | "deliveryFee") => data?.orders.reduce((a, o) => a + o[k], 0) ?? 0;
   return (
-    <form ref={form} onSubmit={submit} className="mt-8 grid gap-8 lg:grid-cols-[1fr_22rem]">
+    <form ref={form} onSubmit={submit} onChange={(e) => { const f = e.currentTarget.elements; setFull((["recipient", "phone", "line", "area"] as const).filter((k) => (f.namedItem(k) as HTMLInputElement).validity.valid).length); }} className="mt-8 grid gap-8 lg:grid-cols-[1fr_22rem]">
       <div className="space-y-4"><Unpaid />
         {saved.length > 0 && <div role="group" aria-label={t("savedPlaces")} className="flex flex-wrap gap-2">{saved.map((a) => <button key={a.id} type="button" className="btn btn-line" onClick={() => fillFrom(a)}>{a.label}</button>)}</div>}
         {input("recipient", { autoComplete: "name", minLength: 2, maxLength: 80 })}
@@ -93,7 +95,7 @@ export function CheckoutForm() {
         {input("notes", { required: false, maxLength: 300 })}
         <fieldset><legend className="mb-1 font-semibold">{t("pay")}</legend><div className="grid gap-2 sm:grid-cols-[repeat(auto-fit,minmax(9rem,1fr))]">{(["cod", ...online] as const).map((m) => <label key={m} className="flex min-h-12 items-center gap-3 border-2 border-line px-4 has-checked:border-shutter has-disabled:opacity-60"><input type="radio" name="pay" value={m} checked={pay === m} disabled={m === "cod" && noCod} onChange={() => setPay(m)} className="size-5 accent-(--shutter)" />{t(m)}</label>)}</div></fieldset>
       </div>
-      <aside className="h-fit space-y-2 bg-surface p-5 lg:sticky lg:top-6"><div className="flex justify-center"><Bag count={items.length} folded /></div>
+      <aside className="receipt print h-fit space-y-2 p-5 pb-10 lg:sticky lg:top-6"><Crate names={data?.orders.flatMap((o) => o.items.flatMap((i) => Array.from({ length: Math.min(3, i.qty) }, () => i.name))) ?? []} closed={busy ? 1 : full * 0.19}><Bag count={items.length} folded /></Crate>
         {data?.orders.map((o) => <p key={o.merchant.id} className="text-sm"><strong className="text-shutter">{o.merchant.name[locale]}</strong><br /><span className="text-muted">{o.items.some((i) => i.returnable) && o.merchant.returnDays > 0 ? `${r("returnDays", { n: o.merchant.returnDays })} ${o.merchant.returnPolicy[locale]}` : r("noReturn")}</span>{o.merchant.returnDays > 0 && o.items.some((i) => i.returnable) && o.items.filter((i) => !i.returnable).map((i) => <span key={i.variantId} className="block text-muted">{t("fixed", { name: titled(i.name, i.variantName, locale) })}</span>)}</p>)}
         {data?.orders.map((o) => <Coupon key={`c${o.merchant.id}`} shop={o.merchant.name[locale]} on={o.coupon} set={(code) => tryCode(o.merchant.id, code)} />)}{quoteError && <p role="alert" className="border-s-4 border-tomato ps-3 text-sm">{errorText(quoteError)} {Object.keys(codes).length > 0 && <button type="button" className="min-h-11 underline" onClick={() => setCodes({})}>{t("dropCoupon")}</button>}</p>}
         {short.length > 0 && <div role="alert" className="border-s-4 border-tomato ps-3 text-sm">{short.map((i) => <p key={i.variantId}>{titled(i.name, i.variantName, locale)}: {i.left! > 0 ? c("left", { n: i.left! }) : r("out")}</p>)}<button type="button" className="min-h-11 font-semibold underline underline-offset-4" onClick={() => short.forEach((i) => cart.set(i.variantId, i.left!))}>{c("takeAll")}</button></div>}

@@ -3,13 +3,15 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { cache } from "react";
 import { BuyBox } from "@/components/buy-box";
 import { JsonLd } from "@/components/json-ld";
-import { Bundle, Lightbox, ProductTools, Slots, type Pack } from "@/components/product-parts";
-import { Deep } from "@/components/pages/deep";
+import { Showcase } from "@/components/live/showcase";
+import { Scroll } from "@/components/pages/scroll";
+import { Bundle, ProductTools, Slots, type Pack } from "@/components/product-parts";
 import { ProductArt } from "@/components/product-art";
 import { ProductCard } from "@/components/product-card";
 import { Report } from "@/components/report";
 import { Recent, Remember } from "@/components/recent";
 import { Link, type Locale } from "@/i18n/routing";
+import models from "@/generated/models.json";
 import { areaName } from "@/lib/areas";
 import { dateTime, number } from "@/lib/format";
 import { breadcrumbs, product } from "@/lib/json-ld";
@@ -31,17 +33,18 @@ export default async function Page({ params, searchParams }: Props) {
   return <>
     <JsonLd data={[breadcrumbs(locale, [[m("title"), "/market"], [p.category.name[locale], `/market/${p.category.slug}`], [p.name[locale], `/p/${slug}`]]), product(locale, p)]} />
     <Remember p={{ slug, name: p.name, image: p.image, category: p.category.slug, fromPrice: Math.min(...p.variants.map((v) => v.price)), isDemo: p.isDemo }} />
-    <article className="wrap grid gap-8 py-8 md:grid-cols-2 md:gap-14 md:py-12">
-      <div className="relative isolate self-start md:sticky md:top-6"><div className="halo absolute -inset-y-[12%] inset-x-0 md:-inset-x-[12%] -z-10" aria-hidden="true" /><Lightbox name={p.name[locale]} src={p.image}><span className="relative block aspect-square w-full overflow-hidden" data-deep-home=""><span className="absolute inset-0 block" data-deep={p.image?.startsWith("/images/") ? p.image.slice(8, -5) : undefined}><ProductArt src={p.image} alt={p.name[locale]} category={p.category.slug} sizes="(min-width: 48rem) 50vw, 100vw" eager className="size-full [view-transition-name:product]" /></span>{p.image?.startsWith("/images/") && <Deep />}</span></Lightbox></div>
-      <div><Link href={`/market/${p.category.slug}`} className="inline-flex min-h-11 items-center text-muted underline underline-offset-4">{p.category.name[locale]}</Link><h1 className="mt-1 text-4xl md:text-6xl">{p.name[locale]}</h1>
+    <article className="lg:grid lg:grid-cols-[1.080fr_1fr]">
+      <div className="sticky top-0 h-[58svh] self-start md:h-[66svh] lg:h-svh"><Showcase slug={slug} name={p.name[locale]} src={p.image} live={slug in models && Boolean(p.image?.startsWith("/images/"))} picture={<ProductArt src={p.image} alt={p.name[locale]} category={p.category.slug} sizes="(min-width: 64rem) 52vw, 100vw" eager className="size-full [view-transition-name:product]" />} /></div>
+      <div className="relative z-10 border-t-[10px] border-[#a8743d] bg-bg px-4 pt-5 pb-14 md:px-10 lg:border-0 lg:py-12 xl:pe-[max(2.500rem,calc((100vw-76rem)/2))] xl:ps-14"><Link href={`/market/${p.category.slug}`} className="inline-flex min-h-11 items-center text-muted underline underline-offset-4">{p.category.name[locale]}</Link><h1 className="mt-1 text-4xl md:text-6xl">{p.name[locale]}</h1>
         <p className="mt-2 text-muted">{t("by")} <Link href={`/market?merchant=${p.merchant.slug}`} className="inline-flex min-h-11 items-center font-bold text-shutter underline-offset-4 hover:underline">{p.merchant.name[locale]}</Link>{p.isDemo && <span className="ms-2 border border-line px-2 text-xs">{m("demo")}</span>}</p>
         {!p.merchant.nightOpen && <p className="mt-4 border-s-8 border-tomato bg-surface p-3">{t("shut")}</p>}
         <div className="mt-6">{p.kind === "service" ? <Slots slug={slug} price={first.price} night={first.nightPrice} /> : <BuyBox product={p} start={typeof v === "string" ? v : undefined} />}</div>
         <p className="mt-6 max-w-[60ch] text-lg">{p.description[locale]}</p><ProductTools id={p.id} merchantId={p.merchant.id} name={p.name[locale]} shop={p.merchant.name[locale]} />
-        <dl className="mt-8 border-t-2 border-line">{facts.map(([k, v]) => <div key={k} className="grid grid-cols-[8rem_1fr] gap-4 border-b border-line py-3"><dt className="font-bold">{k}</dt><dd className="text-muted">{v}</dd></div>)}</dl></div>
+        {/* What to know, on paper tags tied to the product. */}
+        <Scroll as="div" className="tied mt-10"><dl className="grid gap-4 sm:grid-cols-2">{facts.map(([k, v], i) => <div key={k} className="paper-tag" style={{ "--i": i } as React.CSSProperties}><dt className="font-bold">{k}</dt><dd className="mt-1 text-sm leading-relaxed">{v}</dd></div>)}</dl></Scroll></div>
     </article>
-    {packs.length > 0 && <section className="bg-surface py-12"><div className="wrap"><h2 className="text-3xl md:text-5xl">{t("packs")}</h2><p className="mt-2 max-w-[60ch] text-muted">{t("packsLead")}</p><div className="mt-6 grid gap-5 lg:grid-cols-2">{packs.map((k) => <Bundle key={k.id} pack={k} />)}</div></div></section>}
-    {reviews.length > 0 && <section className="wrap py-12"><h2 className="text-3xl md:text-5xl">{t("reviews")}</h2><ul className="mt-5 grid gap-4 md:grid-cols-2">{reviews.map((r) => <li key={r.id} className="border-t-4 border-window pt-3"><p className="font-bold">{r.name} <span className="num font-normal text-muted">{t("stars", { n: number(r.rating, locale) })} · {dateTime(r.createdAt, locale, { dateStyle: "medium" })}{r.isDemo && ` · ${m("demo")}`}</span></p>{r.body && <p className="mt-1">{r.body}</p>}<Report className="min-h-11 text-sm text-muted underline underline-offset-4" label={t("reportReview")} targets={[{ id: `review:${r.id}`, name: t("reportReview") }]} /></li>)}</ul></section>}
-    <section className="py-12"><div className="wrap"><h2 className="text-3xl md:text-5xl">{t("more")}</h2><div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">{more.items.filter((x) => x.slug !== slug).slice(0, 4).map((x) => <ProductCard key={x.id} p={x} />)}</div></div></section><Recent except={slug} />
+    {packs.length > 0 && <section className="relative z-10 bg-surface py-14"><div className="wrap"><h2 className="text-3xl md:text-5xl">{t("packs")}</h2><p className="mt-2 max-w-[60ch] text-muted">{t("packsLead")}</p><div className="mt-6 grid gap-5 lg:grid-cols-2">{packs.map((k) => <Bundle key={k.id} pack={k} />)}</div></div></section>}
+    {reviews.length > 0 && <Scroll className="wire relative z-10 overflow-x-clip py-14"><h2 className="wrap text-3xl md:text-5xl">{t("reviews")}</h2><ul className="wrap mt-14 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">{reviews.map((r, i) => <li key={r.id} className="pegged" style={{ "--i": i } as React.CSSProperties}><p className="text-xl leading-none tracking-[.2em] text-[#a82510]" aria-hidden="true">{"★".repeat(r.rating)}<span className="opacity-25">{"★".repeat(5 - r.rating)}</span></p><p className="mt-2 font-bold">{r.name} <span className="num block text-sm font-normal text-[#4a4335]">{t("stars", { n: number(r.rating, locale) })} · {dateTime(r.createdAt, locale, { dateStyle: "medium" })}{r.isDemo && ` · ${m("demo")}`}</span></p>{r.body && <p className="mt-2 text-lg leading-relaxed">{r.body}</p>}<Report className="min-h-11 text-sm text-[#4a4335] underline underline-offset-4" label={t("reportReview")} targets={[{ id: `review:${r.id}`, name: t("reportReview") }]} /></li>)}</ul></Scroll>}
+    <section className="shelves relative z-10 py-14"><div className="wrap"><h2 className="text-3xl md:text-5xl">{t("more")}</h2><div className="shelf mt-6 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">{more.items.filter((x) => x.slug !== slug).slice(0, 4).map((x, i) => <ProductCard key={x.id} p={x} at={i} />)}</div></div></section><Recent except={slug} />
   </>;
 }

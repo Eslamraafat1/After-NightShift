@@ -46,6 +46,7 @@
     "allShops": "Every shop in the market"
   },
   "product": {
+    "turnIt": "Turn it round",
     "by": "Supplied by",
     "add": "Put it in the bag",
     "added": "In the bag",
@@ -130,6 +131,7 @@
     "forward": "Walk on"
   },
   "store": {
+    "comeIn": "Come in",
     "empty": "This shop is still being stocked.",
     "by": "Your seller",
     "how": "Each product comes from the supplier named beside it; the store owner earns a share of the sale.",

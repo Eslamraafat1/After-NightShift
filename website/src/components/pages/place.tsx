@@ -18,11 +18,11 @@ export const Lines = ({ text }: { text: string }) => <>{(text.match(/[^.،؟?!]+
 export function Place({ place, photo, locale, title, over, lead, exit = "zoom", short, children, tint = "#04110f" }: { place?: PlaceName; photo?: PhotoName; locale: Locale; title: string; over?: ReactNode; lead?: ReactNode; exit?: Exit; short?: boolean | "slim"; children?: ReactNode; tint?: string }) {
   return (
     <Scroll pin={!short} data-place="" data-deep-home="" className={`place text-[#f2faf4] ${short ? "" : "stage"}`} style={{ "--len": 1.55, "--tint": tint } as React.CSSProperties}>
-      <div className={`pin flex overflow-clip bg-(--tint) ${short === "slim" ? "min-h-[40svh] lg:min-h-[46svh]" : short ? "min-h-[74svh] lg:min-h-[78svh]" : "min-h-svh"}`} data-exit={exit}>
+      <div className={`pin flex overflow-clip bg-(--tint) ${short === "slim" ? "min-h-[42svh] lg:min-h-[46svh]" : short ? "min-h-[74svh] lg:min-h-[78svh]" : "min-h-svh"}`} data-exit={exit}>
         <div className="scene absolute inset-0 -z-10"><Scene place={place} photo={photo} locale={locale} eager /><div className="shade absolute inset-0" /></div>
         <div className={`wrap words flex flex-col pt-24 pb-10 ${short ? "justify-end" : "lg:justify-center"}`}>
           {over && <div className="mb-3 font-semibold text-[#ffdf8e]">{over}</div>}
-          <h1 className={`max-w-[13ch] leading-[1.12] ${short ? "text-[clamp(3rem,7vw,6.500rem)]" : "text-[clamp(3.200rem,8vw,8rem)]"}`}><Lines text={title} /></h1>
+          <h1 className={`leading-[1.12] ${title.length > 30 ? "max-w-[22ch] text-[clamp(2.200rem,4.600vw,4.200rem)]!" : "max-w-[13ch]"} ${short ? "text-[clamp(3rem,7vw,6.500rem)]" : "text-[clamp(3.200rem,8vw,8rem)]"}`}><Lines text={title} /></h1>
           {lead && <div className="lead mt-5 max-w-[50ch] text-base text-[#e3efea] md:text-lg">{lead}</div>}
           {children}
         </div>
