@@ -2,11 +2,13 @@
 
 <div dir="rtl">
 
-«بعد ٩» سوق مصري أونلاين بيخلّي المحلات تبيع بعد ما تقفل، وبيخلّي أي حد يبيع لها بلينك وياخد نصيبه لما البيعة تكمل. هنا الموقع، وتطبيق أندرويد وآيفون، والـ API اللي وراهم، بالعربي والإنجليزي. الدليل الكامل بالعربي في أول [HANDOVER.md](HANDOVER.md).
+«بعد ٩» سوق مصري أونلاين بيخلّي المحلات تبيع بعد ما تقفل، وبيخلّي أي حد يبيع لها بلينك وياخد نصيبه لما البيعة تكمل. هنا الموقع، وتطبيق أندرويد وآيفون، والـ API اللي وراهم، بالعربي والإنجليزي. المشروع شخصي، من تصميم وبرمجة إسلام رأفت. الدليل الكامل بالعربي في أول [HANDOVER.md](HANDOVER.md).
 
 </div>
 
 After9 is an Egyptian online marketplace for the hours after shops close. Shops put up night offers, sellers share links to them and earn a share of each completed sale, buyers order with or without an account, and riders deliver. Everything is in Arabic and English.
+
+**[Open the live demo](https://after9-demo.vercel.app)** · [Read the case study](https://new-portfolio-ashy-xi.vercel.app/work/after9-night-marketplace)
 
 ## What is here
 
@@ -58,7 +60,7 @@ The shops, products, offers, orders and people that `npm run setup` adds are inv
 
 ## Ownership
 
-This repository grants no licence: the contract between the client and the developer decides who owns the work and who may use it. Packages, fonts and other parts made by others keep their own licences, listed in `website/public/licences.txt`.
+After9 is a personal project, designed and built by Eslam Raafat. It is not client work. All rights are reserved: you are welcome to read the code, but copying, reusing or publishing it needs written permission. Packages, fonts and other parts made by others keep their own licences, listed in `website/public/licences.txt`.
 
 ---
 
