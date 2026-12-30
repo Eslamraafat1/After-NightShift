@@ -7,8 +7,8 @@ const desks: [string, string[]][] = [["merchant", ["", "/orders", "/products", "
 async function inspect(page: Page, locale: string, path: string) {
   const problems = watchConsole(page); const res = await page.goto(`/${locale}${path}`); expect(res!.status()).toBe(200);
   await expect(page.locator("html")).toHaveAttribute("dir", locale === "ar" ? "rtl" : "ltr"); await expect(page.locator("h1")).toHaveCount(1);
-  // The control room keeps a line open to the server, so its network is never idle.
-  if (path === "/admin") await expect(page.locator(".facade")).toBeVisible(); else if (/^\/(merchant|seller|admin|account)/.test(path)) await page.waitForLoadState("networkidle");
+  // The three control rooms keep a line open to the server, so their network is never idle.
+  if (["/admin", "/merchant", "/seller"].includes(path)) await expect(page.locator(".facade")).toBeVisible(); else if (/^\/(merchant|seller|admin|account)/.test(path)) await page.waitForLoadState("networkidle");
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), "sideways overflow at 360px").toBeLessThanOrEqual(0);
   const examples = await page.locator("pre, code").allInnerTexts(); // names in code are not words to translate
   expect(examples.reduce((text, x) => text.replace(x, ""), await page.locator("body").innerText()), "untranslated keys").not.toMatch(/\b(desk|market|order|product|cart|errors)\.[a-z]+\.?[a-zA-Z_]+\b/);

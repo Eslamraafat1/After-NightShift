@@ -6,8 +6,7 @@ import { ProviderError } from "./adapters/http";
 import { onlineMethods, paymentDriver, type PaymentDriver, type PaymentResult } from "./adapters/payments";
 import { siteUrl } from "./env";
 import { AppError, conflict, notFound } from "./errors";
-import { publish } from "./events";
-import { transitionInTx, transitionOrder } from "./orders";
+import { announce, transitionInTx, transitionOrder } from "./orders";
 import { afterOrderChange, officePeople, tell } from "./outbox";
 import { shortCode } from "./random";
 
@@ -105,7 +104,7 @@ async function apply(db: Db, provider: string, r: PaymentResult, now: Date): Pro
     return list.map((o) => o.id);
   });
   if (!touched) return "ignored";
-  for (const id of touched) await publish(`order:${id}`);
+  await announce(db, touched);
   return "applied";
 }
 

@@ -11,9 +11,10 @@ import { api } from "@/lib/client-api";
 import { fold, searchWords } from "@/lib/fold";
 import { dateTime, money, number, titled } from "@/lib/format";
 import { StoreSign } from "../store-sign";
+import SellerRoom from "./seller-room";
 import { ShareKit } from "./share";
 import { Desk, Gate, type Me } from "./shell";
-import { digits, Empty, Grid, Load, once, Panel, payeeOf, QuickForm, Reason, small, Stat, strong, Sure, Tag, useAct, usePayee } from "./ui";
+import { digits, Empty, Grid, Load, once, Panel, payeeOf, QuickForm, Reason, small, strong, Sure, Tag, useAct, usePayee } from "./ui";
 
 type Two = { ar: string; en: string };
 interface Good { id: string; slug: string; name: Two; terms: "margin" | "commission"; capBps: number; category: string; merchant: Two; image: string | null; isDemo: boolean; price: number; onHand: number; marginBps: number | null; listed: boolean; nightPrice: number | null; options: number }
@@ -23,7 +24,7 @@ const useT = () => useTranslations("desk.seller"); const useL = () => useLocale(
 const cap = (g: Good) => Math.min(g.capBps, brand.fees.marginCapBps); const unit = (g: Good) => g.nightPrice ?? g.price; const earns = (g: Good, b: number) => bps(unit(g), g.terms === "margin" ? Math.min(b, cap(g)) : g.capBps); const buyer = (g: Good, b: number) => unit(g) + (g.terms === "margin" ? earns(g, b) : 0);
 
 export function SellerDesk({ section }: { section: string }) { return <Gate need={(m) => Boolean(m.seller?.handle)} next="/seller">{(me) => <Inside me={me} section={(sections as readonly string[]).includes(section) ? (section as Section) : "tonight"} />}</Gate>; }
-function Inside({ me, section }: { me: Me; section: Section }) { const t = useT(); const View = { tonight: Tonight, catalogue: Catalogue, store: StoreEditor, share: Share, orders: Orders, earnings: Earnings, referrals: Referrals, lessons: Lessons }[section]; return <Desk kind="seller" section={section} heading={t(section)} sections={sections.map((id) => ({ id, name: t(id) }))} extra={<Link href={`/s/${me.seller!.handle}`} className={small}>{t("seeStore")}</Link>}>{me.seller!.state !== "approved" && <div className="mb-6 border-s-8 border-tomato bg-surface p-4"><p>{t("suspended")}</p>{me.seller!.stateReason && me.seller!.stateReason !== "account_suspended" && <p className="mt-1 font-semibold">{me.seller!.stateReason}</p>}</div>}<View /></Desk>; }
+function Inside({ me, section }: { me: Me; section: Section }) { const t = useT(); const View = { tonight: Tonight, catalogue: Catalogue, store: StoreEditor, share: Share, orders: Orders, earnings: Earnings, referrals: Referrals, lessons: Lessons }[section]; const store = <Link href={`/s/${me.seller!.handle}`} className={small}>{t("seeStore")}</Link>; const stopped = me.seller!.state !== "approved" && <div className="mb-6 border-s-8 border-tomato bg-surface p-4"><p>{t("suspended")}</p>{me.seller!.stateReason && me.seller!.stateReason !== "account_suspended" && <p className="mt-1 font-semibold">{me.seller!.stateReason}</p>}</div>; return <Desk kind="seller" section={section} heading={t(section)} sections={sections.map((id) => ({ id, name: t(id) }))} extra={store} cover={section === "tonight" && !stopped ? (links) => <SellerRoom heading={t("nightTitle")} links={<>{store}{links}</>} notes={null}><Tonight /></SellerRoom> : undefined}>{stopped}<View /></Desk>; }
 
 /** One product on the counter: price it, see what is left for you, list it. */
 function Counter({ g }: { g: Good }) {
@@ -36,9 +37,8 @@ function Counter({ g }: { g: Good }) {
       <div className="mt-2 flex flex-wrap gap-2">{!g.listed ? <button type="button" disabled={busy} className={strong} onClick={() => void act(`/seller/listings/${g.id}`, { method: "PUT", body: { marginBps: g.terms === "margin" ? m : 0 }, ok: t("listedOk") })}>{t("list")}</button> : <>{changed && <button type="button" disabled={busy} className={strong} onClick={() => void act(`/seller/listings/${g.id}`, { method: "PUT", body: { marginBps: m } })}>{t("savePrice")}</button>}<Link href={{ pathname: "/seller/share", query: { p: g.id } }} className={changed ? small : strong}>{t("shareIt")}</Link><Sure busy={busy} label={t("unlist")} onYes={() => void act(`/seller/listings/${g.id}`, { method: "DELETE" })} /></>}</div></div></article>;
 }
 function Tonight() {
-  const t = useT(); const l = useL(); const q = useCatalogue(); const e = useQuery(get<Earn>("/seller/earnings"));
-  return <><div className="mb-8 grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5"><Stat label={t("listedCount")} value={q.data ? number(q.data.filter((g) => g.listed).length, l) : "…"} /><Stat label={t("pending")} value={e.data ? money(e.data.pending, l) : "…"} note={t("pendingNote")} /><Stat label={t("releasable")} value={e.data ? money(e.data.releasable, l) : "…"} /><Stat label={t("onWay")} value={e.data ? money(e.data.requested, l) : "…"} /><Stat label={t("paid")} value={e.data ? money(e.data.paid, l) : "…"} /></div>
-    <Load q={q}>{(all) => { const live = all.filter((g) => g.nightPrice && g.onHand > 0); const picks = (live.length ? live : all.filter((g) => g.onHand > 0)).toSorted((a, b) => earns(b, cap(b)) - earns(a, cap(a))).slice(0, 8); return <Panel title={t(live.length ? "sellNow" : "sellNext")}><p className="mb-4 max-w-2xl text-muted">{t("sellNowNote")}</p><div className="grid gap-4 xl:grid-cols-2">{picks.map((g) => <Counter key={`${g.id}${g.marginBps}${g.listed}`} g={g} />)}</div></Panel>; }}</Load></>;
+  const t = useT(); const q = useCatalogue();
+  return <Load q={q}>{(all) => { const live = all.filter((g) => g.nightPrice && g.onHand > 0); const picks = (live.length ? live : all.filter((g) => g.onHand > 0)).toSorted((a, b) => earns(b, cap(b)) - earns(a, cap(a))).slice(0, 8); return <Panel title={t(live.length ? "sellNow" : "sellNext")}><p className="mb-4 max-w-2xl text-muted">{t("sellNowNote")}</p><div className="grid gap-4 xl:grid-cols-2">{picks.map((g) => <Counter key={`${g.id}${g.marginBps}${g.listed}`} g={g} />)}</div></Panel>; }}</Load>;
 }
 function Catalogue() {
   const t = useT(); const l = useL(); const q = useCatalogue(); const cats = useQuery({ queryKey: ["categories"], queryFn: () => api<{ slug: string; name: Two }[]>("/categories"), staleTime: Infinity }).data ?? []; const [c, setC] = useState(""); const [w, setW] = useState(""); const [mine, setMine] = useState(false); const [n, setN] = useState(24);

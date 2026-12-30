@@ -130,3 +130,8 @@ Why things are the way they are, for whoever works on the code next.
 - The server tells the screen only that an order moved; the screen then reads again what its owner may see. Support sees no money. The map is given no name, phone or street.
 - "Play a trial night" exists only on demo copies. It uses the real order engine at demo shops, and every order is marked as a simulation.
 - The owner's sign, first words and contacts are kept in the database. Pages stay ready-made: they are made again when the owner saves, and otherwise at most every five minutes. The app still reads its contacts from `brand.ts`.
+- The shop and the seller open on control rooms of their own, built from the same parts. "Value" there is the part that is theirs: the shop's net, or the seller's earnings.
+- A seller's map lights up the districts of the shops, because a seller is told a buyer's first name and status, never their address.
+- Live signals go to the shop and the seller of that order only, so nobody can count other people's orders from the timing.
+- In the shop's room the orders that need an answer come before any chart: that screen is worked from all night.
+- The share of visits that became orders shows only after 20 visits in the range. A share of four visits says nothing.

@@ -11,6 +11,7 @@ import { bps } from "@/engines/money";
 import { nightState } from "@/engines/night-window";
 import { foldFrom, foldTo, searchWords } from "@/lib/fold";
 import { AppError, notFound } from "../errors";
+import { publish } from "../events";
 import { onlineMethods } from "../adapters/payments";
 import { HOLD_MS, placeCheckout, requestReturn, stockLeft, transitionOrder } from "../orders";
 import { toE164 } from "../phone";
@@ -153,11 +154,11 @@ export const shopping = [
     run: async ({ db, params, request, visitor, now }) => {
       // A whole neighbourhood can share one address on a phone network, so people are counted by their own id when there is one.
       if (visitor.visitorId) await rateLimit(db, `click:${visitor.visitorId}`, 120, 3600, now); await rateLimit(db, `click:${caller(request.headers)}`, 5000, 3600, now);
-      const [link] = await db.select({ id: shareLinks.id, product: products.slug, store: sellerStores.handle }).from(shareLinks)
+      const [link] = await db.select({ id: shareLinks.id, sellerId: shareLinks.sellerId, product: products.slug, store: sellerStores.handle }).from(shareLinks)
         .leftJoin(products, eq(products.id, shareLinks.productId)).leftJoin(sellerStores, eq(sellerStores.sellerId, shareLinks.sellerId))
         .where(and(eq(shareLinks.code, params.code), eq(shareLinks.active, true)));
       if (!link) throw notFound("Link");
-      await db.insert(linkClicks).values({ linkId: link.id, visitorId: visitor.consent ? visitor.visitorId : null, createdAt: now });
+      await db.insert(linkClicks).values({ linkId: link.id, visitorId: visitor.consent ? visitor.visitorId : null, createdAt: now }); await publish(`seller:${link.sellerId}`);
       return { product: link.product, store: link.store };
     },
   }),

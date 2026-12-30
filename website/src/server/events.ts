@@ -6,12 +6,11 @@ const store = globalThis as typeof globalThis & { __after9Bus?: EventEmitter; __
 const bus = (store.__after9Bus ??= new EventEmitter().setMaxListeners(0));
 
 /** Topics carry no data; listeners re-read what they are allowed to see. */
-export async function publish(topic: string): Promise<void> {
+export async function publish(...topics: string[]): Promise<void> {
   if (process.env.NODE_ENV === "test") return;
   try {
     const c = await connection();
-    // The control room listens to every order at once.
-    for (const t of topic.startsWith("order:") ? [topic, "pulse"] : [topic]) if (c.notify) await c.notify(CHANNEL, t); else bus.emit(t);
+    for (const t of topics) if (c.notify) await c.notify(CHANNEL, t); else bus.emit(t);
   } catch (e) {
     console.error("[events] publish failed; clients fall back to polling", e);
   }

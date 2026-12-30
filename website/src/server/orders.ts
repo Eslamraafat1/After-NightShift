@@ -97,7 +97,7 @@ export async function placeCheckout(db: Db, input: CheckoutRequest, ctx: {
     if (!cod) await tx.insert(payments).values({ checkoutId: checkout.id, provider: "pending", method: input.paymentMethod, amount: q.total });
     return { code: checkout.code, total: q.total, orders: placed, replayed: false };
   });
-  if (!placed.replayed) for (const o of placed.orders) await publish(`order:${o.id}`);
+  if (!placed.replayed) await announce(db, placed.orders.map((o) => o.id));
   return placed;
 }
 
@@ -154,6 +154,15 @@ export async function flagClicks(db: Db, now = new Date()): Promise<number> {
   return raised;
 }
 
+/** Tells the open screens that an order moved: its own page, the control room, its shop and its seller. A shop or a seller never hears that somebody else's order moved. */
+export async function announce(db: Db, orderIds: readonly string[]): Promise<void> {
+  if (!orderIds.length || process.env.NODE_ENV === "test") return;
+  try {
+    const rows = await db.select({ id: orders.id, shop: orders.merchantId, seller: orders.sellerId }).from(orders).where(inArray(orders.id, [...orderIds]));
+    await publish(...new Set(rows.flatMap((o) => [`order:${o.id}`, `shop:${o.shop}`, ...(o.seller ? [`seller:${o.seller}`] : [])])), "pulse");
+  } catch (e) { console.error("[events] announce failed; screens fall back to polling", e); } // the order itself is already saved
+}
+
 /* ---------- status changes ---------- */
 export interface TransitionInput {
   orderId: string; to: OrderStatus; actor: Actor; actorId?: string | null; note?: string; now?: Date;
@@ -166,7 +175,7 @@ export interface TransitionInput {
 
 export async function transitionOrder(db: Db, input: TransitionInput) {
   const order = await db.transaction((tx) => transitionInTx(tx, input));
-  await publish(`order:${order.id}`); // after commit, so listeners never read stale data
+  await announce(db, [order.id]); // after commit, so listeners never read stale data
   return order;
 }
 
@@ -305,7 +314,7 @@ export async function requestReturn(db: Db, input: {
     const [row] = await tx.insert(returns).values({ orderId: order.id, items: input.items, reason: input.reason, refund }).returning();
     return row!;
   });
-  await publish(`order:${input.orderId}`);
+  await announce(db, [input.orderId]);
   return created;
 }
 
