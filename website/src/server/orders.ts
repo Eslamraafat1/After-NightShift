@@ -154,12 +154,12 @@ export async function flagClicks(db: Db, now = new Date()): Promise<number> {
   return raised;
 }
 
-/** Tells the open screens that an order moved: its own page, the control room, its shop and its seller. A shop or a seller never hears that somebody else's order moved. */
-export async function announce(db: Db, orderIds: readonly string[]): Promise<void> {
+/** Tells the open screens that an order moved: its own page, the control room, its shop, its seller and its rider, and whoever is named in `also`. Nobody hears that somebody else's order moved. */
+export async function announce(db: Db, orderIds: readonly string[], also: readonly string[] = []): Promise<void> {
   if (!orderIds.length || process.env.NODE_ENV === "test") return;
   try {
-    const rows = await db.select({ id: orders.id, shop: orders.merchantId, seller: orders.sellerId }).from(orders).where(inArray(orders.id, [...orderIds]));
-    await publish(...new Set(rows.flatMap((o) => [`order:${o.id}`, `shop:${o.shop}`, ...(o.seller ? [`seller:${o.seller}`] : [])])), "pulse");
+    const rows = await db.select({ id: orders.id, shop: orders.merchantId, seller: orders.sellerId, rider: deliveries.riderId }).from(orders).leftJoin(deliveries, eq(deliveries.orderId, orders.id)).where(inArray(orders.id, [...orderIds]));
+    await publish(...new Set(rows.flatMap((o) => [`order:${o.id}`, `shop:${o.shop}`, ...(o.seller ? [`seller:${o.seller}`] : []), ...(o.rider ? [`rider:${o.rider}`] : [])]).concat(also)), "pulse");
   } catch (e) { console.error("[events] announce failed; screens fall back to polling", e); } // the order itself is already saved
 }
 
@@ -352,16 +352,18 @@ async function settleReturn(tx: Tx, order: typeof orders.$inferSelect): Promise<
 /* ---------- riders ---------- */
 /** Without a rider, the shop delivers this one itself. */
 export async function assignRider(db: Db, input: { orderId: string; riderId: string | null; now?: Date }) {
-  return db.transaction(async (tx) => {
+  const before = await db.transaction(async (tx) => {
     const [order] = await tx.select().from(orders).where(eq(orders.id, input.orderId)).for("update");
-    if (!order) throw notFound("Order");
+    if (!order) throw notFound("Order"); const [was] = await tx.select({ riderId: deliveries.riderId }).from(deliveries).where(eq(deliveries.orderId, order.id));
     const [rider] = input.riderId ? await tx.select().from(riders).where(and(eq(riders.id, input.riderId), eq(riders.merchantId, order.merchantId), eq(riders.active, true))) : [];
     if (input.riderId && !rider) throw notFound("Rider");
     if (!["confirmed", "preparing", "ready", "delivery_failed"].includes(order.status)) throw conflict("ORDER_NOT_ASSIGNABLE", "A rider cannot be assigned now");
-    if (!rider) { await tx.update(deliveries).set({ riderId: null }).where(eq(deliveries.orderId, order.id)); return; }
+    if (!rider) { await tx.update(deliveries).set({ riderId: null }).where(eq(deliveries.orderId, order.id)); return was?.riderId; }
     const [changed] = await tx.update(deliveries).set({ riderId: rider.id }).where(and(eq(deliveries.orderId, order.id), sql`${deliveries.riderId} is distinct from ${rider.id}`)).returning({ id: deliveries.id });
     if (changed) await tell(tx, [rider.userId], { kind: "run.assigned", title: { ar: "توصيلة جديدة ليك", en: "A new delivery for you" }, body: { ar: `استلام من ${order.policy.supplier.ar}`, en: `Pick up from ${order.policy.supplier.en}` }, href: "/rider" }, input.now);
+    return was?.riderId;
   });
+  await announce(db, [input.orderId], before ? [`rider:${before}`] : []); // the one it was taken from hears it too
 }
 
 /* ---------- scheduled jobs (safe to run repeatedly) ---------- */

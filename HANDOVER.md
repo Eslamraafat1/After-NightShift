@@ -47,7 +47,7 @@ npx expo start
 | وسيط | seller2@demo.after9.test | `/ar/seller` |
 | تاجر | merchant@demo.after9.test | `/ar/merchant` |
 | موظف محل | staff@demo.after9.test | `/ar/merchant` |
-| طيّار | rider@demo.after9.test | التطبيق |
+| طيّار | rider@demo.after9.test | `/ar/rider` أو التطبيق |
 | دعم | support@demo.after9.test | `/ar/admin` |
 | مالية | finance@demo.after9.test | `/ar/admin` |
 | إدارة | admin@demo.after9.test | `/ar/admin` |
@@ -227,6 +227,7 @@ npx eas-cli submit --profile production --platform ios      # بيروح TestFli
 - **استرجاع الفلوس:** الكارت والمحفظة بيرجعوا لوحدهم من شركة الدفع، واللي يتعطل بيظهر للمالية في «الاسترجاعات». الكاش المحل بيرجّعه بنفسه ويسجّله. سيب الكاش شغال لحد ما الدفع الأونلاين يتجرب.
 - **غرفة التحكم (`/ar/admin`):** الأرقام من قاعدة البيانات وبتتحرك لوحدها مع كل طلب. الليلة محسوبة من ١٢ الضهر لـ ١٢ الضهر. الدعم بيشوف الطلبات من غير الفلوس. زرار «شغّل ليلة تجريبية» بيظهر في النسخة التجريبية بس وبيعمل طلبات محاكاة.
 - **لوحة المحل (`/ar/merchant`) ولوحة البيّاع (`/ar/seller`):** نفس الفكرة، وكل واحد بيشوف طلباته هو بس. المحل بيشوف صافيه والأحياء اللي بيطلب منها زباينه. البيّاع بيشوف كسبه وزيارات لينكاته وأحياء المحلات، ومبيشوفش مكان الزبون. العيادات بتتحسب بالمواعيد مش بالطلبات. زرار الليلة التجريبية بيظهر للمحلات التجريبية وفي النسخة التجريبية بس.
+- **لوحة الطيّار (`/ar/rider`):** الطيّار بيشتغل منها من المتصفح: يفتح ويقفل شغله، يشوف محطاته بالترتيب، يستلم ويسلّم بالكود أو بصورة، ويعرف كاش كل محل عليه. بتحتاج نت طول الوقت. اللي بيكمّل والنت قاطع هو التطبيق. على نسخة العرض بس، كود المشتري بيظهر للطيّار في طلبات المحاكاة عشان تقدر تجرّب التسليم.
 - **الطلب اللي محدش رد عليه:** المحل بيتنبّه بعد ١٠ دقايق، والطلب بيتلغي بعد ٢٤ ساعة. الأرقام في `brand.ts`. نفس قالب واتساب بيبلّغ المحل كمان، ومعاه إيميل.
 - **المناطق:** القاهرة الكبرى بس، والتوصيل بيتقاس من نص المنطقة مش من باب البيت. القايمة في `website/src/lib/areas.ts`، وبعد أي تعديل شغّل `npm run sync:app`.
 - **مفيش خريطة جوه الموقع ولا التطبيق.** الطيّار بيفتح خرايط الموبايل بالعنوان المكتوب، ومشاركة مكانه بتقف طول ما هو جوه تطبيق الخرايط.
@@ -299,7 +300,7 @@ The password for all of them is `after9-demo-2026`.
 | Connector | seller2@demo.after9.test | `/en/seller` |
 | Shop owner | merchant@demo.after9.test | `/en/merchant` |
 | Shop staff | staff@demo.after9.test | `/en/merchant` |
-| Rider | rider@demo.after9.test | the app |
+| Rider | rider@demo.after9.test | `/en/rider` or the app |
 | Support | support@demo.after9.test | `/en/admin` |
 | Finance | finance@demo.after9.test | `/en/admin` |
 | Admin | admin@demo.after9.test | `/en/admin` |
@@ -479,6 +480,7 @@ npx eas-cli submit --profile production --platform ios      # goes to TestFlight
 - **Refunds:** cards and wallets go back by themselves through the payment company, and any that get stuck are shown to finance under Refunds. Cash is given back by the shop, which records it. Keep cash on until online payment has been tried.
 - **Control room (`/en/admin`):** the numbers come from the database and move by themselves with every order. A night is counted from noon to noon. Support sees orders without money. “Play a trial night” appears only on a demo copy and makes simulated orders.
 - **Shop desk (`/en/merchant`) and seller desk (`/en/seller`):** the same idea, and each sees only their own orders. A shop sees its net and the districts its buyers order from. A seller sees their earnings, visits to their links and the districts of the shops, never where a buyer lives. Clinics are counted in appointments, not orders. The trial night appears only on a demo copy, for demo shops.
+- **Rider desk (`/en/rider`):** a rider works from the browser: goes on and off duty, sees the stops in order, picks up, delivers with the buyer's code or a photo, and sees the cash owed to each shop. It needs a connection; only the app keeps working without one. On a demo copy only, the buyer's code is shown to the rider on simulated orders, so that a delivery can be tried out.
 - **Orders nobody answers:** the shop is reminded after 10 minutes and the order is cancelled after 24 hours. Both numbers are in `brand.ts`. The same WhatsApp template tells the shop too, along with an email.
 - **Areas:** Greater Cairo only, and delivery is measured from the middle of the district, not from the door. The list is in `website/src/lib/areas.ts`; run `npm run sync:app` after any change.
 - **There is no map inside the site or the app.** Riders open the phone's own map with the written address, and sharing their position pauses while they are in the map app.

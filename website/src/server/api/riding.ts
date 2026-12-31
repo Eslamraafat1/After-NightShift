@@ -15,9 +15,11 @@ import { byContact, nameOf, personFor } from "./people";
 import { endpoint, readImage } from "./router";
 
 type Tx = Parameters<Parameters<Db["transaction"]>[0]>[0];
+/** A delivery whose cash and fee the shop and the rider have not settled yet. */
+export const stillHeld = and(isNull(deliveries.cashSettledAt), isNotNull(deliveries.finishedAt), inArray(orders.status, ["delivered", "completed", "return_requested", "returned", "refunded"]))!;
 /** Cash a rider still carries, and the delivery fees they keep out of it. */
 const holding = (db: Db | Tx, riderId: string) => db.select({ orderId: deliveries.orderId, code: orders.code, cash: deliveries.cashCollected, fee: orders.delivery, at: deliveries.finishedAt }).from(deliveries).innerJoin(orders, eq(orders.id, deliveries.orderId))
-  .where(and(eq(deliveries.riderId, riderId), isNull(deliveries.cashSettledAt), isNotNull(deliveries.finishedAt), inArray(orders.status, ["delivered", "completed", "return_requested", "returned", "refunded"])));
+  .where(and(eq(deliveries.riderId, riderId), stillHeld));
 
 /** The rider keeps the delivery fees; the exact rest moves to the shop, once. */
 export function settleRiderCash(db: Db, o: { merchantId: string; riderId: string; expected?: number; actorId: string | null; now: Date }) {

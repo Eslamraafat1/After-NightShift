@@ -40,7 +40,7 @@ export function Skyline({ data, label, names, format, short, live }: { data: Poi
 }
 
 /** The week as a building: a floor for each night, a window for each hour. The brighter the window, the more orders. */
-export function Facade({ heat, of = "orders", title }: { heat: { day: number; hour: number; orders: number }[]; of?: "orders" | "visits" | "asks"; title?: string }) {
+export function Facade({ heat, of = "orders", title }: { heat: { day: number; hour: number; orders: number }[]; of?: "orders" | "visits" | "asks" | "runs"; title?: string }) {
   const t = useTranslations("desk.control"); const l = useLocale() as Locale; const [at, setAt] = useState<[number, number] | null>(null); const hours = Array.from({ length: 24 }, (_, i) => (i + 12) % 24); const days = [6, 0, 1, 2, 3, 4, 5]; const n = (d: number, h: number) => heat.find((x) => x.day === d && x.hour === h)?.orders ?? 0; const top = Math.max(1, ...heat.map((x) => x.orders)); const best = heat.reduce<(typeof heat)[number] | null>((a, x) => (!a || x.orders > a.orders ? x : a), null);
   const day = (d: number) => new Intl.DateTimeFormat(l === "ar" ? "ar-EG" : "en", { weekday: "long", timeZone: "UTC" }).format(Date.UTC(2026, 0, 4 + d)); const hour = (h: number) => new Intl.DateTimeFormat(l === "ar" ? "ar-EG" : "en", { hour: "numeric", hour12: true, timeZone: "UTC" }).format(Date.UTC(2026, 0, 4, h)); const row = at ? days.indexOf(at[0]) : 0; const col = at ? hours.indexOf(at[1]) : 0;
   const key = (e: KeyboardEvent) => { const go = { ArrowLeft: [0, l === "ar" ? 1 : -1], ArrowRight: [0, l === "ar" ? -1 : 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[e.key]; if (!go) return; e.preventDefault(); setAt([days[(row + go[0]! + 7) % 7]!, hours[(col + go[1]! + 24) % 24]!]); };

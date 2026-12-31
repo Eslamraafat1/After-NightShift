@@ -135,3 +135,8 @@ Why things are the way they are, for whoever works on the code next.
 - Live signals go to the shop and the seller of that order only, so nobody can count other people's orders from the timing.
 - In the shop's room the orders that need an answer come before any chart: that screen is worked from all night.
 - The share of visits that became orders shows only after 20 visits in the range. A share of four visits says nothing.
+- Riders have a desk on the website too, with the same steps as the app. It has no offline queue; that stays with the app.
+- A rider's night counts what was handed over, at the time it was, so a fee appears when it is earned. A run that failed pays nothing.
+- The rider's place is shared only after they agree, for one delivery, while the desk is open, with a notice on screen and a way to stop.
+- On demo copies the rider sees the door code of simulated orders, because a made-up buyer cannot read it out. A real order never shows it.
+- The rider's log keeps the shop, the district and the money, and drops the buyer's name, phone and street.
